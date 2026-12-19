@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090a0d">
-<title>MY LIFE OS</title>
+<title>MY HUB — MY LIFE. MY VISION. MY CONTROL.</title>
 <style>
 :root{
 --bg:#090a0d;--panel:#111318;--panel2:#171a21;--line:#252a34;
@@ -167,7 +167,7 @@ img { max-width: 100%; }
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-<div class="brand"><div class="brand-name">MY LIFE OS</div><div class="brand-sub">A personal system for living with purpose</div></div>
+<div class="brand"><div class="brand-name">MY HUB</div><div class="brand-sub">MY LIFE. MY VISION. MY CONTROL.</div></div>
 <div class="nav-label">Overview</div>
 <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
 <div class="nav-label">Personal Direction</div>
@@ -191,7 +191,7 @@ img { max-width: 100%; }
 <div class="department-items" id="dept-organisation"><button class="nav-item" data-page="life">Life Management</button><button class="nav-item" data-page="ideas">Ideas & Resources</button><button class="nav-item" data-page="decisions">Decision Journal</button></div>
 <button class="department-toggle" data-dept="insights"><span class="left"><span class="nav-icon">⌁</span> Insights & Settings</span><span class="chevron">⌄</span></button>
 <div class="department-items" id="dept-insights"><button class="nav-item" data-page="calendar">Calendar</button><button class="nav-item" data-page="analytics">Progress Analytics</button><button class="nav-item" data-page="balance">Life Balance Review</button><button class="nav-item" data-page="reviews">Review System</button><button class="nav-item" data-page="settings">Settings & Backup</button></div>
-<div class="sidebar-bottom">MY LIFE OS · Personal Workspace</div>
+<div class="sidebar-bottom">MY HUB · Personal Workspace</div>
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
 <main class="main">
@@ -257,7 +257,7 @@ const panel=document.getElementById("dept-"+b.dataset.dept);const open=panel.cla
 }));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeSidebar()}});
 function render(){
-document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY LIFE OS";
+document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY HUB";
 document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));
 const mobile=["dashboard","daily","inbox","mygoals"].includes(currentPage)?currentPage:"more";
 document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.mobile===mobile));
@@ -554,13 +554,13 @@ return `<div class="page-heading"><div><h1>Calendar</h1><div class="subtitle">Yo
 
 /* SETTINGS AND BACKUP */
 function settingsPage(){
-return `<div class="page-heading"><div><h1>Settings & Backup</h1><div class="subtitle">Manage and back up your MY LIFE OS data.</div></div></div>
+return `<div class="page-heading"><div><h1>Settings & Backup</h1><div class="subtitle">Manage and back up your MY HUB data.</div></div></div>
 <div class="grid grid-2"><div class="card"><h2>Export your data</h2><p class="small">Download a JSON backup of all workspace records, including Vision Board images and planning links.</p><button class="btn primary" onclick="exportData()">Export JSON Backup</button></div>
-<div class="card"><h2>Import your data</h2><p class="small">Restore a previous MY LIFE OS JSON backup.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn" style="margin-top:10px" onclick="importData()">Import Backup</button></div></div>
+<div class="card"><h2>Import your data</h2><p class="small">Restore a previous MY HUB JSON backup.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn" style="margin-top:10px" onclick="importData()">Import Backup</button></div></div>
 <div class="card" style="margin-top:16px"><h2>Browser Storage</h2><p class="small">Your records are stored in this browser. Clearing browser data may remove them. Export a backup regularly.</p></div>`
 }
 function exportData(){
-try{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-life-os-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
+try{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-hub-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
 catch(e){showToast("Backup could not be exported.")}
 }
 function importData(){
@@ -570,7 +570,7 @@ const reader=new FileReader();reader.onload=()=>{
 try{const imported=JSON.parse(reader.result);if(!imported||typeof imported!=="object"||Array.isArray(imported))throw Error("Invalid backup");
 const next={...cloneDefaults(),...imported};Object.keys(defaultData).forEach(k=>{if(!Array.isArray(next[k]))throw Error("Invalid collection "+k)});
 const old=data;data=next;if(!saveData()){data=old;return}window.selectedGoalYear=currentYear;currentPage="dashboard";render();showToast("Backup imported successfully.")
-}catch(e){console.error(e);showToast("Invalid MY LIFE OS backup.")}};
+}catch(e){console.error(e);showToast("Invalid MY HUB backup.")}};
 reader.onerror=()=>showToast("Could not read the backup file.");reader.readAsText(f)
 }
 
