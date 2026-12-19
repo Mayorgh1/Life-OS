@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<title>MY LIFE OS</title>
+<style>
+:root{
+--bg:#090a0d;--panel:#111318;--panel2:#171a21;--line:#252a34;
+--text:#f2f4f8;--muted:#9299a8;--gold:#d5ad63;--gold2:#f0cd88;
+--danger:#e47777;--green:#83c69b;--radius:16px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:265px;flex-shrink:0;background:#0d0f13;border-right:1px solid var(--line);padding:24px 15px;display:flex;flex-direction:column}
+.brand{padding:5px 12px 27px}.brand-name{font-size:27px;font-weight:850;letter-spacing:1.2px;color:var(--gold2)}.brand-sub{color:var(--muted);font-size:11px;margin-top:7px}
+.nav-label{color:#707888;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;padding:15px 12px 8px}
+.nav-item,.department-toggle{width:100%;border:0;background:transparent;color:#aeb4c0;padding:11px 12px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:11px;font-size:13px;margin:2px 0}
+.nav-item:hover,.department-toggle:hover{background:#191c23;color:white}.nav-item.active{background:rgba(213,173,99,.12);color:var(--gold2)}
+.nav-icon{width:19px;text-align:center;font-size:15px}.department-toggle{justify-content:space-between}.department-toggle .left{display:flex;align-items:center;gap:10px}
+.department-items{display:none;padding-left:10px}.department-items.open{display:block}.chevron{font-size:11px;color:var(--muted)}
+.sidebar-bottom{margin-top:auto;padding:18px 12px 5px;color:#6f7785;font-size:11px;border-top:1px solid var(--line)}
+.main{flex:1;min-width:0}.topbar{height:67px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:rgba(13,15,19,.8)}
+.topbar-left{display:flex;align-items:center;gap:14px}.page-label{font-size:13px;color:var(--muted)}.menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:white;border-radius:9px;padding:8px 11px}
+.content{padding:30px;max-width:1500px;margin:auto}.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}
+h1{font-size:25px;margin:0 0 8px;font-weight:700}h2{font-size:16px;margin:0 0 15px}h3{font-size:14px;margin:0 0 8px}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.6}.gold{color:var(--gold2)}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:10px 14px;font-size:12px}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.primary{background:var(--gold);border-color:var(--gold);color:#17130c;font-weight:700}.btn.danger{color:var(--danger)}
+.grid{display:grid;gap:16px}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:12px}.stat-value{font-size:27px;font-weight:750}.stat-note{font-size:11px;color:var(--muted);margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 0 14px}.section-head h2{margin:0}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-link{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);text-align:left}
+.quick-link:hover{border-color:var(--gold)}.quick-link strong{display:block;font-size:13px;margin:8px 0 5px}.quick-link span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{background:#0b0d11;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 12px;width:100%;outline:none;font-size:12px}
+.field:focus{border-color:var(--gold)}.field-label{display:block;color:#b7bdc8;font-size:11px;margin:0 0 7px}.form-group{margin-bottom:15px}
+textarea.field{resize:vertical;min-height:85px}select.field{color-scheme:dark}
+.goal-list,.record-list{display:grid;gap:12px}.goal-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
+.goal-top{display:flex;justify-content:space-between;gap:12px}.goal-title{font-size:14px;font-weight:650}
+.goal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{border:1px solid #343946;border-radius:30px;padding:5px 9px;color:#aeb5c2;font-size:10px}
+.pill.gold-pill{border-color:#80683e;color:var(--gold2)}.pill.high{border-color:#8e4848;color:#f08c8c}.pill.medium{border-color:#80683e;color:var(--gold2)}.pill.low{border-color:#42694e;color:#91cba3}
+.goal-description{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px;white-space:pre-wrap}
+.goal-progress{height:6px;background:#282d36;border-radius:10px;margin-top:14px;overflow:hidden}.goal-progress span{height:100%;display:block;background:var(--gold);border-radius:10px;transition:width .2s}
+.goal-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.icon-btn{border:0;background:transparent;color:var(--muted);padding:5px 7px;border-radius:7px;font-size:12px}.icon-btn:hover{color:var(--gold2);background:#242833}
+.empty{text-align:center;padding:30px 20px;border:1px dashed #343946;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}
+.empty strong{display:block;color:#d8dce4;font-size:14px;margin-bottom:7px}
+.life-area-section{margin-bottom:15px;overflow:hidden}.life-area-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.life-area-heading h3{margin:0;color:var(--gold2);font-size:14px}.life-area-count{font-size:10px;color:var(--muted)}
+.reflection-details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}.reflection-details summary{cursor:pointer;color:var(--gold2);font-size:11px}
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.reflection-item{background:#0d1015;border:1px solid var(--line);border-radius:9px;padding:12px}
+.reflection-item strong{display:block;font-size:11px;color:#d5d9e1;margin-bottom:7px}.reflection-item p{font-size:11px;color:var(--muted);line-height:1.6;margin:0;white-space:pre-wrap}
+.vision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.vision-card{background:var(--panel);border:1px solid #39332a;border-radius:15px;overflow:hidden;min-width:0}
+.vision-image{width:100%;height:210px;object-fit:cover;display:block;background:#171a21}.vision-image-placeholder{height:160px;display:flex;align-items:center;justify-content:center;background:#171a21;color:var(--gold);font-size:35px}
+.vision-content{padding:16px}.vision-content h3{font-size:15px;color:var(--gold2);margin:0 0 9px}.vision-content p{font-size:12px;color:var(--muted);line-height:1.6;margin:0;white-space:pre-wrap}
+.vision-area{display:inline-block;margin-top:12px;border:1px solid #80683e;color:var(--gold2);border-radius:30px;padding:5px 9px;font-size:10px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal-backdrop.show{display:flex}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#12151b;border:1px solid #343946;border-radius:17px;padding:23px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{margin:0}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.modal-section-title{font-size:12px;color:var(--gold2);margin:22px 0 13px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.progress-preview{height:7px;background:#282d36;border-radius:10px;overflow:hidden;margin-top:9px}.progress-preview span{display:block;height:100%;background:var(--gold);width:0}
+.image-preview{width:100%;max-height:240px;object-fit:contain;border-radius:10px;margin-top:10px;background:#0b0d11;display:none}
+.toast{position:fixed;bottom:25px;right:25px;background:#20252e;border:1px solid #3b424e;color:white;padding:12px 17px;border-radius:10px;font-size:12px;display:none;z-index:200;max-width:min(360px,calc(100vw - 30px));line-height:1.5}
+.toast.show{display:block}.mobile-nav{display:none}.overlay{display:none}
+@media(max-width:1050px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.vision-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.sidebar{position:fixed;top:0;bottom:0;left:-285px;width:275px;z-index:120;overflow-y:auto;transition:.25s}
+.sidebar.mobile-open{left:0}.overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:110}
+.menu-btn{display:block}.topbar{height:60px;padding:0 16px}.content{padding:21px 15px 100px}
+.page-heading{align-items:flex-start}h1{font-size:22px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.vision-grid{grid-template-columns:1fr}
+.reflection-grid{grid-template-columns:1fr}
+.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;min-height:68px;background:#101217;border-top:1px solid var(--line);z-index:90;padding-bottom:env(safe-area-inset-bottom)}
+.mobile-nav button{border:0;background:transparent;color:#858d9c;font-size:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{color:var(--gold2)}
+}
+@media(max-width:420px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3,.quick-grid{grid-template-columns:1fr}.stat-value{font-size:23px}.page-heading{flex-direction:column}.page-heading>.btn{align-self:flex-start}.modal{padding:17px}}
+
+/* Enhanced mobile-first refinements */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+button, input, textarea, select { touch-action: manipulation; }
+button, .btn, .nav-item, .department-toggle, .quick-link, .icon-btn {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+img { max-width: 100%; }
+.content, .card, .goal-card, .vision-card, .quick-link { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .sidebar { padding-top: max(18px, env(safe-area-inset-top)); }
+  .brand { padding-bottom: 18px; }
+  .brand-name { font-size: 24px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 80;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .topbar-left { min-width: 0; }
+  .page-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar > .btn { padding: 9px 10px; white-space: nowrap; }
+  .content { width: 100%; padding-top: 18px; }
+  .page-heading { gap: 12px; }
+  .page-heading .subtitle { max-width: 62ch; }
+  .grid { gap: 10px; }
+  .grid-4 { gap: 10px; }
+  .card { padding: 15px; border-radius: 13px; }
+  .stat-label { margin-bottom: 8px; line-height: 1.4; }
+  .stat-value { font-size: clamp(21px, 6vw, 27px); }
+  .quick-grid { gap: 10px; }
+  .quick-link { min-height: 108px; padding: 14px; }
+  .quick-link strong { line-height: 1.35; }
+  .section-head { margin-top: 22px; align-items: flex-start; }
+  .section-head .btn { padding: 8px 10px; }
+  .goal-top { align-items: flex-start; }
+  .goal-top > div:last-child { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  .icon-btn { min-height: 36px; padding: 7px 9px; }
+  .btn { min-height: 40px; }
+  .field { min-height: 44px; font-size: 16px; }
+  textarea.field { min-height: 100px; }
+  .mobile-nav {
+    min-height: calc(64px + env(safe-area-inset-bottom));
+    padding: 5px 3px env(safe-area-inset-bottom);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    box-shadow: 0 -8px 28px rgba(0,0,0,.22);
+  }
+  .mobile-nav button { min-width: 0; min-height: 52px; gap: 3px; }
+  .mobile-nav button span:last-child { font-size: 10px; }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal {
+    width: 100%; max-height: min(92dvh, 850px);
+    border-radius: 18px 18px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border-bottom: 0;
+  }
+  .modal-head { position: sticky; top: -18px; z-index: 2; padding: 5px 0 14px; background: #12151b; }
+  .modal-actions { position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); background: #12151b; padding: 12px 0 0; }
+  .modal-actions .btn { flex: 1; }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom)); right: 12px; left: 12px; max-width: none; }
+  .calendar-grid { min-width: 0; }
+}
+@media (max-width: 420px) {
+  .topbar { padding-inline: 10px; gap: 8px; }
+  .menu-btn { padding: 8px 10px; }
+  .topbar > .btn { font-size: 11px; padding: 8px; }
+  .content { padding-inline: 12px; }
+  .page-heading { flex-direction: column; }
+  .page-heading > .btn { align-self: stretch; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .quick-grid, .vision-grid { grid-template-columns: 1fr; }
+  .quick-link { min-height: auto; }
+  .goal-top { flex-direction: column; }
+  .goal-top > div:last-child { justify-content: flex-start; }
+  .goal-footer { align-items: flex-start; }
+  .reflection-grid { grid-template-columns: 1fr; }
+  .modal { padding-inline: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-name">MY LIFE OS</div><div class="brand-sub">A personal system for living with purpose</div></div>
+<div class="nav-label">Overview</div>
+<button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
+<div class="nav-label">Personal Direction</div>
+<button class="nav-item" data-page="mygoals"><span class="nav-icon">◎</span> my goals</button>
+<button class="nav-item" data-page="vision"><span class="nav-icon">✧</span> Vision Board</button>
+<button class="nav-item" data-page="milestones"><span class="nav-icon">◇</span> Life Milestones</button>
+<div class="nav-label">Planning & Execution</div>
+<button class="nav-item" data-page="inbox"><span class="nav-icon">▣</span> Command Centre Inbox</button>
+<button class="nav-item" data-page="daily"><span class="nav-icon">☷</span> Daily Planner</button>
+<button class="nav-item" data-page="weekly"><span class="nav-icon">▦</span> Weekly Planner</button>
+<button class="nav-item" data-page="habits"><span class="nav-icon">↻</span> Habits & Routines</button>
+<button class="nav-item" data-page="accountability"><span class="nav-icon">✓</span> Accountability Tracker</button>
+<button class="nav-item" data-page="achievements"><span class="nav-icon">★</span> Achievements</button>
+<button class="department-toggle" data-dept="development"><span class="left"><span class="nav-icon">✦</span> Personal Development</span><span class="chevron">⌄</span></button>
+<div class="department-items" id="dept-development">
+<button class="nav-item" data-page="health">Health & Wellness</button><button class="nav-item" data-page="journal">Journal & Reflection</button><button class="nav-item" data-page="learning">Learning & Development</button><button class="nav-item" data-page="knowledge">Knowledge Library</button><button class="nav-item" data-page="spiritual">Spiritual Growth</button>
+</div>
+<button class="department-toggle" data-dept="wealth"><span class="left"><span class="nav-icon">◇</span> Wealth & Professional</span><span class="chevron">⌄</span></button>
+<div class="department-items" id="dept-wealth"><button class="nav-item" data-page="finance">Finance</button><button class="nav-item" data-page="business">Business & Projects</button></div>
+<button class="department-toggle" data-dept="organisation"><span class="left"><span class="nav-icon">▤</span> Organisation</span><span class="chevron">⌄</span></button>
+<div class="department-items" id="dept-organisation"><button class="nav-item" data-page="life">Life Management</button><button class="nav-item" data-page="ideas">Ideas & Resources</button><button class="nav-item" data-page="decisions">Decision Journal</button></div>
+<button class="department-toggle" data-dept="insights"><span class="left"><span class="nav-icon">⌁</span> Insights & Settings</span><span class="chevron">⌄</span></button>
+<div class="department-items" id="dept-insights"><button class="nav-item" data-page="calendar">Calendar</button><button class="nav-item" data-page="analytics">Progress Analytics</button><button class="nav-item" data-page="balance">Life Balance Review</button><button class="nav-item" data-page="reviews">Review System</button><button class="nav-item" data-page="settings">Settings & Backup</button></div>
+<div class="sidebar-bottom">MY LIFE OS · Personal Workspace</div>
+</aside>
+<div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
+<main class="main">
+<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><button class="btn" onclick="goTo('inbox')">＋ Quick capture</button></header>
+<div class="content" id="content"></div>
+</main>
+</div>
+<nav class="mobile-nav"><button class="active" data-mobile="dashboard"><span>⌂</span><span>Home</span></button><button data-mobile="daily"><span>☷</span><span>Planner</span></button><button data-mobile="inbox"><span>▣</span><span>Inbox</span></button><button data-mobile="mygoals"><span>◎</span><span>Goals</span></button><button data-mobile="more"><span>•••</span><span>More</span></button></nav>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="icon-btn" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="modalSave">Save</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const storeKey="lifeos_complete_workspace_v3";
+const pageNames={
+dashboard:"Dashboard",mygoals:"my goals",vision:"Vision Board",milestones:"Life Milestones",
+inbox:"Command Centre Inbox",daily:"Daily Planner",weekly:"Weekly Planner",habits:"Habits & Routines",
+accountability:"Accountability Tracker",achievements:"Achievements",health:"Health & Wellness",
+journal:"Journal & Reflection",learning:"Learning & Development",knowledge:"Knowledge Library",
+spiritual:"Spiritual Growth",finance:"Finance",business:"Business & Projects",life:"Life Management",
+ideas:"Ideas & Resources",decisions:"Decision Journal",calendar:"Calendar",analytics:"Progress Analytics",
+balance:"Life Balance Review",reviews:"Review System",settings:"Settings & Backup",more:"Departments"
+};
+const lifeAreas=[
+"Personal Development","Spiritual Life","Physical Health & Wellness","Mental & Emotional Well-being",
+"Education & Learning","Family","Relationships & Social Life","Financial Life",
+"Career & Professional Development","Business & Entrepreneurship","Lifestyle & Personal Experiences",
+"Service & Contribution","Life Purpose & Legacy"
+];
+const currentYear=new Date().getFullYear();
+const defaultData={
+goals:[],vision:[],milestones:[],inbox:[],daily:[],weekly:[],habits:[],accountability:[],
+achievements:[],health:[],journal:[],learning:[],knowledge:[],spiritual:[],finance:[],
+business:[],life:[],ideas:[],decisions:[],reviews:[],balance:[]
+};
+function cloneDefaults(){return JSON.parse(JSON.stringify(defaultData))}
+function loadData(){
+try{
+const saved=localStorage.getItem(storeKey);if(!saved)return cloneDefaults();
+const parsed=JSON.parse(saved);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return cloneDefaults();
+const merged={...cloneDefaults(),...parsed};
+Object.keys(defaultData).forEach(k=>{if(!Array.isArray(merged[k]))merged[k]=[]});
+return merged;
+}catch(e){console.error(e);return cloneDefaults()}
+}
+let data=loadData(),currentPage="dashboard",editingRecord=null,modalType=null;
+window.selectedGoalYear=currentYear;let selectedVisionImage=null;
+function saveData(){
+try{localStorage.setItem(storeKey,JSON.stringify(data));return true}
+catch(e){console.error(e);showToast("Could not save. Export a backup and check available browser storage.");return false}
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function jsArg(v){return JSON.stringify(String(v??"")).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),3000)}
+function closeSidebar(){sidebar.classList.remove("mobile-open");overlay.classList.remove("show");const b=document.querySelector(".menu-btn");if(b)b.setAttribute("aria-expanded","false")}
+function toggleSidebar(){const open=sidebar.classList.toggle("mobile-open");overlay.classList.toggle("show");const b=document.querySelector(".menu-btn");if(b)b.setAttribute("aria-expanded",String(open))}
+function goTo(p){if(!pageNames[p])p="dashboard";currentPage=p;closeSidebar();render()}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.page)));
+document.querySelectorAll("[data-mobile]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.mobile)));
+document.querySelectorAll("[data-dept]").forEach(b=>b.addEventListener("click",()=>{
+const panel=document.getElementById("dept-"+b.dataset.dept);const open=panel.classList.toggle("open");b.setAttribute("aria-expanded",String(open))
+}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeSidebar()}});
+function render(){
+document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY LIFE OS";
+document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));
+const mobile=["dashboard","daily","inbox","mygoals"].includes(currentPage)?currentPage:"more";
+document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.mobile===mobile));
+const c=document.getElementById("content");
+if(currentPage==="dashboard")c.innerHTML=dashboardPage();
+else if(currentPage==="mygoals")c.innerHTML=goalsPage();
+else if(currentPage==="vision")c.innerHTML=visionPage();
+else if(currentPage==="settings")c.innerHTML=settingsPage();
+else if(currentPage==="analytics")c.innerHTML=analyticsPage();
+else if(currentPage==="calendar")c.innerHTML=calendarPage();
+else if(currentPage==="more")c.innerHTML=morePage();
+else if(currentPage==="daily")c.innerHTML=plannerPage("daily");
+else if(currentPage==="weekly")c.innerHTML=plannerPage("weekly");
+else if(currentPage==="business")c.innerHTML=projectsPage();
+else c.innerHTML=genericPage(currentPage);
+}
+
+/* DASHBOARD */
+function dashboardPage(){
+const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
+const today=new Date().toISOString().slice(0,10);
+const todayTasks=data.daily.filter(x=>x.date===today),done=todayTasks.filter(x=>x.status==="Completed").length;
+return `<div class="page-heading"><div><h1>Dashboard</h1><div class="subtitle">Your personal overview. Stay intentional and keep moving forward.</div></div><div class="small">${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</div></div>
+<div class="grid grid-4">
+<div class="card"><div class="stat-label">Total Goals</div><div class="stat-value">${total}</div><div class="stat-note">Across all target years</div></div>
+<div class="card"><div class="stat-label">Completed Goals</div><div class="stat-value">${completed}</div><div class="stat-note">Long-term goals completed</div></div>
+<div class="card"><div class="stat-label">Today's Activities</div><div class="stat-value">${done}/${todayTasks.length}</div><div class="stat-note">Daily activities completed</div></div>
+<div class="card"><div class="stat-label">Active Projects</div><div class="stat-value">${data.business.filter(p=>p.status!=="Completed").length}</div><div class="stat-note">Projects not yet completed</div></div>
+</div>
+<div class="section-head"><h2>Quick Access</h2></div><div class="quick-grid">
+<button class="quick-link" onclick="goTo('mygoals')"><span>◎</span><strong>my goals</strong><span>Long-term life goals</span></button>
+<button class="quick-link" onclick="goTo('business')"><span>◇</span><strong>Projects</strong><span>Manage projects and outcomes</span></button>
+<button class="quick-link" onclick="goTo('weekly')"><span>▦</span><strong>Weekly Planner</strong><span>Plan weekly outcomes</span></button>
+<button class="quick-link" onclick="goTo('daily')"><span>☷</span><strong>Daily Planner</strong><span>Turn weekly goals into action</span></button>
+<button class="quick-link" onclick="goTo('vision')"><span>✧</span><strong>Vision Board</strong><span>Keep your vision visible</span></button>
+<button class="quick-link" onclick="goTo('inbox')"><span>▣</span><strong>Command Centre Inbox</strong><span>Capture things for attention</span></button>
+</div>
+<div class="section-head"><h2>Today's Activities</h2><button class="btn" onclick="goTo('daily')">Open planner</button></div>
+${todayTasks.length?`<div class="record-list">${todayTasks.map(taskCard).join("")}</div>`:`<div class="empty"><strong>No activities planned for today</strong>Add activities in your Daily Planner.</div>`}
+<div class="section-head"><h2>Recent Goals</h2><button class="btn" onclick="goTo('mygoals')">View all</button></div>
+${data.goals.length?`<div class="goal-list">${data.goals.slice(-3).reverse().map(goalCard).join("")}</div>`:`<div class="empty"><strong>No goals added yet</strong>Create your first goal in my goals.</div>`}`
+}
+
+/* GOALS */
+function getGoalYearOptions(){
+const years=new Set(),saved=data.goals.map(g=>Number(g.targetYear)).filter(y=>Number.isInteger(y)&&y>0);
+const last=Math.max(currentYear+20,...saved.map(y=>y+5));
+for(let y=currentYear-5;y<=last;y++)years.add(y);saved.forEach(y=>years.add(y));
+return [...years].sort((a,b)=>a-b)
+}
+function getGoalArea(g){return lifeAreas.includes(g.lifeArea)?g.lifeArea:lifeAreas.includes(g.category)?g.category:""}
+function goalsPage(){
+const years=getGoalYearOptions(),selected=window.selectedGoalYear||currentYear;
+const goals=data.goals.filter(g=>Number(g.targetYear||currentYear)===Number(selected));
+return `<div class="page-heading"><div><h1>my goals</h1><div class="subtitle">Set meaningful goals, organise them by life area and track progress.</div></div><button class="btn primary" onclick="openGoalModal()">＋ Add Goal</button></div>
+<div class="card" style="margin-bottom:18px"><div class="toolbar" style="justify-content:space-between"><div><div class="field-label">Select target year</div><select class="field" style="width:170px" onchange="selectGoalYear(this.value)">${years.map(y=>`<option value="${y}" ${y===Number(selected)?"selected":""}>${y}</option>`).join("")}</select></div><div class="small">${goals.length} goals for ${selected}</div></div></div>
+${lifeAreas.map(area=>{const list=goals.filter(g=>getGoalArea(g)===area);return `<section class="card life-area-section"><div class="life-area-heading"><h3>${escapeHTML(area)}</h3><span class="life-area-count">${list.length} goals</span></div>${list.length?`<div class="goal-list">${list.map(goalCard).join("")}</div>`:`<div class="small">No goals added yet for this life area.</div>`}</section>`}).join("")}
+${goals.some(g=>!getGoalArea(g))?`<section class="card"><h3>Unassigned Goals</h3><div class="goal-list">${goals.filter(g=>!getGoalArea(g)).map(goalCard).join("")}</div></section>`:""}`
+}
+function selectGoalYear(y){window.selectedGoalYear=Number(y);render()}
+function goalCard(g){
+const progress=Math.max(0,Math.min(100,Number(g.progress)||0));
+const refs=[["Why is this goal important to you?",g.whyImportant],["What will achieving the goal feel like?",g.achievementFeeling],["What will remind you to keep going?",g.reminder],["What challenges might you face?",g.challenges],["How will you overcome these challenges?",g.overcomeChallenges]];
+return `<div class="goal-card"><div class="goal-top"><div><div class="goal-title">${escapeHTML(g.title)}</div><div class="goal-meta"><span class="pill gold-pill">${escapeHTML(g.targetYear||"No year")}</span>${g.lifeArea?`<span class="pill">${escapeHTML(g.lifeArea)}</span>`:""}<span class="pill">${escapeHTML(g.status||"Not Started")}</span></div></div><div><button class="icon-btn" onclick="editGoal(${jsArg(g.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('goals',${jsArg(g.id)})">Delete</button></div></div>
+${g.description?`<div class="goal-description">${escapeHTML(g.description)}</div>`:""}<div class="goal-progress"><span style="width:${progress}%"></span></div><div class="goal-footer"><span class="small">${progress}% complete</span><span class="small">${g.deadline?"Target date: "+escapeHTML(g.deadline):""}</span></div>
+${refs.some(x=>x[1])?`<details class="reflection-details"><summary>View goal reflections</summary><div class="reflection-grid">${refs.filter(x=>x[1]).map(x=>`<div class="reflection-item"><strong>${escapeHTML(x[0])}</strong><p>${escapeHTML(x[1])}</p></div>`).join("")}</div></details>`:""}</div>`
+}
+function openGoalModal(g=null){
+editingRecord=g?g.id:null;modalType="goals";document.getElementById("modalTitle").textContent=g?"Edit Goal":"Add Goal";
+let years=getGoalYearOptions(),selected=Number(g?.targetYear||window.selectedGoalYear||currentYear);if(!years.includes(selected))years.push(selected);years.sort((a,b)=>a-b);
+document.getElementById("modalBody").innerHTML=`
+${field("Goal Title *","fTitle",g?.title,"Enter your goal")}
+<div class="form-group"><label class="field-label">Target Year *</label><select class="field" id="fTargetYear">${years.map(y=>`<option ${y===selected?"selected":""}>${y}</option>`).join("")}</select></div>
+<div class="form-group"><label class="field-label">Life Area *</label><select class="field" id="fLifeArea"><option value="">Select life area</option>${lifeAreas.map(a=>`<option ${g?.lifeArea===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select></div>
+${area("Goal Description","fDescription",g?.description)}
+${field("Target Date","fDeadline",g?.deadline,"","date")}
+<div class="form-group"><label class="field-label">Status</label><select class="field" id="fStatus">${["Not Started","In Progress","On Hold","Completed"].map(s=>`<option ${g?.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+${field("Progress (%)","fProgress",g?.progress??0,"","number")}
+<div class="modal-section-title">Goal Reflection</div>
+${area("Why is this goal important to you?","fWhyImportant",g?.whyImportant)}
+${area("What will achieving the goal feel like?","fAchievementFeeling",g?.achievementFeeling)}
+${area("What will remind you to keep going?","fReminder",g?.reminder)}
+${area("What challenges might you face?","fChallenges",g?.challenges)}
+${area("How do you plan to overcome these challenges?","fOvercomeChallenges",g?.overcomeChallenges)}`;
+document.getElementById("modalSave").onclick=saveGoal;openModal()
+}
+function saveGoal(){
+const title=val("fTitle").trim(),year=Number(val("fTargetYear")),lifeArea=val("fLifeArea");
+if(!title||!lifeAreas.includes(lifeArea)){showToast("Enter a title and select a life area.");return}
+let status=val("fStatus"),progress=Math.max(0,Math.min(100,Number(val("fProgress"))||0));if(status==="Completed")progress=100;
+const r={id:editingRecord||uid(),title,targetYear:year,lifeArea,description:val("fDescription"),deadline:val("fDeadline"),status,progress,whyImportant:val("fWhyImportant"),achievementFeeling:val("fAchievementFeeling"),reminder:val("fReminder"),challenges:val("fChallenges"),overcomeChallenges:val("fOvercomeChallenges"),updatedAt:new Date().toISOString()};
+upsert("goals",r);window.selectedGoalYear=year;closeModal();render()
+}
+function editGoal(id){const g=data.goals.find(x=>String(x.id)===String(id));if(g)openGoalModal(g)}
+
+/* PROJECTS: use the existing business collection as the project register. */
+function projectById(id){return data.business.find(p=>String(p.id)===String(id))}
+function goalById(id){return data.goals.find(g=>String(g.id)===String(id))}
+function weeklyById(id){return data.weekly.find(w=>String(w.id)===String(id))}
+function projectName(id){return projectById(id)?.title||""}
+function goalName(id){return goalById(id)?.title||""}
+function weeklyName(id){return weeklyById(id)?.title||""}
+function linkedDaily(list){return data.daily.filter(d=>String(d.projectId||"")===String(list.id))}
+function projectProgress(p){
+const tasks=linkedDaily(p);return tasks.length?Math.round(tasks.filter(t=>t.status==="Completed").length/tasks.length*100):Number(p.progress)||0
+}
+function weeklyProgress(w){
+const tasks=data.daily.filter(d=>String(d.weeklyId||"")===String(w.id));
+return tasks.length?Math.round(tasks.filter(t=>t.status==="Completed").length/tasks.length*100):Number(w.progress)||0
+}
+function priorityPill(p){const v=p||"Medium";return `<span class="pill ${v.toLowerCase()}">${escapeHTML(v)} Priority</span>`}
+function statusOptions(value){return ["Not Started","In Progress","On Hold","Completed"].map(s=>`<option ${value===s?"selected":""}>${s}</option>`).join("")}
+function goalOptions(selected){return `<option value="">No linked life goal</option>${data.goals.map(g=>`<option value="${escapeHTML(g.id)}" ${String(selected||"")===String(g.id)?"selected":""}>${escapeHTML(g.title)} (${escapeHTML(g.targetYear||"")})</option>`).join("")}`}
+function projectOptions(selected){return `<option value="">No linked project</option>${data.business.map(p=>`<option value="${escapeHTML(p.id)}" ${String(selected||"")===String(p.id)?"selected":""}>${escapeHTML(p.title)}</option>`).join("")}`}
+function weeklyOptions(selected){return `<option value="">No linked weekly goal</option>${data.weekly.map(w=>`<option value="${escapeHTML(w.id)}" ${String(selected||"")===String(w.id)?"selected":""}>${escapeHTML(w.title)}</option>`).join("")}`}
+function projectsPage(){
+return `<div class="page-heading"><div><h1>Business & Projects</h1><div class="subtitle">Manage projects and connect them to your life goals, weekly goals and daily execution.</div></div><button class="btn primary" onclick="openProjectModal()">＋ Add Project</button></div>
+${data.business.length?`<div class="record-list">${data.business.slice().reverse().map(projectCard).join("")}</div>`:`<div class="empty"><strong>No projects created yet</strong>Create a project, then link it to a long-term life goal, weekly goals and daily activities.</div>`}`
+}
+function projectCard(p){
+const tasks=linkedDaily(p),done=tasks.filter(t=>t.status==="Completed").length,progress=projectProgress(p);
+const weeks=data.weekly.filter(w=>String(w.projectId||"")===String(p.id));
+return `<div class="card"><div class="goal-top"><div><h3>${escapeHTML(p.title)}</h3><div class="goal-meta">${priorityPill(p.priority)}<span class="pill">${escapeHTML(p.status||"Not Started")}</span>${p.goalId?`<span class="pill gold-pill">Life goal: ${escapeHTML(goalName(p.goalId)||"Unlinked goal")}</span>`:""}</div></div><div><button class="icon-btn" onclick="openProjectModal(${jsArg(p.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('business',${jsArg(p.id)})">Delete</button></div></div>
+${p.description?`<div class="goal-description">${escapeHTML(p.description)}</div>`:""}
+<div class="goal-progress"><span style="width:${progress}%"></span></div><div class="goal-footer"><span class="small">${progress}% progress</span><span class="small">${done}/${tasks.length} linked daily activities complete</span></div>
+<div class="goal-meta"><span class="pill">${weeks.length} linked weekly goals</span><span class="pill">${tasks.length} daily activities</span></div>
+<div class="toolbar" style="margin-top:13px"><button class="btn" onclick="goTo('weekly')">View weekly goals</button><button class="btn" onclick="goTo('daily')">View daily activities</button></div></div>`
+}
+function openProjectModal(p=null){
+editingRecord=p?p.id:null;modalType="business";document.getElementById("modalTitle").textContent=p?"Edit Project":"Add Project";
+document.getElementById("modalBody").innerHTML=`
+${field("Project Name *","fTitle",p?.title,"Enter project name")}
+${area("Project Description","fDescription",p?.description)}
+<div class="form-group"><label class="field-label">Linked Long-term Life Goal</label><select class="field" id="fGoalLink">${goalOptions(p?.goalId)}</select></div>
+<div class="form-group"><label class="field-label">Priority</label><select class="field" id="fPriority">${["High","Medium","Low"].map(x=>`<option ${p?.priority===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="form-group"><label class="field-label">Status</label><select class="field" id="fStatus">${statusOptions(p?.status||"Not Started")}</select></div>
+${field("Target Date","fDate",p?.date,"","date")}`;
+document.getElementById("modalSave").onclick=saveProject;openModal()
+}
+function saveProject(){
+const title=val("fTitle").trim();if(!title){showToast("Enter a project name.");return}
+const r={...(projectById(editingRecord)||{}),id:editingRecord||uid(),title,description:val("fDescription"),goalId:val("fGoalLink"),priority:val("fPriority"),status:val("fStatus"),date:val("fDate"),updatedAt:new Date().toISOString()};
+upsert("business",r);closeModal();render()
+}
+
+/* WEEKLY AND DAILY PLANNING */
+function plannerPage(type){
+const isDaily=type==="daily",list=data[type].slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+const date=new Date().toISOString().slice(0,10);
+return `<div class="page-heading"><div><h1>${isDaily?"Daily Planner":"Weekly Planner"}</h1><div class="subtitle">${isDaily?"Turn weekly intentions into specific daily actions. Link activities to weekly goals and projects.":"Set weekly outcomes, priorities and the projects or life goals they support."}</div></div><button class="btn primary" onclick="openPlanModal('${type}')">＋ Add ${isDaily?"Activity":"Weekly Goal"}</button></div>
+${isDaily?`<div class="card" style="margin-bottom:16px"><div class="field-label">Today's activities</div><div class="stat-value">${data.daily.filter(x=>x.date===date&&x.status==="Completed").length} / ${data.daily.filter(x=>x.date===date).length}</div><div class="small">Completed activities today</div></div>`:""}
+${list.length?`<div class="record-list">${list.slice().reverse().map(x=>type==="daily"?taskCard(x):weeklyCard(x)).join("")}</div>`:`<div class="empty"><strong>No ${isDaily?"daily activities":"weekly goals"} yet</strong>${isDaily?"Add an activity and optionally connect it to a weekly goal or project.":"Create a weekly goal and connect it to a project or long-term life goal."}</div>`}`
+}
+function weeklyCard(w){
+const progress=weeklyProgress(w),linked=data.daily.filter(d=>String(d.weeklyId||"")===String(w.id)),done=linked.filter(d=>d.status==="Completed").length;
+return `<div class="card"><div class="goal-top"><div><h3>${escapeHTML(w.title)}</h3><div class="goal-meta">${priorityPill(w.priority)}<span class="pill">${escapeHTML(w.status||"Not Started")}</span>${w.projectId?`<span class="pill gold-pill">Project: ${escapeHTML(projectName(w.projectId)||"Unavailable")}</span>`:""}${w.goalId?`<span class="pill">Life goal: ${escapeHTML(goalName(w.goalId)||"Unavailable")}</span>`:""}</div></div><div><button class="icon-btn" onclick="openPlanModal('weekly',${jsArg(w.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('weekly',${jsArg(w.id)})">Delete</button></div></div>
+${w.description?`<div class="goal-description">${escapeHTML(w.description)}</div>`:""}<div class="goal-progress"><span style="width:${progress}%"></span></div><div class="goal-footer"><span class="small">${progress}% progress</span><span class="small">${done}/${linked.length} linked daily activities completed</span></div>
+<div class="toolbar" style="margin-top:12px"><button class="btn" onclick="openPlanModal('daily',null,${jsArg(w.id)})">＋ Add daily activity</button><button class="btn" onclick="goTo('daily')">Open Daily Planner</button></div></div>`
+}
+function taskCard(t){
+return `<div class="card"><div class="goal-top"><div><h3 style="${t.status==="Completed"?"text-decoration:line-through;color:var(--muted)":""}">${escapeHTML(t.title)}</h3><div class="goal-meta">${priorityPill(t.priority)}<span class="pill">${escapeHTML(t.status||"Not Started")}</span><span class="pill">${escapeHTML(t.date||"No date")}</span></div></div><div><button class="icon-btn" onclick="toggleTask(${jsArg(t.id)})">${t.status==="Completed"?"Reopen":"Complete"}</button><button class="icon-btn" onclick="openPlanModal('daily',${jsArg(t.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('daily',${jsArg(t.id)})">Delete</button></div></div>
+${t.description?`<div class="goal-description">${escapeHTML(t.description)}</div>`:""}
+<div class="goal-meta">${t.weeklyId?`<span class="pill gold-pill">Weekly: ${escapeHTML(weeklyName(t.weeklyId)||"Unavailable")}</span>`:""}${t.projectId?`<span class="pill">Project: ${escapeHTML(projectName(t.projectId)||"Unavailable")}</span>`:""}</div></div>`
+}
+function openPlanModal(type,id=null,preselectedWeekly=null){
+const item=id?(data[type]||[]).find(x=>String(x.id)===String(id)):null;
+editingRecord=item?item.id:null;modalType=type;
+const daily=type==="daily";
+document.getElementById("modalTitle").textContent=item?"Edit "+(daily?"Activity":"Weekly Goal"):"Add "+(daily?"Daily Activity":"Weekly Goal");
+let html=field(daily?"Activity Title *":"Weekly Goal Title *","fTitle",item?.title,"Enter a title")+area("Description / Notes","fDescription",item?.description);
+html+=field(daily?"Activity Date":"Week Starting","fDate",item?.date||(!item&&daily?new Date().toISOString().slice(0,10):""),"", "date");
+html+=`<div class="form-group"><label class="field-label">Priority</label><select class="field" id="fPriority">${["High","Medium","Low"].map(x=>`<option ${(item?.priority||"Medium")===x?"selected":""}>${x}</option>`).join("")}</select></div>`;
+html+=`<div class="form-group"><label class="field-label">Status</label><select class="field" id="fStatus">${statusOptions(item?.status||"Not Started")}</select></div>`;
+if(daily){
+html+=`<div class="modal-section-title">Link this activity</div>
+<div class="form-group"><label class="field-label">Link to Weekly Goal</label><select class="field" id="fWeeklyLink">${weeklyOptions(item?.weeklyId||preselectedWeekly)}</select></div>
+<div class="form-group"><label class="field-label">Link to Project</label><select class="field" id="fProjectLink">${projectOptions(item?.projectId)}</select></div>`;
+}else{
+html+=`<div class="modal-section-title">Connect this weekly goal</div>
+<div class="form-group"><label class="field-label">Link to Project</label><select class="field" id="fProjectLink">${projectOptions(item?.projectId)}</select></div>
+<div class="form-group"><label class="field-label">Link to Long-term Life Goal</label><select class="field" id="fGoalLink">${goalOptions(item?.goalId)}</select></div>`;
+}
+document.getElementById("modalBody").innerHTML=html;
+document.getElementById("modalSave").onclick=()=>savePlan(type);openModal()
+}
+function savePlan(type){
+const title=val("fTitle").trim();if(!title){showToast("Enter a title.");return}
+const daily=type==="daily";
+const r={...(editingRecord?(data[type].find(x=>String(x.id)===String(editingRecord))||{}):{}),id:editingRecord||uid(),title,description:val("fDescription"),date:val("fDate"),priority:val("fPriority"),status:val("fStatus"),updatedAt:new Date().toISOString()};
+if(daily){r.weeklyId=val("fWeeklyLink");r.projectId=val("fProjectLink")}
+else{r.projectId=val("fProjectLink");r.goalId=val("fGoalLink")}
+upsert(type,r);closeModal();render()
+}
+function toggleTask(id){
+const t=data.daily.find(x=>String(x.id)===String(id));if(!t)return;
+const old=t.status;t.status=old==="Completed"?"In Progress":"Completed";
+if(!saveData()){t.status=old;return}render();showToast(t.status==="Completed"?"Activity completed.":"Activity reopened.")
+}
+
+/* VISION BOARD */
+function visionPage(){
+return `<div class="page-heading"><div><h1>Vision Board</h1><div class="subtitle">A visual reminder of the life you are working towards.</div></div><button class="btn primary" onclick="openVisionModal()">＋ Add Vision</button></div>
+${data.vision.length?`<div class="vision-grid">${data.vision.slice().reverse().map(visionCard).join("")}</div>`:`<div class="empty"><strong>Your Vision Board is ready</strong>Add images, notes and life areas.</div>`}`
+}
+function visionCard(x){
+const img=typeof x.image==="string"&&x.image.startsWith("data:image/")?x.image:"";
+return `<div class="vision-card">${img?`<img class="vision-image" src="${escapeHTML(img)}" alt="${escapeHTML(x.title)}">`:`<div class="vision-image-placeholder">✧</div>`}<div class="vision-content"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.description||"")}</p>${x.lifeArea?`<span class="vision-area">${escapeHTML(x.lifeArea)}</span>`:""}<div style="text-align:right;margin-top:13px"><button class="icon-btn" onclick="editVision(${jsArg(x.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('vision',${jsArg(x.id)})">Delete</button></div></div></div>`
+}
+function openVisionModal(x=null){
+editingRecord=x?x.id:null;modalType="vision";selectedVisionImage=x?.image||null;document.getElementById("modalTitle").textContent=x?"Edit Vision":"Add Vision";
+document.getElementById("modalBody").innerHTML=`
+${field("Vision Title *","fVisionTitle",x?.title,"Give this vision a title")}
+<div class="form-group"><label class="field-label">Choose an Image</label><input class="field" type="file" id="fVisionImage" accept="image/*" onchange="previewVisionImage(this)"><div class="small">Images are saved in this browser. Maximum original file size: 5 MB.</div><img id="visionImagePreview" class="image-preview" src="${x?.image?escapeHTML(x.image):""}" style="${x?.image?"display:block":""}">${x?.image?`<button class="btn" type="button" onclick="removeVisionImage()">Remove image</button>`:""}</div>
+${area("Short Note","fVisionNote",x?.description)}
+<div class="form-group"><label class="field-label">Life Area *</label><select class="field" id="fVisionArea"><option value="">Select life area</option>${lifeAreas.map(a=>`<option ${x?.lifeArea===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select></div>`;
+document.getElementById("modalSave").onclick=saveVision;openModal()
+}
+function previewVisionImage(input){
+const f=input.files?.[0];if(!f)return;if(!f.type.startsWith("image/")||f.size>5*1024*1024){showToast("Choose an image smaller than 5 MB.");input.value="";return}
+const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,1400/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=img.width*scale;canvas.height=img.height*scale;canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);selectedVisionImage=canvas.toDataURL("image/jpeg",.82);const p=document.getElementById("visionImagePreview");p.src=selectedVisionImage;p.style.display="block"};img.src=reader.result};reader.onerror=()=>showToast("Could not read image.");reader.readAsDataURL(f)
+}
+function removeVisionImage(){selectedVisionImage=null;const p=document.getElementById("visionImagePreview");if(p){p.src="";p.style.display="none"}}
+function saveVision(){
+const title=val("fVisionTitle").trim(),lifeArea=val("fVisionArea");if(!title||!lifeAreas.includes(lifeArea)){showToast("Enter a title and select a life area.");return}
+upsert("vision",{id:editingRecord||uid(),title,description:val("fVisionNote"),lifeArea,image:selectedVisionImage||null,updatedAt:new Date().toISOString()});closeModal();render()
+}
+function editVision(id){const x=data.vision.find(a=>String(a.id)===String(id));if(x)openVisionModal(x)}
+
+/* GENERAL SECTIONS */
+const sectionDescriptions={
+milestones:"Record important milestones in your life.",inbox:"Capture ideas, tasks and important things that need attention.",
+habits:"Keep track of the habits and routines you want to build.",accountability:"Monitor commitments and follow through.",
+achievements:"Keep a record of important wins.",health:"Keep notes about health and wellness priorities.",
+journal:"Write down thoughts, experiences and reflections.",learning:"Track subjects, skills and learning activities.",
+knowledge:"Store useful knowledge and information.",spiritual:"Record spiritual growth activities and reflections.",
+finance:"Keep notes and records related to your financial life.",life:"Track important personal responsibilities.",
+ideas:"Capture ideas, opportunities and useful resources.",decisions:"Record important decisions and reflect on their outcomes.",
+reviews:"Record periodic reviews of your progress.",balance:"Reflect on the different areas of your life."
+};
+function genericPage(type){
+const records=data[type]||[];
+return `<div class="page-heading"><div><h1>${escapeHTML(pageNames[type]||type)}</h1><div class="subtitle">${escapeHTML(sectionDescriptions[type]||"Organise and manage this area of your life.")}</div></div><button class="btn primary" onclick="openGenericModal(${jsArg(type)})">＋ Add New</button></div>
+${records.length?`<div class="record-list">${records.slice().reverse().map(x=>`<div class="card"><div class="goal-top"><div><h3>${escapeHTML(x.title)}</h3><div class="small">${escapeHTML(x.date||x.createdAt||"")}</div></div><div><button class="icon-btn" onclick="editGeneric(${jsArg(type)},${jsArg(x.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord(${jsArg(type)},${jsArg(x.id)})">Delete</button></div></div>${x.description?`<div class="goal-description">${escapeHTML(x.description)}</div>`:""}</div>`).join("")}</div>`:`<div class="empty"><strong>Nothing here yet</strong>Start adding records to your ${escapeHTML(pageNames[type]||"workspace")}.</div>`}`
+}
+function openGenericModal(type,x=null){
+if(!Object.prototype.hasOwnProperty.call(defaultData,type))return;
+editingRecord=x?x.id:null;modalType=type;document.getElementById("modalTitle").textContent=x?"Edit Record":"Add to "+pageNames[type];
+document.getElementById("modalBody").innerHTML=field("Title *","fTitle",x?.title,"Enter a title")+area("Description / Notes","fDescription",x?.description)+field("Date","fExtra",x?.date,"","date");
+document.getElementById("modalSave").onclick=saveGeneric;openModal()
+}
+function saveGeneric(){
+const title=val("fTitle").trim();if(!title){showToast("Please enter a title.");return}
+upsert(modalType,{id:editingRecord||uid(),title,description:val("fDescription"),date:val("fExtra"),updatedAt:new Date().toISOString()});closeModal();render()
+}
+function editGeneric(type,id){const x=data[type].find(a=>String(a.id)===String(id));if(x)openGenericModal(type,x)}
+
+/* SHARED FORM AND DATA HELPERS */
+function field(label,id,value="",placeholder="",type="text"){
+return `<div class="form-group"><label class="field-label" for="${id}">${escapeHTML(label)}</label><input class="field" id="${id}" type="${type}" value="${escapeHTML(value??"")}" placeholder="${escapeHTML(placeholder)}"></div>`
+}
+function area(label,id,value=""){
+return `<div class="form-group"><label class="field-label" for="${id}">${escapeHTML(label)}</label><textarea class="field" id="${id}" placeholder="Add details...">${escapeHTML(value||"")}</textarea></div>`
+}
+function val(id){return document.getElementById(id)?.value??""}
+function upsert(type,record){
+const list=data[type],index=list.findIndex(x=>String(x.id)===String(record.id)),previous=index>=0?{...list[index]}:null;
+if(index>=0)list[index]={...list[index],...record};else list.push(record);
+if(!saveData()){if(index>=0)list[index]=previous;else data[type]=list.filter(x=>x.id!==record.id);return false}
+showToast("Saved successfully.");return true
+}
+function deleteRecord(type,id){
+if(!Array.isArray(data[type]))return;if(!confirm("Delete this record?"))return;
+const old=data[type];data[type]=old.filter(x=>String(x.id)!==String(id));
+if(!saveData()){data[type]=old;return}render();showToast("Record deleted.")
+}
+function openModal(){document.getElementById("modalBackdrop").classList.add("show")}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("show");editingRecord=null;modalType=null;selectedVisionImage=null}
+
+/* ANALYTICS */
+function analyticsPage(){
+const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
+const avg=total?Math.round(data.goals.reduce((s,g)=>s+(Number(g.progress)||0),0)/total):0;
+return `<div class="page-heading"><div><h1>Progress Analytics</h1><div class="subtitle">A simple overview of your progress across goals, projects and plans.</div></div></div>
+<div class="grid grid-4"><div class="card"><div class="stat-label">Total Goals</div><div class="stat-value">${total}</div></div><div class="card"><div class="stat-label">Completed Goals</div><div class="stat-value">${completed}</div></div><div class="card"><div class="stat-label">Average Goal Progress</div><div class="stat-value">${avg}%</div></div><div class="card"><div class="stat-label">Projects</div><div class="stat-value">${data.business.length}</div></div></div>
+<div class="section-head"><h2>Weekly Goal Progress</h2></div><div class="record-list">${data.weekly.length?data.weekly.map(w=>`<div class="card"><h3>${escapeHTML(w.title)}</h3><div class="goal-progress"><span style="width:${weeklyProgress(w)}%"></span></div><div class="small" style="margin-top:8px">${weeklyProgress(w)}% complete</div></div>`).join(""):`<div class="empty">No weekly goals to analyse yet.</div>`}</div>`
+}
+
+/* CALENDAR */
+function calendarPage(){
+const today=new Date(),year=today.getFullYear(),month=today.getMonth(),first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
+const activities=data.daily.filter(x=>x.date);
+return `<div class="page-heading"><div><h1>Calendar</h1><div class="subtitle">Your date-based overview of planned daily activities.</div></div></div><div class="card"><h2>${today.toLocaleDateString(undefined,{month:"long",year:"numeric"})}</h2><div class="grid" style="grid-template-columns:repeat(7,1fr);gap:6px">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="small" style="text-align:center;padding:8px">${d}</div>`).join("")}${Array.from({length:first},()=>"<div></div>").join("")}${Array.from({length:days},(_,i)=>{const date=year+"-"+String(month+1).padStart(2,"0")+"-"+String(i+1).padStart(2,"0"),n=activities.filter(a=>a.date===date).length;return `<div style="text-align:center;padding:10px 2px;border:1px solid ${i+1===today.getDate()?"var(--gold)":"var(--line)"};border-radius:8px;font-size:12px;${n?"background:rgba(213,173,99,.1)":""}">${i+1}${n?`<div class="small gold">${n} plan</div>`:""}</div>`}).join("")}</div></div>`
+}
+
+/* SETTINGS AND BACKUP */
+function settingsPage(){
+return `<div class="page-heading"><div><h1>Settings & Backup</h1><div class="subtitle">Manage and back up your MY LIFE OS data.</div></div></div>
+<div class="grid grid-2"><div class="card"><h2>Export your data</h2><p class="small">Download a JSON backup of all workspace records, including Vision Board images and planning links.</p><button class="btn primary" onclick="exportData()">Export JSON Backup</button></div>
+<div class="card"><h2>Import your data</h2><p class="small">Restore a previous MY LIFE OS JSON backup.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn" style="margin-top:10px" onclick="importData()">Import Backup</button></div></div>
+<div class="card" style="margin-top:16px"><h2>Browser Storage</h2><p class="small">Your records are stored in this browser. Clearing browser data may remove them. Export a backup regularly.</p></div>`
+}
+function exportData(){
+try{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-life-os-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
+catch(e){showToast("Backup could not be exported.")}
+}
+function importData(){
+const f=document.getElementById("importFile")?.files?.[0];if(!f){showToast("Choose a backup file first.");return}
+if(!confirm("Importing will replace current workspace records. Have you exported a backup of your current data?"))return;
+const reader=new FileReader();reader.onload=()=>{
+try{const imported=JSON.parse(reader.result);if(!imported||typeof imported!=="object"||Array.isArray(imported))throw Error("Invalid backup");
+const next={...cloneDefaults(),...imported};Object.keys(defaultData).forEach(k=>{if(!Array.isArray(next[k]))throw Error("Invalid collection "+k)});
+const old=data;data=next;if(!saveData()){data=old;return}window.selectedGoalYear=currentYear;currentPage="dashboard";render();showToast("Backup imported successfully.")
+}catch(e){console.error(e);showToast("Invalid MY LIFE OS backup.")}};
+reader.onerror=()=>showToast("Could not read the backup file.");reader.readAsText(f)
+}
+
+/* MOBILE DEPARTMENTS */
+function morePage(){
+const groups=[["Personal Direction",["mygoals","vision","milestones"]],["Planning & Execution",["inbox","daily","weekly","habits","accountability","achievements"]],["Personal Development",["health","journal","learning","knowledge","spiritual"]],["Wealth & Professional",["finance","business"]],["Organisation",["life","ideas","decisions"]],["Insights & Settings",["calendar","analytics","balance","reviews","settings"]]];
+return `<div class="page-heading"><div><h1>Departments</h1><div class="subtitle">Explore the different areas of your personal workspace.</div></div></div>${groups.map(([group,pages])=>`<div class="section-head"><h2>${group}</h2></div><div class="quick-grid">${pages.map(p=>`<button class="quick-link" onclick="goTo(${jsArg(p)})"><strong>${escapeHTML(pageNames[p])}</strong><span>Open section</span></button>`).join("")}</div>`).join("")}`
+}
+render();
+</script>
+</body>
+</html>
