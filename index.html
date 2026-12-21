@@ -162,6 +162,69 @@ img { max-width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
+
+/* MY HUB premium dashboard — dashboard-only styling */
+.hub-dashboard{--hub-gold:#d8b36b;--hub-gold-soft:#f0d49b;--hub-card:#11141a;--hub-line:#292d36;--hub-muted:#9299a8;display:flex;flex-direction:column;gap:22px}
+.hub-welcome{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:200px;padding:30px 34px;border:1px solid #34302a;border-radius:20px;background:radial-gradient(ellipse at 82% 45%,rgba(213,173,99,.13),transparent 35%),linear-gradient(120deg,#17191f 0%,#101216 68%,#17150f 100%)}
+.hub-welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(213,173,99,.13);border-radius:50%;right:54px;top:-115px;box-shadow:0 0 0 24px rgba(213,173,99,.025),0 0 0 48px rgba(213,173,99,.02);pointer-events:none}
+.hub-welcome-copy{position:relative;z-index:1}.hub-eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:750;color:var(--hub-gold);text-transform:uppercase}.hub-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9ec9a5;margin:0 8px 1px 0;box-shadow:0 0 10px rgba(158,201,165,.35)}
+.hub-welcome h1{font-size:clamp(27px,3.2vw,38px);letter-spacing:-1.1px;margin:14px 0 8px;color:#f4f1e9;font-weight:720}.hub-welcome p{margin:0;color:#a9afba;font-size:14px;line-height:1.7}.hub-date{margin-top:22px;color:#d9c8a7;font-size:12px;letter-spacing:.2px}.hub-welcome-mark{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:105px;height:105px;border:1px solid rgba(213,173,99,.3);border-radius:50%;color:var(--hub-gold-soft);background:rgba(10,11,13,.25);flex-shrink:0;margin:0 22px}.hub-welcome-mark span{font-size:37px;line-height:1}.hub-welcome-mark small{font-size:8px;letter-spacing:2px;margin-top:7px;color:#b8a27b}
+.hub-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.hub-stat-card{min-width:0;padding:20px 19px 17px;border:1px solid var(--hub-line);border-radius:15px;background:linear-gradient(145deg,#14171d,#101216);box-shadow:0 8px 24px rgba(0,0,0,.08)}.hub-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9299a8;font-size:9px;letter-spacing:1.1px;font-weight:700}.hub-stat-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--hub-gold);font-size:17px;background:rgba(213,173,99,.09)}.hub-stat-value{margin-top:13px;font-size:32px;line-height:1.1;letter-spacing:-1px;font-weight:730;color:#f5f2eb}.hub-stat-unit{font-size:16px;letter-spacing:0;color:#747c89;font-weight:500}.hub-stat-foot{min-height:16px;margin-top:7px;font-size:11px;color:#858d9b}.hub-mini-track,.hub-goal-track{height:4px;margin-top:15px;background:#292d35;border-radius:20px;overflow:hidden}.hub-mini-track span,.hub-goal-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#b48a42,var(--hub-gold-soft))}.hub-text-action{padding:0;margin-top:11px;border:0;background:none;color:var(--hub-gold-soft);font-size:11px}.hub-text-action span{margin-left:5px}
+.hub-main-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px}.hub-panel{min-width:0;padding:23px;border:1px solid var(--hub-line);border-radius:17px;background:linear-gradient(145deg,#13161c,#101216)}.hub-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.hub-panel-heading h2{margin:7px 0 5px;font-size:19px;letter-spacing:-.3px;color:#f0f1f3}.hub-panel-heading p{margin:0;color:#8d95a3;font-size:11px;line-height:1.6}.hub-outline-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #393b3f;border-radius:9px;background:#171a20;color:#d5d8df;font-size:11px;white-space:nowrap}.hub-outline-btn:hover{border-color:#9b7b43;color:var(--hub-gold-soft)}.hub-outline-btn span{color:var(--hub-gold)}
+.hub-priority-list{border-top:1px solid #282c34}.hub-priority-row{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid #252932}.hub-check{width:19px;height:19px;flex-shrink:0;border:1px solid #626875;border-radius:6px;background:transparent}.hub-check:hover{border-color:var(--hub-gold);background:rgba(213,173,99,.12)}.hub-priority-copy{flex:1;min-width:0}.hub-priority-copy strong{display:block;overflow-wrap:anywhere;color:#e8eaf0;font-size:12px;font-weight:600}.hub-priority-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:7px;color:#777f8d;font-size:10px}.hub-priority-number{color:var(--hub-gold);font-size:9px;letter-spacing:1px}.hub-priority-tag{padding:3px 6px;border-radius:5px;background:#22262d;color:#aeb4bf;font-size:9px}.hub-priority-tag.is-high{background:rgba(228,119,119,.1);color:#e8a09a}.hub-edit-action{border:0;background:transparent;color:#9299a8;font-size:10px}.hub-edit-action:hover{color:var(--hub-gold-soft)}.hub-list-foot{padding-top:14px;color:#89909d;font-size:10px}.hub-list-foot button{border:0;background:none;color:var(--hub-gold-soft);font-size:10px;margin-left:4px}.hub-empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 10px 10px}.hub-empty-state>span{display:grid;place-items:center;width:40px;height:40px;border:1px solid #4c4536;border-radius:50%;color:var(--hub-gold);font-size:18px}.hub-empty-state strong{margin-top:13px;font-size:13px}.hub-empty-state p{margin:7px 0 15px;color:#8d95a3;font-size:11px;line-height:1.6}
+.hub-action-grid{display:grid;grid-template-columns:1fr;gap:9px}.hub-action{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px;border:1px solid #282c34;border-radius:11px;background:#15181e;color:#f0f1f4}.hub-action:hover{border-color:#6c5937;background:#191b20}.hub-action-icon{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border:1px solid rgba(213,173,99,.15);border-radius:10px;background:rgba(213,173,99,.08);color:var(--hub-gold-soft);font-size:17px}.hub-action>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.hub-action strong{font-size:11px;font-weight:650}.hub-action small{font-size:10px;color:#858d9a}.hub-action>b{font-size:12px;color:#8c7855;font-weight:400}
+.hub-goals-panel .hub-panel-heading{margin-bottom:16px}.hub-goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hub-goal-item{display:block;min-width:0;text-align:left;padding:15px;border:1px solid #2a2e37;border-radius:12px;background:#15181e;color:#f0f1f4}.hub-goal-item:hover{border-color:#74603c}.hub-goal-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.hub-goal-title-row strong{font-size:11px;line-height:1.5;overflow-wrap:anywhere}.hub-goal-title-row>span{flex-shrink:0;color:var(--hub-gold-soft);font-size:11px}.hub-goal-track{margin-top:13px}.hub-goal-meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;color:#828a98;font-size:9px}.hub-goal-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hub-empty-goals{display:flex;align-items:center;gap:13px;padding:14px;border:1px dashed #343843;border-radius:12px}.hub-empty-goals>span{font-size:24px;color:var(--hub-gold)}.hub-empty-goals>div{flex:1}.hub-empty-goals strong{font-size:12px}.hub-empty-goals p{margin:5px 0 0;color:#8d95a3;font-size:10px}.hub-bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hub-mantra,.hub-review-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #292d35;border-radius:14px;background:#12151a}.hub-mantra-mark{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:12px;background:rgba(213,173,99,.1);color:var(--hub-gold);font-size:20px}.hub-mantra strong{display:block;margin-top:7px;font-size:14px;color:#f0e8d8}.hub-mantra p{margin:5px 0 0;color:#858d9a;font-size:10px;line-height:1.6}.hub-review-card{width:100%;text-align:left;color:#eceef2}.hub-review-icon{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#1d2027;color:var(--hub-gold);font-size:22px}.hub-review-card>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}.hub-review-card strong{font-size:12px}.hub-review-card small{font-size:10px;color:#8d95a3;line-height:1.5}.hub-review-card>b{color:var(--hub-gold);font-weight:400}
+@media(max-width:1100px){.hub-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-main-grid{grid-template-columns:minmax(0,1fr) minmax(270px,.8fr)}.hub-goal-grid{grid-template-columns:1fr}.hub-goal-item{padding:13px}.hub-welcome-mark{margin-right:0}}
+@media(max-width:760px){.hub-dashboard{gap:15px}.hub-welcome{min-height:0;padding:23px 20px;border-radius:16px}.hub-welcome h1{font-size:27px;line-height:1.2}.hub-welcome p{max-width:420px;font-size:12px}.hub-welcome-mark{width:66px;height:66px;margin-left:10px}.hub-welcome-mark span{font-size:25px}.hub-welcome-mark small{font-size:6px;letter-spacing:1px}.hub-welcome:after{right:-100px}.hub-stat-grid{gap:10px}.hub-stat-card{padding:15px 13px;border-radius:12px}.hub-stat-top{font-size:8px;letter-spacing:.6px}.hub-stat-icon{width:26px;height:26px}.hub-stat-value{font-size:27px}.hub-stat-foot{font-size:10px;line-height:1.5}.hub-main-grid{grid-template-columns:1fr;gap:14px}.hub-panel{padding:18px;border-radius:14px}.hub-panel-heading h2{font-size:18px}.hub-panel-heading p{font-size:10px}.hub-goal-grid{grid-template-columns:1fr}.hub-bottom-row{grid-template-columns:1fr;gap:10px}.hub-empty-goals{flex-wrap:wrap}.hub-empty-goals>div{min-width:calc(100% - 60px)}.hub-empty-goals .hub-outline-btn{margin-left:55px}}
+@media(max-width:390px){.hub-welcome-mark{display:none}.hub-stat-card{padding:13px 10px}.hub-stat-top{align-items:flex-start}.hub-stat-value{font-size:25px}.hub-panel-heading{gap:8px}.hub-panel-heading>.hub-outline-btn{padding:8px;font-size:10px}.hub-priority-row{gap:9px}.hub-edit-action{padding:4px}.hub-goal-meta{font-size:8px}}
+
+
+
+/* Unified Reviews hub */
+.reviews-hub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.reviews-hub-tab{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);cursor:pointer}
+.reviews-hub-tab>span{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(213,173,99,.1);color:var(--hub-gold);font-size:20px}
+.reviews-hub-tab strong{font-size:13px}.reviews-hub-tab small{margin-top:4px;color:var(--muted);font-size:11px}
+.reviews-hub-tab.active{border-color:var(--hub-gold);box-shadow:inset 0 0 0 1px rgba(213,173,99,.18);background:rgba(213,173,99,.045)}
+.reviews-hub-content>.page-heading{display:none}
+@media(max-width:620px){.reviews-hub-tabs{grid-template-columns:1fr}.reviews-hub-tab{padding:13px}.reviews-hub-content .hub-review-layout{grid-template-columns:1fr}.reviews-hub-content .hub-review-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Connected planning, weekly reviews and insight refinements */
+.hub-overdue-note{margin-top:10px;padding:10px 12px;border:1px solid rgba(228,119,119,.25);border-radius:9px;background:rgba(228,119,119,.06);color:#e7a09a;font-size:10px}
+.hub-link-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hub-review-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px}
+.hub-review-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hub-review-form .form-group{margin:0}
+.hub-review-form .wide{grid-column:1/-1}
+.hub-review-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hub-review-metric{padding:16px;border:1px solid var(--line);background:var(--panel);border-radius:12px}
+.hub-review-metric .stat-value{font-size:25px}
+.hub-review-record{padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.hub-review-record h3{margin-bottom:5px}
+.hub-review-record p{margin:9px 0 0;font-size:12px;color:var(--muted);line-height:1.6;white-space:pre-wrap}
+.hub-insight-bar{height:7px;background:#282d36;border-radius:10px;overflow:hidden;margin-top:8px}
+.hub-insight-bar span{display:block;height:100%;background:linear-gradient(90deg,#b48a42,var(--gold2))}
+@media(max-width:760px){.hub-review-layout{grid-template-columns:1fr}.hub-review-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-review-form{grid-template-columns:1fr}.hub-review-form .wide{grid-column:auto}}
+
+
+/* Reliability pass: small-screen touch comfort and resilient layouts */
+button,.btn,.icon-btn,.nav-item,.department-toggle,.mobile-nav button{touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:760px){
+  .btn{min-height:42px;padding:11px 13px}
+  .icon-btn{min-height:40px;min-width:40px}
+  .goal-top{flex-wrap:wrap}
+  .goal-top>div:last-child{display:flex;flex-wrap:wrap;gap:3px}
+  .toolbar>.field,.toolbar>select{min-width:0;max-width:100%}
+  .card,.goal-card{overflow-wrap:anywhere}
+  .mobile-nav button{min-height:58px;padding:7px 2px}
+  .modal-backdrop{padding:8px;align-items:flex-end}
+  .modal{max-height:92dvh;padding:18px;border-radius:16px 16px 10px 10px}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions .btn{flex:1 1 auto}
+}
+@media(max-width:360px){.content{padding-left:11px;padding-right:11px}.grid-4{gap:9px}.hub-stat-value{font-size:23px}.page-heading>.btn{max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -177,6 +240,7 @@ img { max-width: 100%; }
 <div class="nav-label">Planning & Execution</div>
 <button class="nav-item" data-page="inbox"><span class="nav-icon">▣</span> Command Centre Inbox</button>
 <button class="nav-item" data-page="daily"><span class="nav-icon">☷</span> Daily Planner</button>
+<button class="nav-item" data-page="reviews"><span class="nav-icon">✎</span> Reviews</button>
 <button class="nav-item" data-page="weekly"><span class="nav-icon">▦</span> Weekly Planner</button>
 <button class="nav-item" data-page="habits"><span class="nav-icon">↻</span> Habits & Routines</button>
 <button class="nav-item" data-page="accountability"><span class="nav-icon">✓</span> Accountability Tracker</button>
@@ -190,7 +254,7 @@ img { max-width: 100%; }
 <button class="department-toggle" data-dept="organisation"><span class="left"><span class="nav-icon">▤</span> Organisation</span><span class="chevron">⌄</span></button>
 <div class="department-items" id="dept-organisation"><button class="nav-item" data-page="life">Life Management</button><button class="nav-item" data-page="ideas">Ideas & Resources</button><button class="nav-item" data-page="decisions">Decision Journal</button></div>
 <button class="department-toggle" data-dept="insights"><span class="left"><span class="nav-icon">⌁</span> Insights & Settings</span><span class="chevron">⌄</span></button>
-<div class="department-items" id="dept-insights"><button class="nav-item" data-page="calendar">Calendar</button><button class="nav-item" data-page="analytics">Progress Analytics</button><button class="nav-item" data-page="balance">Life Balance Review</button><button class="nav-item" data-page="reviews">Review System</button><button class="nav-item" data-page="settings">Settings & Backup</button></div>
+<div class="department-items" id="dept-insights"><button class="nav-item" data-page="calendar">Calendar</button><button class="nav-item" data-page="analytics">Progress Analytics</button><button class="nav-item" data-page="balance">Life Balance Review</button><button class="nav-item" data-page="settings">Settings & Backup</button></div>
 <div class="sidebar-bottom">MY HUB · Personal Workspace</div>
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
@@ -213,7 +277,7 @@ accountability:"Accountability Tracker",achievements:"Achievements",health:"Heal
 journal:"Journal & Reflection",learning:"Learning & Development",knowledge:"Knowledge Library",
 spiritual:"Spiritual Growth",finance:"Finance",business:"Business & Projects",life:"Life Management",
 ideas:"Ideas & Resources",decisions:"Decision Journal",calendar:"Calendar",analytics:"Progress Analytics",
-balance:"Life Balance Review",reviews:"Review System",settings:"Settings & Backup",more:"Departments"
+balance:"Life Balance Review",reviews:"Reviews",settings:"Settings & Backup",more:"Departments"
 };
 const lifeAreas=[
 "Personal Development","Spiritual Life","Physical Health & Wellness","Mental & Emotional Well-being",
@@ -222,25 +286,28 @@ const lifeAreas=[
 "Service & Contribution","Life Purpose & Legacy"
 ];
 const currentYear=new Date().getFullYear();
+function localDateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function dateOffsetKey(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return localDateKey(d)}
 const defaultData={
 goals:[],vision:[],milestones:[],inbox:[],daily:[],weekly:[],habits:[],accountability:[],
 achievements:[],health:[],journal:[],learning:[],knowledge:[],spiritual:[],finance:[],
-business:[],life:[],ideas:[],decisions:[],reviews:[],balance:[]
+business:[],life:[],ideas:[],decisions:[],reviews:[],dailyReviews:[],balance:[]
 };
 function cloneDefaults(){return JSON.parse(JSON.stringify(defaultData))}
+let storageLoadIssue=false,recoveryWrite=false;
 function loadData(){
 try{
 const saved=localStorage.getItem(storeKey);if(!saved)return cloneDefaults();
-const parsed=JSON.parse(saved);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return cloneDefaults();
+const parsed=JSON.parse(saved);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)){storageLoadIssue=true;return cloneDefaults();}
 const merged={...cloneDefaults(),...parsed};
-Object.keys(defaultData).forEach(k=>{if(!Array.isArray(merged[k]))merged[k]=[]});
+Object.keys(defaultData).forEach(k=>{if(!Array.isArray(merged[k])){if(Object.prototype.hasOwnProperty.call(parsed,k))storageLoadIssue=true;merged[k]=[]}});
 return merged;
-}catch(e){console.error(e);return cloneDefaults()}
+}catch(e){console.error("MY HUB could not read saved workspace data:",e);storageLoadIssue=true;return cloneDefaults()}
 }
-let data=loadData(),currentPage="dashboard",editingRecord=null,modalType=null;
+let data=loadData(),currentPage="dashboard",editingRecord=null,modalType=null,dailyReviewEditing=null,reviewTab="daily";
 window.selectedGoalYear=currentYear;let selectedVisionImage=null;
 function saveData(){
-try{localStorage.setItem(storeKey,JSON.stringify(data));return true}
+try{if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}localStorage.setItem(storeKey,JSON.stringify(data));return true}
 catch(e){console.error(e);showToast("Could not save. Export a backup and check available browser storage.");return false}
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
@@ -249,7 +316,8 @@ function jsArg(v){return JSON.stringify(String(v??"")).replace(/</g,"\\u003c").r
 function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),3000)}
 function closeSidebar(){sidebar.classList.remove("mobile-open");overlay.classList.remove("show");const b=document.querySelector(".menu-btn");if(b)b.setAttribute("aria-expanded","false")}
 function toggleSidebar(){const open=sidebar.classList.toggle("mobile-open");overlay.classList.toggle("show");const b=document.querySelector(".menu-btn");if(b)b.setAttribute("aria-expanded",String(open))}
-function goTo(p){if(!pageNames[p])p="dashboard";currentPage=p;closeSidebar();render()}
+function goTo(p){if(p==="dailyReview"){reviewTab="daily";p="reviews"}if(!pageNames[p])p="dashboard";currentPage=p;closeSidebar();render()}
+function openReviewTab(tab){reviewTab=tab==="weekly"?"weekly":"daily";goTo("reviews")}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.page)));
 document.querySelectorAll("[data-mobile]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.mobile)));
 document.querySelectorAll("[data-dept]").forEach(b=>b.addEventListener("click",()=>{
@@ -267,6 +335,7 @@ else if(currentPage==="mygoals")c.innerHTML=goalsPage();
 else if(currentPage==="vision")c.innerHTML=visionPage();
 else if(currentPage==="settings")c.innerHTML=settingsPage();
 else if(currentPage==="analytics")c.innerHTML=analyticsPage();
+else if(currentPage==="reviews")c.innerHTML=reviewsHubPage();
 else if(currentPage==="calendar")c.innerHTML=calendarPage();
 else if(currentPage==="more")c.innerHTML=morePage();
 else if(currentPage==="daily")c.innerHTML=plannerPage("daily");
@@ -277,28 +346,48 @@ else c.innerHTML=genericPage(currentPage);
 
 /* DASHBOARD */
 function dashboardPage(){
-const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
-const today=new Date().toISOString().slice(0,10);
-const todayTasks=data.daily.filter(x=>x.date===today),done=todayTasks.filter(x=>x.status==="Completed").length;
-return `<div class="page-heading"><div><h1>Dashboard</h1><div class="subtitle">Your personal overview. Stay intentional and keep moving forward.</div></div><div class="small">${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</div></div>
-<div class="grid grid-4">
-<div class="card"><div class="stat-label">Total Goals</div><div class="stat-value">${total}</div><div class="stat-note">Across all target years</div></div>
-<div class="card"><div class="stat-label">Completed Goals</div><div class="stat-value">${completed}</div><div class="stat-note">Long-term goals completed</div></div>
-<div class="card"><div class="stat-label">Today's Activities</div><div class="stat-value">${done}/${todayTasks.length}</div><div class="stat-note">Daily activities completed</div></div>
-<div class="card"><div class="stat-label">Active Projects</div><div class="stat-value">${data.business.filter(p=>p.status!=="Completed").length}</div><div class="stat-note">Projects not yet completed</div></div>
-</div>
-<div class="section-head"><h2>Quick Access</h2></div><div class="quick-grid">
-<button class="quick-link" onclick="goTo('mygoals')"><span>◎</span><strong>my goals</strong><span>Long-term life goals</span></button>
-<button class="quick-link" onclick="goTo('business')"><span>◇</span><strong>Projects</strong><span>Manage projects and outcomes</span></button>
-<button class="quick-link" onclick="goTo('weekly')"><span>▦</span><strong>Weekly Planner</strong><span>Plan weekly outcomes</span></button>
-<button class="quick-link" onclick="goTo('daily')"><span>☷</span><strong>Daily Planner</strong><span>Turn weekly goals into action</span></button>
-<button class="quick-link" onclick="goTo('vision')"><span>✧</span><strong>Vision Board</strong><span>Keep your vision visible</span></button>
-<button class="quick-link" onclick="goTo('inbox')"><span>▣</span><strong>Command Centre Inbox</strong><span>Capture things for attention</span></button>
-</div>
-<div class="section-head"><h2>Today's Activities</h2><button class="btn" onclick="goTo('daily')">Open planner</button></div>
-${todayTasks.length?`<div class="record-list">${todayTasks.map(taskCard).join("")}</div>`:`<div class="empty"><strong>No activities planned for today</strong>Add activities in your Daily Planner.</div>`}
-<div class="section-head"><h2>Recent Goals</h2><button class="btn" onclick="goTo('mygoals')">View all</button></div>
-${data.goals.length?`<div class="goal-list">${data.goals.slice(-3).reverse().map(goalCard).join("")}</div>`:`<div class="empty"><strong>No goals added yet</strong>Create your first goal in my goals.</div>`}`
+ const now=new Date(),today=localDateKey(now),yesterday=dateOffsetKey(-1);
+ const dateLabel=now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const hour=now.getHours(),greeting=hour<12?"Good morning":hour<18?"Good afternoon":"Good evening";
+ const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
+ const goalProgress=total?Math.round(data.goals.reduce((sum,g)=>sum+Math.max(0,Math.min(100,Number(g.progress)||0)),0)/total):0;
+ const activeProjects=data.business.filter(p=>p.status!=="Completed").length;
+ const todayTasks=data.daily.filter(x=>x.date===today),done=todayTasks.filter(x=>x.status==="Completed").length;
+ const overdue=data.daily.filter(x=>x.date&&x.date<today&&x.status!=="Completed").sort((a,b)=>{const rank={"Urgent":0,"High":1,"Medium":2,"Low":3};return (rank[a.priority]??4)-(rank[b.priority]??4)||String(a.date).localeCompare(String(b.date))});
+ const openTasks=data.daily.filter(x=>(x.date===today||(x.date&&x.date<today))&&x.status!=="Completed").slice().sort((a,b)=>{
+  const rank={"Urgent":0,"High":1,"Medium":2,"Normal":2,"Low":3};
+  const aOverdue=a.date<today?0:1,bOverdue=b.date<today?0:1;
+  return aOverdue-bOverdue||(rank[a.priority]??4)-(rank[b.priority]??4)||String(a.date||"").localeCompare(String(b.date||""));
+ });
+ const priorities=openTasks.slice(0,4);
+ const activeGoals=data.goals.filter(g=>g.status!=="Completed").slice().sort((a,b)=>(Number(b.progress)||0)-(Number(a.progress)||0)).slice(0,3);
+ const latestReview=data.reviews.slice().sort((a,b)=>String(b.date||b.createdAt||"").localeCompare(String(a.date||a.createdAt||"")))[0];
+ const progressWidth=n=>Math.max(0,Math.min(100,Number(n)||0));
+ return `<div class="hub-dashboard">
+ <section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}, welcome back.</h1><p>Make today count. Keep your attention on what matters most.</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>
+ <section class="hub-stat-grid" aria-label="Your progress">
+ <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE GOALS</span><span class="hub-stat-icon">◎</span></div><div class="hub-stat-value">${total-completed}<span class="hub-stat-unit"> / ${total}</span></div><div class="hub-stat-foot">${completed} completed so far</div><div class="hub-mini-track"><span style="width:${total?Math.round(completed/total*100):0}%"></span></div></div>
+ <div class="hub-stat-card"><div class="hub-stat-top"><span>TODAY'S TASKS</span><span class="hub-stat-icon">☷</span></div><div class="hub-stat-value">${done}<span class="hub-stat-unit"> / ${todayTasks.length}</span></div><div class="hub-stat-foot">${todayTasks.length?Math.round(done/todayTasks.length*100):0}% of today's plan complete</div><div class="hub-mini-track"><span style="width:${todayTasks.length?Math.round(done/todayTasks.length*100):0}%"></span></div></div>
+ <div class="hub-stat-card"><div class="hub-stat-top"><span>GOAL PROGRESS</span><span class="hub-stat-icon">↗</span></div><div class="hub-stat-value">${goalProgress}<span class="hub-stat-unit">%</span></div><div class="hub-stat-foot">Average progress across goals</div><div class="hub-mini-track"><span style="width:${goalProgress}%"></span></div></div>
+ <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE PROJECTS</span><span class="hub-stat-icon">◇</span></div><div class="hub-stat-value">${activeProjects}</div><div class="hub-stat-foot">Projects still in progress</div><button class="hub-text-action" onclick="goTo('business')">View projects <span>↗</span></button></div>
+ </section>
+ <div class="hub-main-grid">
+ <section class="hub-panel hub-priorities"><div class="hub-panel-heading"><div><div class="hub-eyebrow">FOCUS FOR TODAY</div><h2>Today's priorities</h2><p>Overdue work appears first, followed by today's open activities.</p></div><button class="hub-outline-btn" onclick="goTo('daily')">Open planner <span>↗</span></button></div>
+ ${overdue.length?`<div class="hub-overdue-note">⚠ ${overdue.length} overdue ${overdue.length===1?"activity needs":"activities need"} attention.</div>`:""}
+ ${priorities.length?`<div class="hub-priority-list">${priorities.map((task,i)=>`<div class="hub-priority-row"><button class="hub-check" aria-label="Complete ${escapeHTML(task.title||'task')}" onclick="toggleTask(${jsArg(task.id)})"></button><div class="hub-priority-copy"><strong>${escapeHTML(task.title||"Untitled activity")}</strong><div class="hub-priority-meta"><span class="hub-priority-number">0${i+1}</span>${task.date<today?`<span class="hub-priority-tag is-high">Overdue · ${escapeHTML(task.date)}</span>`:`<span class="hub-priority-tag">${escapeHTML(task.date||"No date")}</span>`}${task.priority?`<span class="hub-priority-tag ${String(task.priority).toLowerCase()==='high'||String(task.priority).toLowerCase()==='urgent'?'is-high':''}">${escapeHTML(task.priority)} priority</span>`:""}${task.goalId?`<span class="hub-priority-tag">Goal: ${escapeHTML(goalName(task.goalId)||"Linked")}</span>`:""}${task.projectId?`<span class="hub-priority-tag">Project: ${escapeHTML(projectName(task.projectId)||"Linked")}</span>`:""}</div></div><button class="hub-edit-action" aria-label="Edit ${escapeHTML(task.title||'task')}" onclick="openPlanModal('daily',${jsArg(task.id)})">Edit</button></div>`).join("")}</div>${openTasks.length>4?`<div class="hub-list-foot">${openTasks.length-4} more unfinished activities <button onclick="goTo('daily')">See all</button></div>`:""}`:`<div class="hub-empty-state"><span>✓</span><strong>You're clear for today</strong><p>${todayTasks.length?"All of today's planned activities are complete.":"Add an activity to turn your intentions into action."}</p><button class="hub-outline-btn" onclick="goTo('daily')">${todayTasks.length?"Review your planner":"Plan an activity"} <span>＋</span></button></div>`}
+ </section>
+ <section class="hub-panel hub-quick-panel"><div class="hub-panel-heading"><div><div class="hub-eyebrow">GET INTO ACTION</div><h2>Quick actions</h2><p>Jump straight to what you need.</p></div></div><div class="hub-action-grid">
+ <button class="hub-action" onclick="goTo('daily')"><span class="hub-action-icon">＋</span><span><strong>Plan a task</strong><small>Make a next step</small></span><b>↗</b></button>
+ <button class="hub-action" onclick="goTo('inbox')"><span class="hub-action-icon">▣</span><span><strong>Capture an idea</strong><small>Get it out of your head</small></span><b>↗</b></button>
+ <button class="hub-action" onclick="goTo('journal')"><span class="hub-action-icon">✎</span><span><strong>Write a reflection</strong><small>Pause and process</small></span><b>↗</b></button>
+ <button class="hub-action" onclick="goTo('weekly')"><span class="hub-action-icon">▦</span><span><strong>Plan your week</strong><small>Set clear outcomes</small></span><b>↗</b></button>
+ </div></section>
+ </div>
+ <section class="hub-panel hub-goals-panel"><div class="hub-panel-heading"><div><div class="hub-eyebrow">KEEP YOUR VISION MOVING</div><h2>Goals in progress</h2><p>Your longer-term direction, one step at a time.</p></div><button class="hub-outline-btn" onclick="goTo('mygoals')">All goals <span>↗</span></button></div>
+ ${activeGoals.length?`<div class="hub-goal-grid">${activeGoals.map(g=>{const p=progressWidth(g.progress),next=data.daily.filter(t=>String(t.goalId||"")===String(g.id)&&t.status!=="Completed").sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")))[0];return `<button class="hub-goal-item" onclick="goTo('mygoals')"><div class="hub-goal-title-row"><strong>${escapeHTML(g.title||"Untitled goal")}</strong><span>${p}%</span></div><div class="hub-goal-track"><span style="width:${p}%"></span></div><div class="hub-goal-meta"><span>${escapeHTML(g.lifeArea||"Personal goal")}</span><span>${escapeHTML(g.targetYear||"Ongoing")}</span></div>${next?`<div class="hub-list-foot">Next: ${escapeHTML(next.title)}</div>`:""}</button>`}).join("")}</div>`:`<div class="hub-empty-goals"><span>◎</span><div><strong>Your next chapter starts with a goal.</strong><p>Add a goal to keep your bigger vision visible here.</p></div><button class="hub-outline-btn" onclick="goTo('mygoals')">Add a goal <span>＋</span></button></div>`}
+ </section>
+ <section class="hub-bottom-row"><div class="hub-mantra"><span class="hub-mantra-mark">✦</span><div><div class="hub-eyebrow">A REMINDER TO YOURSELF</div><strong>Progress over perfection.</strong><p>Choose what matters. Give it your attention. Begin again when you need to.</p></div></div><button class="hub-review-card" onclick="openReviewTab('daily')"><span class="hub-review-icon">✎</span><span><strong>Open Daily Review</strong><small>Reflect on today, capture lessons, and choose tomorrow’s priority. Weekly reviews are in the same place.</small></span><b>↗</b></button></section>
+ </div>`
 }
 
 /* GOALS */
@@ -320,9 +409,13 @@ ${goals.some(g=>!getGoalArea(g))?`<section class="card"><h3>Unassigned Goals</h3
 function selectGoalYear(y){window.selectedGoalYear=Number(y);render()}
 function goalCard(g){
 const progress=Math.max(0,Math.min(100,Number(g.progress)||0));
+const linkedTasks=data.daily.filter(t=>String(t.goalId||"")===String(g.id));
+const linkedDone=linkedTasks.filter(t=>t.status==="Completed").length;
+const nextTask=linkedTasks.filter(t=>t.status!=="Completed").sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")))[0];
 const refs=[["Why is this goal important to you?",g.whyImportant],["What will achieving the goal feel like?",g.achievementFeeling],["What will remind you to keep going?",g.reminder],["What challenges might you face?",g.challenges],["How will you overcome these challenges?",g.overcomeChallenges]];
 return `<div class="goal-card"><div class="goal-top"><div><div class="goal-title">${escapeHTML(g.title)}</div><div class="goal-meta"><span class="pill gold-pill">${escapeHTML(g.targetYear||"No year")}</span>${g.lifeArea?`<span class="pill">${escapeHTML(g.lifeArea)}</span>`:""}<span class="pill">${escapeHTML(g.status||"Not Started")}</span></div></div><div><button class="icon-btn" onclick="editGoal(${jsArg(g.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('goals',${jsArg(g.id)})">Delete</button></div></div>
 ${g.description?`<div class="goal-description">${escapeHTML(g.description)}</div>`:""}<div class="goal-progress"><span style="width:${progress}%"></span></div><div class="goal-footer"><span class="small">${progress}% complete</span><span class="small">${g.deadline?"Target date: "+escapeHTML(g.deadline):""}</span></div>
+${linkedTasks.length?`<div class="goal-meta"><span class="pill">${linkedDone}/${linkedTasks.length} linked tasks complete</span>${nextTask?`<span class="pill gold-pill">Next: ${escapeHTML(nextTask.title)}</span>`:""}</div>`:`<div class="small" style="margin-top:10px">No tasks linked yet. Link daily activities to this goal from the Daily Planner.</div>`}
 ${refs.some(x=>x[1])?`<details class="reflection-details"><summary>View goal reflections</summary><div class="reflection-grid">${refs.filter(x=>x[1]).map(x=>`<div class="reflection-item"><strong>${escapeHTML(x[0])}</strong><p>${escapeHTML(x[1])}</p></div>`).join("")}</div></details>`:""}</div>`
 }
 function openGoalModal(g=null){
@@ -349,7 +442,7 @@ const title=val("fTitle").trim(),year=Number(val("fTargetYear")),lifeArea=val("f
 if(!title||!lifeAreas.includes(lifeArea)){showToast("Enter a title and select a life area.");return}
 let status=val("fStatus"),progress=Math.max(0,Math.min(100,Number(val("fProgress"))||0));if(status==="Completed")progress=100;
 const r={id:editingRecord||uid(),title,targetYear:year,lifeArea,description:val("fDescription"),deadline:val("fDeadline"),status,progress,whyImportant:val("fWhyImportant"),achievementFeeling:val("fAchievementFeeling"),reminder:val("fReminder"),challenges:val("fChallenges"),overcomeChallenges:val("fOvercomeChallenges"),updatedAt:new Date().toISOString()};
-upsert("goals",r);window.selectedGoalYear=year;closeModal();render()
+if(!upsert("goals",r))return;window.selectedGoalYear=year;closeModal();render()
 }
 function editGoal(id){const g=data.goals.find(x=>String(x.id)===String(id));if(g)openGoalModal(g)}
 
@@ -400,13 +493,13 @@ document.getElementById("modalSave").onclick=saveProject;openModal()
 function saveProject(){
 const title=val("fTitle").trim();if(!title){showToast("Enter a project name.");return}
 const r={...(projectById(editingRecord)||{}),id:editingRecord||uid(),title,description:val("fDescription"),goalId:val("fGoalLink"),priority:val("fPriority"),status:val("fStatus"),date:val("fDate"),updatedAt:new Date().toISOString()};
-upsert("business",r);closeModal();render()
+if(!upsert("business",r))return;closeModal();render()
 }
 
 /* WEEKLY AND DAILY PLANNING */
 function plannerPage(type){
 const isDaily=type==="daily",list=data[type].slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
-const date=new Date().toISOString().slice(0,10);
+const date=localDateKey();
 return `<div class="page-heading"><div><h1>${isDaily?"Daily Planner":"Weekly Planner"}</h1><div class="subtitle">${isDaily?"Turn weekly intentions into specific daily actions. Link activities to weekly goals and projects.":"Set weekly outcomes, priorities and the projects or life goals they support."}</div></div><button class="btn primary" onclick="openPlanModal('${type}')">＋ Add ${isDaily?"Activity":"Weekly Goal"}</button></div>
 ${isDaily?`<div class="card" style="margin-bottom:16px"><div class="field-label">Today's activities</div><div class="stat-value">${data.daily.filter(x=>x.date===date&&x.status==="Completed").length} / ${data.daily.filter(x=>x.date===date).length}</div><div class="small">Completed activities today</div></div>`:""}
 ${list.length?`<div class="record-list">${list.slice().reverse().map(x=>type==="daily"?taskCard(x):weeklyCard(x)).join("")}</div>`:`<div class="empty"><strong>No ${isDaily?"daily activities":"weekly goals"} yet</strong>${isDaily?"Add an activity and optionally connect it to a weekly goal or project.":"Create a weekly goal and connect it to a project or long-term life goal."}</div>`}`
@@ -420,7 +513,7 @@ ${w.description?`<div class="goal-description">${escapeHTML(w.description)}</div
 function taskCard(t){
 return `<div class="card"><div class="goal-top"><div><h3 style="${t.status==="Completed"?"text-decoration:line-through;color:var(--muted)":""}">${escapeHTML(t.title)}</h3><div class="goal-meta">${priorityPill(t.priority)}<span class="pill">${escapeHTML(t.status||"Not Started")}</span><span class="pill">${escapeHTML(t.date||"No date")}</span></div></div><div><button class="icon-btn" onclick="toggleTask(${jsArg(t.id)})">${t.status==="Completed"?"Reopen":"Complete"}</button><button class="icon-btn" onclick="openPlanModal('daily',${jsArg(t.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('daily',${jsArg(t.id)})">Delete</button></div></div>
 ${t.description?`<div class="goal-description">${escapeHTML(t.description)}</div>`:""}
-<div class="goal-meta">${t.weeklyId?`<span class="pill gold-pill">Weekly: ${escapeHTML(weeklyName(t.weeklyId)||"Unavailable")}</span>`:""}${t.projectId?`<span class="pill">Project: ${escapeHTML(projectName(t.projectId)||"Unavailable")}</span>`:""}</div></div>`
+<div class="goal-meta">${t.goalId?`<span class="pill gold-pill">Goal: ${escapeHTML(goalName(t.goalId)||"Unavailable")}</span>`:""}${t.weeklyId?`<span class="pill gold-pill">Weekly: ${escapeHTML(weeklyName(t.weeklyId)||"Unavailable")}</span>`:""}${t.projectId?`<span class="pill">Project: ${escapeHTML(projectName(t.projectId)||"Unavailable")}</span>`:""}</div></div>`
 }
 function openPlanModal(type,id=null,preselectedWeekly=null){
 const item=id?(data[type]||[]).find(x=>String(x.id)===String(id)):null;
@@ -428,11 +521,12 @@ editingRecord=item?item.id:null;modalType=type;
 const daily=type==="daily";
 document.getElementById("modalTitle").textContent=item?"Edit "+(daily?"Activity":"Weekly Goal"):"Add "+(daily?"Daily Activity":"Weekly Goal");
 let html=field(daily?"Activity Title *":"Weekly Goal Title *","fTitle",item?.title,"Enter a title")+area("Description / Notes","fDescription",item?.description);
-html+=field(daily?"Activity Date":"Week Starting","fDate",item?.date||(!item&&daily?new Date().toISOString().slice(0,10):""),"", "date");
+html+=field(daily?"Activity Date":"Week Starting","fDate",item?.date||(!item&&daily?localDateKey():""),"", "date");
 html+=`<div class="form-group"><label class="field-label">Priority</label><select class="field" id="fPriority">${["High","Medium","Low"].map(x=>`<option ${(item?.priority||"Medium")===x?"selected":""}>${x}</option>`).join("")}</select></div>`;
 html+=`<div class="form-group"><label class="field-label">Status</label><select class="field" id="fStatus">${statusOptions(item?.status||"Not Started")}</select></div>`;
 if(daily){
 html+=`<div class="modal-section-title">Link this activity</div>
+<div class="form-group"><label class="field-label">Link to Long-term Life Goal</label><select class="field" id="fGoalLink">${goalOptions(item?.goalId)}</select></div>
 <div class="form-group"><label class="field-label">Link to Weekly Goal</label><select class="field" id="fWeeklyLink">${weeklyOptions(item?.weeklyId||preselectedWeekly)}</select></div>
 <div class="form-group"><label class="field-label">Link to Project</label><select class="field" id="fProjectLink">${projectOptions(item?.projectId)}</select></div>`;
 }else{
@@ -447,9 +541,9 @@ function savePlan(type){
 const title=val("fTitle").trim();if(!title){showToast("Enter a title.");return}
 const daily=type==="daily";
 const r={...(editingRecord?(data[type].find(x=>String(x.id)===String(editingRecord))||{}):{}),id:editingRecord||uid(),title,description:val("fDescription"),date:val("fDate"),priority:val("fPriority"),status:val("fStatus"),updatedAt:new Date().toISOString()};
-if(daily){r.weeklyId=val("fWeeklyLink");r.projectId=val("fProjectLink")}
+if(daily){r.goalId=val("fGoalLink");r.weeklyId=val("fWeeklyLink");r.projectId=val("fProjectLink")}
 else{r.projectId=val("fProjectLink");r.goalId=val("fGoalLink")}
-upsert(type,r);closeModal();render()
+if(!upsert(type,r))return;closeModal();render()
 }
 function toggleTask(id){
 const t=data.daily.find(x=>String(x.id)===String(id));if(!t)return;
@@ -482,9 +576,91 @@ const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onloa
 function removeVisionImage(){selectedVisionImage=null;const p=document.getElementById("visionImagePreview");if(p){p.src="";p.style.display="none"}}
 function saveVision(){
 const title=val("fVisionTitle").trim(),lifeArea=val("fVisionArea");if(!title||!lifeAreas.includes(lifeArea)){showToast("Enter a title and select a life area.");return}
-upsert("vision",{id:editingRecord||uid(),title,description:val("fVisionNote"),lifeArea,image:selectedVisionImage||null,updatedAt:new Date().toISOString()});closeModal();render()
+if(!upsert("vision",{id:editingRecord||uid(),title,description:val("fVisionNote"),lifeArea,image:selectedVisionImage||null,updatedAt:new Date().toISOString()}))return;closeModal();render()
 }
 function editVision(id){const x=data.vision.find(a=>String(a.id)===String(id));if(x)openVisionModal(x)}
+
+/* DAILY REVIEW — dedicated end-of-day reflection, stored separately from weekly reviews */
+function dailyReviewPage(){
+ const today=localDateKey(),tasks=data.daily.filter(t=>t.date===today),done=tasks.filter(t=>t.status==="Completed").length;
+ const reviews=data.dailyReviews.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+ const editing=reviews.find(r=>String(r.id)===String(dailyReviewEditing));
+ return `<div class="page-heading"><div><h1>Daily Review</h1><div class="subtitle">Close the day with intention. Notice what worked, learn from what didn't, and prepare for tomorrow.</div></div><button class="btn" onclick="goTo('daily')">Open daily planner ↗</button></div>
+ <div class="hub-review-metric-grid"><div class="hub-review-metric"><div class="stat-label">Today's tasks completed</div><div class="stat-value">${done}<span class="hub-stat-unit"> / ${tasks.length}</span></div></div><div class="hub-review-metric"><div class="stat-label">Completion rate</div><div class="stat-value">${tasks.length?Math.round(done/tasks.length*100):0}%</div></div><div class="hub-review-metric"><div class="stat-label">Daily reviews saved</div><div class="stat-value">${reviews.length}</div></div><div class="hub-review-metric"><div class="stat-label">Today's date</div><div class="stat-value" style="font-size:17px">${escapeHTML(today)}</div></div></div>
+ <div class="hub-review-layout"><div class="card"><h2>${editing?'Edit Daily Review':'End-of-day reflection'}</h2><p class="subtitle">A few honest answers are enough. Save one review per day, and edit it whenever you need.</p>
+ <div class="hub-review-form"><div class="form-group"><label class="field-label" for="drDate">Review date</label><input class="field" id="drDate" type="date" value="${escapeHTML(editing?.date||today)}"></div>
+ <div class="form-group"><label class="field-label" for="drEnergy">How was your day?</label><select class="field" id="drEnergy">${['Good','Productive','Balanced','Difficult','Overwhelming','Low energy','Mixed'].map(v=>`<option ${editing?.energy===v?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="form-group wide"><label class="field-label" for="drWins">What went well today?</label><textarea class="field" id="drWins" placeholder="Small wins count too...">${escapeHTML(editing?.wins||'')}</textarea></div>
+ <div class="form-group wide"><label class="field-label" for="drChallenges">What was difficult or unfinished?</label><textarea class="field" id="drChallenges" placeholder="What got in the way? What still needs attention?">${escapeHTML(editing?.challenges||'')}</textarea></div>
+ <div class="form-group wide"><label class="field-label" for="drLessons">What did I learn about myself or today?</label><textarea class="field" id="drLessons" placeholder="Notice patterns without judging yourself...">${escapeHTML(editing?.lessons||'')}</textarea></div>
+ <div class="form-group wide"><label class="field-label" for="drGratitude">What am I grateful for?</label><textarea class="field" id="drGratitude" placeholder="One thing, person, or moment...">${escapeHTML(editing?.gratitude||'')}</textarea></div>
+ <div class="form-group wide"><label class="field-label" for="drTomorrow">What is the main priority for tomorrow?</label><textarea class="field" id="drTomorrow" placeholder="Choose one meaningful next step...">${escapeHTML(editing?.tomorrow||'')}</textarea></div></div>
+ <div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="saveDailyReview()">${editing?'Update daily review':'Save daily review'}</button>${editing?'<button class="btn" onclick="cancelDailyReviewEdit()">Cancel edit</button>':''}</div></div>
+ <div class="card"><h2>Close-out checklist</h2><div class="record-list"><div class="hub-review-record"><h3>1. Acknowledge</h3><p>Recognise effort and progress, even if the day wasn't perfect.</p></div><div class="hub-review-record"><h3>2. Release</h3><p>Write down unfinished work so you don't have to carry it all in your head.</p></div><div class="hub-review-record"><h3>3. Reset</h3><p>Pick one priority for tomorrow, then give yourself permission to rest.</p></div></div><button class="btn" style="margin-top:14px" onclick="openReviewTab('weekly')">Open weekly review ↗</button></div></div>
+ <div class="section-head"><h2>Past daily reviews</h2><span class="small">${reviews.length} saved</span></div>${reviews.length?`<div class="record-list">${reviews.map(r=>`<article class="hub-review-record"><div class="goal-top"><div><h3>${escapeHTML(r.date||'Daily Review')}${r.energy?` · ${escapeHTML(r.energy)}`:''}</h3></div><div><button class="icon-btn" onclick="editDailyReview(${jsArg(r.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('dailyReviews',${jsArg(r.id)})">Delete</button></div></div>${r.wins?`<p><strong>Went well:</strong> ${escapeHTML(r.wins)}</p>`:''}${r.challenges?`<p><strong>Challenges:</strong> ${escapeHTML(r.challenges)}</p>`:''}${r.lessons?`<p><strong>Learned:</strong> ${escapeHTML(r.lessons)}</p>`:''}${r.gratitude?`<p><strong>Grateful for:</strong> ${escapeHTML(r.gratitude)}</p>`:''}${r.tomorrow?`<p><strong>Tomorrow:</strong> ${escapeHTML(r.tomorrow)}</p>`:''}</article>`).join('')}</div>`:`<div class="empty"><strong>No daily reviews yet</strong>Your reflections will appear here after you save your first daily review.</div>`}`
+}
+function saveDailyReview(){
+ const date=val('drDate')||localDateKey(),existing=data.dailyReviews.find(r=>String(r.id)===String(dailyReviewEditing))||data.dailyReviews.find(r=>r.date===date);
+ const r={id:existing?.id||uid(),title:'Daily Review · '+date,date,energy:val('drEnergy'),wins:val('drWins').trim(),challenges:val('drChallenges').trim(),lessons:val('drLessons').trim(),gratitude:val('drGratitude').trim(),tomorrow:val('drTomorrow').trim(),updatedAt:new Date().toISOString()};
+ if(!r.wins&&!r.challenges&&!r.lessons&&!r.gratitude&&!r.tomorrow){showToast('Add at least one reflection before saving.');return}
+ if(upsert('dailyReviews',r)){dailyReviewEditing=null;render()}
+}
+function editDailyReview(id){dailyReviewEditing=id;goTo('dailyReview')}
+function cancelDailyReviewEdit(){dailyReviewEditing=null;render()}
+
+/* WEEKLY REVIEW — stores structured reflections in the existing reviews collection */
+function weekStartKey(d=new Date()){
+ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return localDateKey(x)
+}
+function weeklyReviewPage(){
+ const start=weekStartKey(),end=dateOffsetKey(0);
+ const weekTasks=data.daily.filter(t=>t.date&&t.date>=start&&t.date<=end);
+ const done=weekTasks.filter(t=>t.status==="Completed").length;
+ const overdue=data.daily.filter(t=>t.date&&t.date<end&&t.status!=="Completed").length;
+ const goalDone=data.goals.filter(g=>g.status==="Completed").length;
+ const reviews=data.reviews.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+ return `<div class="page-heading"><div><h1>Weekly Review</h1><div class="subtitle">Look back honestly, keep the lessons, and choose what matters next.</div></div><button class="btn primary" onclick="openWeeklyReviewModal()">＋ New review</button></div>
+ <div class="hub-review-metric-grid"><div class="hub-review-metric"><div class="stat-label">Tasks completed this week</div><div class="stat-value">${done}<span class="hub-stat-unit"> / ${weekTasks.length}</span></div></div><div class="hub-review-metric"><div class="stat-label">Task completion</div><div class="stat-value">${weekTasks.length?Math.round(done/weekTasks.length*100):0}%</div></div><div class="hub-review-metric"><div class="stat-label">Overdue tasks</div><div class="stat-value">${overdue}</div></div><div class="hub-review-metric"><div class="stat-label">Goals completed overall</div><div class="stat-value">${goalDone}</div></div></div>
+ <div class="section-head"><h2>Reflect on this week</h2><span class="small">${escapeHTML(start)} – ${escapeHTML(end)}</span></div>
+ <div class="hub-review-layout"><div class="card"><h2>Guided reflection</h2><p class="subtitle">Save your answers as a review so you can revisit them later.</p>
+ <div class="hub-review-form">
+ <div class="form-group wide"><label class="field-label" for="wrWins">What went well?</label><textarea class="field" id="wrWins" placeholder="Wins, progress, moments you're proud of..."></textarea></div>
+ <div class="form-group wide"><label class="field-label" for="wrChallenges">What was challenging?</label><textarea class="field" id="wrChallenges" placeholder="What got in the way? What felt harder than expected?"></textarea></div>
+ <div class="form-group wide"><label class="field-label" for="wrLessons">What did you learn?</label><textarea class="field" id="wrLessons" placeholder="Lessons, patterns, things to change..."></textarea></div>
+ <div class="form-group wide"><label class="field-label" for="wrPriorities">Three priorities for next week</label><textarea class="field" id="wrPriorities" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea></div>
+ <div class="form-group"><label class="field-label" for="wrEnergy">How did the week feel?</label><select class="field" id="wrEnergy"><option value="Balanced">Balanced</option><option value="Productive">Productive</option><option value="Overloaded">Overloaded</option><option value="Low energy">Low energy</option><option value="Mixed">Mixed</option></select></div>
+ <div class="form-group"><label class="field-label" for="wrDate">Review date</label><input class="field" id="wrDate" type="date" value="${end}"></div>
+ </div><div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="saveWeeklyReview()">Save weekly review</button></div>
+ </div><div class="card"><h2>Useful prompts</h2><div class="record-list"><div class="hub-review-record"><h3>Keep</h3><p>What worked well enough to repeat?</p></div><div class="hub-review-record"><h3>Change</h3><p>What should be simplified, delegated or approached differently?</p></div><div class="hub-review-record"><h3>Choose</h3><p>Which three outcomes would make next week meaningful?</p></div></div><button class="btn" style="margin-top:14px" onclick="goTo('analytics')">Explore progress analytics ↗</button></div></div>
+ <div class="section-head"><h2>Saved reviews</h2><span class="small">${reviews.length} saved</span></div>${reviews.length?`<div class="record-list">${reviews.map(r=>`<article class="hub-review-record"><div class="goal-top"><div><h3>${escapeHTML(r.title||"Weekly Review")}</h3><div class="small">${escapeHTML(r.date||"No date")} ${r.energy?`· ${escapeHTML(r.energy)}`:""}</div></div><div><button class="icon-btn" onclick="editWeeklyReview(${jsArg(r.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('reviews',${jsArg(r.id)})">Delete</button></div></div>${r.wins?`<p><strong>Wins:</strong> ${escapeHTML(r.wins)}</p>`:""}${r.challenges?`<p><strong>Challenges:</strong> ${escapeHTML(r.challenges)}</p>`:""}${r.lessons?`<p><strong>Lessons:</strong> ${escapeHTML(r.lessons)}</p>`:""}${r.priorities?`<p><strong>Next week:</strong> ${escapeHTML(r.priorities)}</p>`:""}${r.description?`<p>${escapeHTML(r.description)}</p>`:""}</article>`).join("")}</div>`:`<div class="empty"><strong>No weekly reviews saved yet</strong>Your first reflection will appear here after you save it.</div>`}`
+}
+function openWeeklyReviewModal(r=null){
+ const date=localDateKey();editingRecord=r?r.id:null;modalType="reviews";
+ document.getElementById("modalTitle").textContent=r?"Edit Weekly Review":"New Weekly Review";
+ document.getElementById("modalBody").innerHTML=field("Review title *","wrTitle",r?.title||"Weekly Review","e.g. Week of ...")+field("Review date","wrModalDate",r?.date||date,"","date")+`<div class="form-group"><label class="field-label">How did the week feel?</label><select class="field" id="wrModalEnergy">${["Balanced","Productive","Overloaded","Low energy","Mixed"].map(v=>`<option ${r?.energy===v?"selected":""}>${v}</option>`).join("")}</select></div>`+area("What went well?","wrModalWins",r?.wins)+area("What was challenging?","wrModalChallenges",r?.challenges)+area("What did you learn?","wrModalLessons",r?.lessons)+area("Three priorities for next week","wrModalPriorities",r?.priorities);
+ document.getElementById("modalSave").onclick=saveWeeklyReviewModal;openModal()
+}
+function saveWeeklyReview(){
+ const wins=val("wrWins").trim(),challenges=val("wrChallenges").trim(),lessons=val("wrLessons").trim(),priorities=val("wrPriorities").trim();
+ if(!wins&&!challenges&&!lessons&&!priorities){showToast("Add at least one reflection before saving.");return}
+ const title="Weekly Review · "+(val("wrDate")||localDateKey());
+ const r={id:uid(),title,date:val("wrDate")||localDateKey(),wins,challenges,lessons,priorities,energy:val("wrEnergy"),weekStart:weekStartKey(),updatedAt:new Date().toISOString()};
+ if(upsert("reviews",r))render()
+}
+function saveWeeklyReviewModal(){
+ const title=val("wrTitle").trim();if(!title){showToast("Enter a review title.");return}
+ const r={id:editingRecord||uid(),title,date:val("wrModalDate")||localDateKey(),energy:val("wrModalEnergy"),wins:val("wrModalWins"),challenges:val("wrModalChallenges"),lessons:val("wrModalLessons"),priorities:val("wrModalPriorities"),updatedAt:new Date().toISOString()};
+ if(upsert("reviews",r)){closeModal();render()}
+}
+function editWeeklyReview(id){const r=data.reviews.find(x=>String(x.id)===String(id));if(r)openWeeklyReviewModal(r)}
+
+/* UNIFIED REVIEWS HUB — daily and weekly reflections in one accessible place */
+function reviewsHubPage(){
+ const dailyCount=data.dailyReviews.length,weeklyCount=data.reviews.length;
+ const tabBar=`<div class="reviews-hub-tabs" role="tablist" aria-label="Review type"><button class="reviews-hub-tab ${reviewTab==='daily'?'active':''}" role="tab" aria-selected="${reviewTab==='daily'}" onclick="openReviewTab('daily')"><span>✎</span><strong>Daily Review</strong><small>Reflect on today · ${dailyCount} saved</small></button><button class="reviews-hub-tab ${reviewTab==='weekly'?'active':''}" role="tab" aria-selected="${reviewTab==='weekly'}" onclick="openReviewTab('weekly')"><span>▦</span><strong>Weekly Review</strong><small>Reset for the week · ${weeklyCount} saved</small></button></div>`;
+ const body=reviewTab==='weekly'?weeklyReviewPage():dailyReviewPage();
+ return `<div class="page-heading"><div><h1>Reviews</h1><div class="subtitle">One place to reflect on your days, learn from your weeks, and choose what matters next.</div></div><button class="btn" onclick="goTo('dashboard')">← Dashboard</button></div>${tabBar}<div class="reviews-hub-content">${body}</div>`;
+}
 
 /* GENERAL SECTIONS */
 const sectionDescriptions={
@@ -510,7 +686,7 @@ document.getElementById("modalSave").onclick=saveGeneric;openModal()
 }
 function saveGeneric(){
 const title=val("fTitle").trim();if(!title){showToast("Please enter a title.");return}
-upsert(modalType,{id:editingRecord||uid(),title,description:val("fDescription"),date:val("fExtra"),updatedAt:new Date().toISOString()});closeModal();render()
+if(!upsert(modalType,{id:editingRecord||uid(),title,description:val("fDescription"),date:val("fExtra"),updatedAt:new Date().toISOString()}))return;closeModal();render()
 }
 function editGeneric(type,id){const x=data[type].find(a=>String(a.id)===String(id));if(x)openGenericModal(type,x)}
 
@@ -538,11 +714,26 @@ function closeModal(){document.getElementById("modalBackdrop").classList.remove(
 
 /* ANALYTICS */
 function analyticsPage(){
-const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
-const avg=total?Math.round(data.goals.reduce((s,g)=>s+(Number(g.progress)||0),0)/total):0;
-return `<div class="page-heading"><div><h1>Progress Analytics</h1><div class="subtitle">A simple overview of your progress across goals, projects and plans.</div></div></div>
-<div class="grid grid-4"><div class="card"><div class="stat-label">Total Goals</div><div class="stat-value">${total}</div></div><div class="card"><div class="stat-label">Completed Goals</div><div class="stat-value">${completed}</div></div><div class="card"><div class="stat-label">Average Goal Progress</div><div class="stat-value">${avg}%</div></div><div class="card"><div class="stat-label">Projects</div><div class="stat-value">${data.business.length}</div></div></div>
-<div class="section-head"><h2>Weekly Goal Progress</h2></div><div class="record-list">${data.weekly.length?data.weekly.map(w=>`<div class="card"><h3>${escapeHTML(w.title)}</h3><div class="goal-progress"><span style="width:${weeklyProgress(w)}%"></span></div><div class="small" style="margin-top:8px">${weeklyProgress(w)}% complete</div></div>`).join(""):`<div class="empty">No weekly goals to analyse yet.</div>`}</div>`
+ const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
+ const avg=total?Math.round(data.goals.reduce((s,g)=>s+Math.max(0,Math.min(100,Number(g.progress)||0)),0)/total):0;
+ const today=localDateKey(),weekStart=dateOffsetKey(-6);
+ const recent=data.daily.filter(t=>t.date&&t.date>=weekStart&&t.date<=today);
+ const done=recent.filter(t=>t.status==="Completed").length;
+ const overdue=data.daily.filter(t=>t.date&&t.date<today&&t.status!=="Completed").length;
+ const rate=recent.length?Math.round(done/recent.length*100):0;
+ const areas=lifeAreas.map(area=>{const goals=data.goals.filter(g=>getGoalArea(g)===area);return {area,count:goals.length,progress:goals.length?Math.round(goals.reduce((sum,g)=>sum+(Number(g.progress)||0),0)/goals.length):0}}).filter(x=>x.count).sort((a,b)=>b.progress-a.progress);
+ const goalIds=new Set(data.goals.map(g=>String(g.id))),weeklyIds=new Set(data.weekly.map(w=>String(w.id))),projectIds=new Set(data.business.map(p=>String(p.id)));
+ const unlinked=data.daily.filter(t=>!t.goalId&&!t.weeklyId&&!t.projectId).length;
+ const brokenLinks=data.daily.filter(t=>(t.goalId&&!goalIds.has(String(t.goalId)))||(t.weeklyId&&!weeklyIds.has(String(t.weeklyId)))||(t.projectId&&!projectIds.has(String(t.projectId)))).length;
+ const undated=data.daily.filter(t=>!t.date&&t.status!=="Completed").length;
+ const openWeekly=data.weekly.filter(w=>w.status!=="Completed").length;
+ const insight=overdue>0?`${overdue} overdue ${overdue===1?"activity needs":"activities need"} attention. Start with the highest-priority item.`:recent.length===0?"There is not enough dated activity from the last seven days to calculate an execution rate.":rate>=80?"Your recent completion rate is strong. Protect the routines that are helping you follow through.":rate>=50?"You have momentum to build on. Choose one unfinished activity and make its next step smaller.":"Your recent completion rate is low. Reduce the plan to a few realistic priorities and review what got in the way.";
+ return `<div class="page-heading"><div><h1>Progress Analytics</h1><div class="subtitle">A grounded view of goal progress, recent execution and the areas receiving attention.</div></div><button class="btn" onclick="openReviewTab('weekly')">Open weekly review ↗</button></div>
+ <div class="hub-review-metric-grid"><div class="hub-review-metric"><div class="stat-label">Goals completed</div><div class="stat-value">${completed}<span class="hub-stat-unit"> / ${total}</span></div></div><div class="hub-review-metric"><div class="stat-label">Average goal progress</div><div class="stat-value">${avg}%</div></div><div class="hub-review-metric"><div class="stat-label">Tasks done · 7 days</div><div class="stat-value">${done}<span class="hub-stat-unit"> / ${recent.length}</span></div></div><div class="hub-review-metric"><div class="stat-label">Overdue activities</div><div class="stat-value">${overdue}</div></div></div>
+ <div class="section-head"><h2>Last 7 days</h2></div><div class="card"><div class="goal-top"><div><h3>Activity completion</h3><div class="small">${rate}% of activities dated in the last seven days are complete</div></div><strong class="gold">${done}/${recent.length}</strong></div><div class="hub-insight-bar"><span style="width:${rate}%"></span></div><p class="small" style="margin-top:12px">This measures tasks with dates in the last seven days. It does not infer activity that wasn't recorded in MY HUB.</p></div>
+ <div class="section-head"><h2>What the numbers suggest</h2></div><div class="card"><h3>Suggested focus</h3><p style="font-size:12px;line-height:1.7;color:var(--muted)">${escapeHTML(insight)}</p><div class="goal-meta"><span class="pill">${unlinked} activities not linked to a goal, weekly goal or project</span><span class="pill">${undated} open activities without a date</span><span class="pill ${brokenLinks?'high':''}">${brokenLinks} activities with unavailable links</span><span class="pill">${openWeekly} open weekly goals</span></div><p class="small" style="margin-top:12px">These are prompts based only on records saved in MY HUB, not a judgement of your overall productivity.</p>${brokenLinks?`<button class="btn" onclick="goTo('daily')">Review activity links ↗</button>`:""}${unlinked?`<button class="btn" style="margin-left:6px" onclick="goTo('daily')">Connect activities ↗</button>`:""}</div>
+ <div class="section-head"><h2>Goal progress by life area</h2></div>${areas.length?`<div class="record-list">${areas.map(x=>`<div class="card"><div class="goal-top"><div><h3>${escapeHTML(x.area)}</h3><div class="small">${x.count} ${x.count===1?"goal":"goals"}</div></div><strong class="gold">${x.progress}%</strong></div><div class="goal-progress"><span style="width:${x.progress}%"></span></div></div>`).join("")}</div>`:`<div class="empty">Add goals with life areas to see progress by area.</div>`}
+ <div class="section-head"><h2>Weekly goal progress</h2></div><div class="record-list">${data.weekly.length?data.weekly.map(w=>`<div class="card"><h3>${escapeHTML(w.title)}</h3><div class="goal-progress"><span style="width:${weeklyProgress(w)}%"></span></div><div class="small" style="margin-top:8px">${weeklyProgress(w)}% complete</div></div>`).join(""):`<div class="empty">No weekly goals to analyse yet.</div>`}</div>`
 }
 
 /* CALENDAR */
@@ -557,20 +748,36 @@ function settingsPage(){
 return `<div class="page-heading"><div><h1>Settings & Backup</h1><div class="subtitle">Manage and back up your MY HUB data.</div></div></div>
 <div class="grid grid-2"><div class="card"><h2>Export your data</h2><p class="small">Download a JSON backup of all workspace records, including Vision Board images and planning links.</p><button class="btn primary" onclick="exportData()">Export JSON Backup</button></div>
 <div class="card"><h2>Import your data</h2><p class="small">Restore a previous MY HUB JSON backup.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn" style="margin-top:10px" onclick="importData()">Import Backup</button></div></div>
-<div class="card" style="margin-top:16px"><h2>Browser Storage</h2><p class="small">Your records are stored in this browser. Clearing browser data may remove them. Export a backup regularly.</p></div>`
+<div class="card" style="margin-top:16px"><h2>Browser Storage & Recovery</h2><p class="small">Your records are stored in this browser. Clearing browser data may remove them. Export a backup regularly. Before a valid backup is imported, MY HUB saves a recovery copy in this browser. If stored data cannot be read, saving is paused until you restore a valid backup, helping prevent accidental overwrites.</p></div>`
 }
 function exportData(){
-try{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-hub-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
-catch(e){showToast("Backup could not be exported.")}
+try{const backup={...data,_myHubBackup:{format:1,createdAt:new Date().toISOString(),app:"MY HUB"}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-hub-backup-"+localDateKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
+catch(e){console.error(e);showToast("Backup could not be exported.")}
 }
 function importData(){
 const f=document.getElementById("importFile")?.files?.[0];if(!f){showToast("Choose a backup file first.");return}
-if(!confirm("Importing will replace current workspace records. Have you exported a backup of your current data?"))return;
+if(!confirm("Importing replaces your current workspace. MY HUB will first save a recovery copy in this browser. Continue only if you trust this backup."))return;
 const reader=new FileReader();reader.onload=()=>{
-try{const imported=JSON.parse(reader.result);if(!imported||typeof imported!=="object"||Array.isArray(imported))throw Error("Invalid backup");
-const next={...cloneDefaults(),...imported};Object.keys(defaultData).forEach(k=>{if(!Array.isArray(next[k]))throw Error("Invalid collection "+k)});
-const old=data;data=next;if(!saveData()){data=old;return}window.selectedGoalYear=currentYear;currentPage="dashboard";render();showToast("Backup imported successfully.")
-}catch(e){console.error(e);showToast("Invalid MY HUB backup.")}};
+try{
+ const imported=JSON.parse(reader.result);
+ if(!imported||typeof imported!=="object"||Array.isArray(imported))throw Error("Backup must be a JSON object");
+ const marker=imported._myHubBackup;
+ if(!marker||marker.app!=="MY HUB"||marker.format!==1)throw Error("Missing MY HUB backup marker");
+ const next=cloneDefaults();
+ Object.keys(defaultData).forEach(k=>{
+  if(!Object.prototype.hasOwnProperty.call(imported,k)||!Array.isArray(imported[k]))throw Error("Missing or invalid collection "+k);
+  if(imported[k].some(record=>!record||typeof record!=="object"||Array.isArray(record)))throw Error("Invalid record in "+k);
+  next[k]=imported[k];
+ });
+ // Preserve the exact current storage value before replacing it. If this fails, do not import.
+ const currentRaw=localStorage.getItem(storeKey);
+ const recoveryKey=storeKey+"_recovery_"+new Date().toISOString().replace(/[:.]/g,"-");
+ try{localStorage.setItem(recoveryKey,JSON.stringify({app:"MY HUB",createdAt:new Date().toISOString(),storeKey,raw:currentRaw,data:currentRaw?undefined:data}));}
+ catch(recoveryError){throw Error("Could not create a recovery copy. Free browser storage or export your data, then try again.")}
+ const old=data;data=next;recoveryWrite=true;const saved=saveData();recoveryWrite=false;
+ if(!saved){data=old;throw Error("Imported data could not be saved. Your existing storage was not intentionally replaced.")}
+ storageLoadIssue=false;window.selectedGoalYear=currentYear;currentPage="dashboard";render();showToast("Backup imported. A recovery copy was saved in this browser.");
+}catch(e){recoveryWrite=false;console.error(e);showToast(e.message&&e.message.startsWith("Could not create")?e.message:"Invalid MY HUB backup. No import was completed.")}};
 reader.onerror=()=>showToast("Could not read the backup file.");reader.readAsText(f)
 }
 
@@ -580,6 +787,7 @@ const groups=[["Personal Direction",["mygoals","vision","milestones"]],["Plannin
 return `<div class="page-heading"><div><h1>Departments</h1><div class="subtitle">Explore the different areas of your personal workspace.</div></div></div>${groups.map(([group,pages])=>`<div class="section-head"><h2>${group}</h2></div><div class="quick-grid">${pages.map(p=>`<button class="quick-link" onclick="goTo(${jsArg(p)})"><strong>${escapeHTML(pageNames[p])}</strong><span>Open section</span></button>`).join("")}</div>`).join("")}`
 }
 render();
+if(storageLoadIssue)showToast("Warning: saved workspace data could not be read. Import a valid backup before making changes.");
 </script>
 </body>
 </html>
