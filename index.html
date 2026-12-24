@@ -364,6 +364,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 .daily-planner-subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
 .daily-planner-subhead h2{margin:0}
 @media(max-width:650px){.daily-planner-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-planner-tools .form-group{min-width:130px}}
+
+/* SUPABASE AUTHENTICATION */
+.auth-gate{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,6,9,.96);backdrop-filter:blur(14px)}
+.auth-gate.visible{display:flex}.auth-card{width:min(100%,440px);padding:30px;border:1px solid #34303a;border-radius:22px;background:linear-gradient(160deg,#17191f,#0e1015);box-shadow:0 24px 80px #0009}.auth-brand{font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:800}.auth-card h1{font-size:27px;margin:14px 0 8px}.auth-sub{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:24px}.auth-field{display:block;margin:14px 0}.auth-field span{display:block;color:#c7cbd3;font-size:12px;margin-bottom:7px}.auth-field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#090b10;color:var(--text);font:inherit;outline:none}.auth-field input:focus{border-color:var(--gold)}.auth-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.auth-submit{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(110deg,var(--gold),var(--gold2));color:#17130b;font-weight:800;cursor:pointer}.auth-switch,.auth-forgot{border:0;background:none;color:var(--gold2);cursor:pointer;font:inherit;font-size:13px;padding:8px 0}.auth-message{font-size:13px;line-height:1.5;color:var(--gold2);min-height:20px;margin-top:13px}.auth-foot{font-size:11px;color:#777f8d;line-height:1.5;margin-top:18px}.cloud-status{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.cloud-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#83c69b;display:inline-block}
+
 </style>
 </head>
 <body>
@@ -399,7 +404,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
 <main class="main">
-<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><button class="btn" onclick="goTo('inbox')">＋ Quick capture</button></header>
+<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><button class="btn" onclick="goTo('inbox')">＋ Quick capture</button><button class="btn" id="signOutBtn" type="button" title="Sign out of MY HUB">Sign out</button></div></header>
 <div class="content" id="content"></div>
 </main>
 </div>
@@ -407,8 +412,31 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="icon-btn" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="modalSave">Save</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+
+<div class="auth-gate" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <div class="auth-brand">MY HUB</div>
+  <h1 id="authTitle">Welcome back</h1>
+  <p class="auth-sub" id="authSubtitle">Sign in to access your personal workspace from any device.</p>
+  <form id="authForm">
+   <label class="auth-field"><span>Email address</span><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+   <label class="auth-field" id="passwordField"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></label>
+   <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
+  </form>
+  <div class="auth-actions"><button class="auth-switch" id="authToggle" type="button">Create an account</button><span style="flex:1"></span><button class="auth-forgot" id="authForgot" type="button">Forgot password?</button></div>
+  <div class="auth-message" id="authMessage" role="status"></div>
+  <div class="auth-foot">Your workspace is private to your account. Use a password you do not use on other websites.</div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
+const SUPABASE_URL="https://ovxpgmvecnvsnyxypqtl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_-bWpMJe3AqDSBWuxXksHmQ_ZEjnb4QC";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let authSession=null,cloudReady=false,cloudSaveTimer=null,authMode="login",authBusy=false;
+
 const storeKey="lifeos_complete_workspace_v3";
 const pageNames={
 dashboard:"Dashboard",mygoals:"my goals",vision:"Vision Board",milestones:"Life Milestones",
@@ -447,9 +475,65 @@ return merged;
 let data=loadData(),currentPage="dashboard",editingRecord=null,modalType=null,dailyReviewEditing=null,reviewTab="daily",plannerSelectedDate=localDateKey();
 window.selectedGoalYear=currentYear;let selectedVisionImage=null;
 function saveData(){
-try{if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}localStorage.setItem(storeKey,JSON.stringify(data));return true}
-catch(e){console.error(e);showToast("Could not save. Export a backup and check available browser storage.");return false}
+try{
+ if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}
+ localStorage.setItem(storeKey,JSON.stringify(data));
+ if(authSession&&cloudReady){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(syncWorkspaceToCloud,900)}
+ return true;
+}catch(e){console.error(e);showToast("Could not save. Export a backup and check available browser storage.");return false}
 }
+async function syncWorkspaceToCloud(){
+ if(!authSession||!cloudReady)return;
+ const snapshot=JSON.parse(JSON.stringify(data));
+ const {error}=await supabaseClient.from("user_workspaces").upsert({user_id:authSession.user.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(error){console.error("MY HUB cloud sync failed:",error);showToast("Saved on this device, but cloud sync failed. Check your connection.");}
+}
+function setAuthMessage(message){const el=document.getElementById("authMessage");if(el)el.textContent=message||""}
+function showAuthGate(show){document.getElementById("authGate")?.classList.toggle("visible",!!show)}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup",reset=mode==="reset",recovery=mode==="recovery";document.getElementById("authTitle").textContent=signup?"Create your account":reset?"Reset your password":recovery?"Choose a new password":"Welcome back";document.getElementById("authSubtitle").textContent=signup?"Create your MY HUB account to keep your workspace in sync across devices.":reset?"Enter your email and we’ll send you a password reset link.":recovery?"Choose a new password for your MY HUB account.":"Sign in to access your personal workspace from any device.";document.getElementById("authSubmit").textContent=signup?"Create account":reset?"Send reset link":recovery?"Update password":"Sign in";document.getElementById("authToggle").style.display=recovery?"none":"inline-block";document.getElementById("authToggle").textContent=signup?"Already have an account? Sign in":"Create an account";document.getElementById("authForgot").style.display=reset?"none":"inline-block";document.getElementById("passwordField").style.display=reset?"none":"block";document.getElementById("authPassword").required=!reset;document.getElementById("authPassword").placeholder=recovery?"Enter your new password":"At least 6 characters";document.getElementById("authPassword").autocomplete=signup?"new-password":"current-password";setAuthMessage("")}
+async function activateUserSession(session){
+ authSession=session;cloudReady=false;
+ if(!session){showAuthGate(true);setAuthMode("login");return}
+ showAuthGate(false);
+ const userId=session.user.id;
+ const {data:row,error}=await supabaseClient.from("user_workspaces").select("data").eq("user_id",userId).maybeSingle();
+ if(error){console.error("MY HUB cloud load failed:",error);showToast("Could not load cloud workspace. Your device copy is unchanged.");return}
+ const lastUser=localStorage.getItem("myhub_last_user_id");
+ if(row&&row.data&&typeof row.data==="object"&&!Array.isArray(row.data)){
+  const merged={...cloneDefaults(),...row.data};Object.keys(defaultData).forEach(k=>{if(!Array.isArray(merged[k]))merged[k]=[]});data=merged;
+  localStorage.setItem(storeKey,JSON.stringify(data));
+ }else if(lastUser&&lastUser!==userId){data=cloneDefaults();localStorage.setItem(storeKey,JSON.stringify(data));}
+ localStorage.setItem("myhub_last_user_id",userId);
+ cloudReady=true;
+ if(!row)await syncWorkspaceToCloud();
+ render();showToast("MY HUB is connected. Your workspace is syncing to the cloud.");
+}
+async function initializeSupabaseAuth(){
+ if(!window.supabase?.createClient){setAuthMessage("The sign-in service could not load. Refresh the page and try again.");showAuthGate(true);return}
+ document.getElementById("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(authBusy)return;authBusy=true;const submit=document.getElementById("authSubmit");submit.disabled=true;setAuthMessage("Please wait…");
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  try{
+   if(authMode==="signup"){
+    const {data:result,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;
+    if(result.session)await activateUserSession(result.session);else setAuthMessage("Account created. Check your email to confirm your address, then sign in.");
+   }else if(authMode==="reset"){
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});if(error)throw error;setAuthMessage("Password reset email sent. Check your inbox.");
+   }else if(authMode==="recovery"){
+    const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;setAuthMessage("Password updated. You can now use your new password.");setAuthMode("login");
+   }else{
+    const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;await activateUserSession(result.session);
+   }
+  }catch(err){setAuthMessage(err.message||"Something went wrong. Please try again.")}
+  finally{authBusy=false;submit.disabled=false}
+ });
+ document.getElementById("authToggle").addEventListener("click",()=>setAuthMode(authMode==="signup"?"login":"signup"));
+ document.getElementById("authForgot").addEventListener("click",()=>setAuthMode("reset"));
+ document.getElementById("signOutBtn")?.addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showToast(error.message);else showToast("You have signed out of MY HUB.")});
+ const {data:{session}}=await supabaseClient.auth.getSession();await activateUserSession(session);
+ supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){authSession=null;cloudReady=false;showAuthGate(true);setAuthMode("login")}else if(event==="SIGNED_IN"&&session&&!cloudReady){setTimeout(()=>activateUserSession(session),0)}else if(event==="PASSWORD_RECOVERY"){showAuthGate(true);setAuthMode("recovery");setAuthMessage("Enter your new password.")}});
+}
+
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function jsArg(v){return JSON.stringify(String(v??"")).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}
@@ -1118,6 +1202,7 @@ const groups=[["Plan & Execute",["daily","weekly","inbox","calendar","habits","a
 return `<div class="page-heading"><div><h1>Departments</h1><div class="subtitle">Explore the different areas of your personal workspace.</div></div></div>${groups.map(([group,pages])=>`<div class="section-head"><h2>${group}</h2></div><div class="quick-grid">${pages.map(p=>`<button class="quick-link" onclick="goTo(${jsArg(p)})"><strong>${escapeHTML(pageNames[p])}</strong><span>Open section</span></button>`).join("")}</div>`).join("")}`
 }
 render();
+initializeSupabaseAuth();
 if(storageLoadIssue)showToast("Warning: saved workspace data could not be read. Import a valid backup before making changes.");
 </script>
 </body>
