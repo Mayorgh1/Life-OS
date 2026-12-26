@@ -1370,6 +1370,8 @@ const acquisitionCategories=[
 const acquisitionPurposeAreas=[
  "Personal Life","Business & Career","Financial Growth & Investment","Lifestyle & Personal Dreams"
 ];
+// Purchase-purpose categories are available directly in the Acquisition Planner life-area field.
+const acquisitionLifeAreas=[...new Set([...lifeAreas,...acquisitionPurposeAreas])];
 const acquisitionBeneficiaries=["Myself","Parents","Girlfriend / Partner","Family","Business","Shared / Household","Someone Else"];
 window.assetFilters={category:"All categories",lifeArea:"All life areas",beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"};
 function assetCurrency(x){return x.currency||"GHS"}
@@ -1415,7 +1417,7 @@ function assetsPage(){
  <div class="section-head"><h2>Find an acquisition</h2><button class="btn" onclick="resetAssetFilters()">Reset filters</button></div>
  <div class="acq-filters">
   <select class="field" aria-label="Filter category" onchange="setAssetFilter('category',this.value)">${options(["All categories",...categories],f.category)}</select>
-  <select class="field" aria-label="Filter life area" onchange="setAssetFilter('lifeArea',this.value)">${options(["All life areas",...lifeAreas],f.lifeArea)}</select>
+  <select class="field" aria-label="Filter life area" onchange="setAssetFilter('lifeArea',this.value)">${options(["All life areas",...acquisitionLifeAreas],f.lifeArea)}</select>
   <select class="field" aria-label="Filter beneficiary" onchange="setAssetFilter('beneficiary',this.value)">${options(["Everyone",...acquisitionBeneficiaries],f.beneficiary)}</select>
   <select class="field" aria-label="Filter priority" onchange="setAssetFilter('priority',this.value)">${options(["All priorities","Critical","High","Medium","Low"],f.priority)}</select>
   <select class="field" aria-label="Filter status" onchange="setAssetFilter('status',this.value)">${options(["All statuses","Planned","Saving","In Progress","Completed","On Hold","Planning","Ready to Acquire","Acquired"],f.status)}</select>
@@ -1445,8 +1447,7 @@ function openAssetModal(x=null){
  document.getElementById("modalBody").innerHTML=
  `${field("Purchase / acquisition name *","fTitle",x?.title,"e.g. Buy a car, purchase a plot of land, or buy a laptop")}
  <div class="form-group"><label class="field-label" for="fCategory">Purchase Category</label><select class="field" id="fCategory">${cats.map(c=>`<option value="${escapeHTML(c)}" ${x?.category===c?"selected":""}>${escapeHTML(c)}</option>`).join("")}</select></div>
- <div class="form-group"><label class="field-label" for="fPurposeArea">Purchase Purpose / Life Area</label><select class="field" id="fPurposeArea"><option value="">Select the purpose of this purchase</option>${acquisitionPurposeAreas.map(a=>`<option value="${escapeHTML(a)}" ${x?.purposeArea===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select><div class="small" style="margin-top:6px">Choose why you are making this acquisition. This is separate from your existing MY HUB life areas.</div></div>
- <div class="form-group"><label class="field-label" for="fLifeArea">Existing MY HUB Life Area (optional)</label><select class="field" id="fLifeArea"><option value="">Select a life area</option>${lifeAreas.map(a=>`<option value="${escapeHTML(a)}" ${x?.lifeArea===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select></div>
+ <div class="form-group"><label class="field-label" for="fLifeArea">Life Area / Purchase Purpose</label><select class="field" id="fLifeArea"><option value="">Select a life area or purchase purpose</option>${acquisitionLifeAreas.map(a=>`<option value="${escapeHTML(a)}" ${(x?.lifeArea===a||(!x?.lifeArea&&x?.purposeArea===a))?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select><div class="small" style="margin-top:6px">Includes your existing life areas plus Personal Life, Business & Career, Financial Growth & Investment, and Lifestyle & Personal Dreams.</div></div>
  <div class="form-group"><label class="field-label" for="fBeneficiary">Who is this for?</label><select class="field" id="fBeneficiary" onchange="document.getElementById('fBeneficiaryNameWrap').style.display=this.value==='Someone Else'?'block':'none'">${acquisitionBeneficiaries.map(v=>`<option value="${escapeHTML(v)}" ${beneficiary===v?"selected":""}>${escapeHTML(v)}</option>`).join("")}</select></div>
  <div class="form-group" id="fBeneficiaryNameWrap" style="display:${beneficiary==='Someone Else'?'block':'none'}">${field("Person's name","fBeneficiaryName",x?.beneficiaryName,"Enter person's name")}</div>
  ${area("Why is this important?","fPurpose",x?.purpose)}
@@ -1475,7 +1476,7 @@ function saveAsset(){
  const previous=data.assets.find(a=>String(a.id)===String(editingRecord))||{};
  const oldTasks=Array.isArray(previous.tasks)?previous.tasks:[];
  const tasks=val("fTasks").split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(text=>({text,done:!!oldTasks.find(t=>t.text===text&&t.done)}));
- const record={...previous,id:editingRecord||uid(),title,category:val("fCategory"),purposeArea:val("fPurposeArea"),lifeArea:val("fLifeArea"),beneficiary:val("fBeneficiary"),beneficiaryName:val("fBeneficiary")==="Someone Else"?val("fBeneficiaryName").trim():"",purpose:val("fPurpose"),estimatedCost:cost?Number(cost):0,currency:val("fCurrency").trim()||"GHS",savedAmount:saved?Number(saved):0,annualOwnershipCost:annualCost?Number(annualCost):0,necessityScore:val("fNecessity")?Number(val("fNecessity")):null,goalAlignmentScore:val("fAlignment")?Number(val("fAlignment")):null,affordabilityScore:val("fAffordability")?Number(val("fAffordability")):null,timingScore:val("fTiming")?Number(val("fTiming")):null,priority:val("fPriority"),status:val("fStatus"),targetDate:val("fDate"),tasks,notes:val("fNotes"),updatedAt:new Date().toISOString()};
+ const record={...previous,id:editingRecord||uid(),title,category:val("fCategory"),purposeArea:acquisitionPurposeAreas.includes(val("fLifeArea"))?val("fLifeArea"):"",lifeArea:val("fLifeArea"),beneficiary:val("fBeneficiary"),beneficiaryName:val("fBeneficiary")==="Someone Else"?val("fBeneficiaryName").trim():"",purpose:val("fPurpose"),estimatedCost:cost?Number(cost):0,currency:val("fCurrency").trim()||"GHS",savedAmount:saved?Number(saved):0,annualOwnershipCost:annualCost?Number(annualCost):0,necessityScore:val("fNecessity")?Number(val("fNecessity")):null,goalAlignmentScore:val("fAlignment")?Number(val("fAlignment")):null,affordabilityScore:val("fAffordability")?Number(val("fAffordability")):null,timingScore:val("fTiming")?Number(val("fTiming")):null,priority:val("fPriority"),status:val("fStatus"),targetDate:val("fDate"),tasks,notes:val("fNotes"),updatedAt:new Date().toISOString()};
  if(!upsert("assets",record))return;closeModal();render();
 }
 function editAsset(id){const x=data.assets.find(a=>String(a.id)===String(id));if(x)openAssetModal(x)}
