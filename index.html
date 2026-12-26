@@ -672,6 +672,7 @@ table { max-width: 100%; }
 
 <style>
   body:not(.myhub-authenticated) .app { display:none !important; }
+  #myhubAuthGate{display:grid}
   #myhubAuthGate{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% -15%,#40351b 0,transparent 45%),#101010;color:#f5f1e7;font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   body.myhub-authenticated #myhubAuthGate{display:none}
   #myhubAuthGate *{box-sizing:border-box}
@@ -776,7 +777,7 @@ table { max-width: 100%; }
 <script>
 (function(){
   const SUPABASE_URL = "https://ulpdoyensvinizxnkacc.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_UBhSt531M9Yr9wRc0s-1tw_o0R2AlUu";
+  const SUPABASE_ANON_KEY = "sb_publishable_UBhSt531M9Yr9wRc0s-1tw_o0R2AlU0";
   const authClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   }) : null;
@@ -2342,4 +2343,63 @@ async function inviteMyHubViewer(){
  const client=window.myHubSupabase,email=document.getElementById("myhubViewerEmail")?.value.trim();const msg=document.getElementById("myhubShareMessage");
  if(!client){if(msg)msg.textContent="Supabase is not connected.";return}if(!email||!email.includes("@")){if(msg)msg.textContent="Enter a valid email address.";return}
  if(msg)msg.textContent="Sending invitation…";
- try{const {data,error}=await client.rpc("myhub_invite_viewer",{vi
+ try{const {data,error}=await client.rpc("myhub_invite_viewer",{viewer_email:email});if(error)throw error;if(msg)msg.textContent="Viewer access granted to "+email+". They can view but cannot change your records.";document.getElementById("myhubViewerEmail").value="";await loadMyHubViewers();}
+ catch(e){console.error(e);if(msg)msg.textContent=e.message||"Could not grant access. Confirm the sharing SQL is installed and the person has signed up and confirmed their account."}
+}
+async function loadMyHubViewers(){
+ if(myHubReadOnly){return}const client=window.myHubSupabase,box=document.getElementById("myhubViewerList");if(!client||!box)return;
+ box.textContent="Loading viewers…";
+ try{const {data,error}=await client.rpc("myhub_list_viewers");if(error)throw error;
+  if(!data||!data.length){box.innerHTML='<p class="small">No viewers have been invited yet.</p>';return}
+  box.innerHTML='<div class="small" style="margin-bottom:8px">People who can view your workspace</div>'+data.map(v=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)"><div><strong>${escapeHTML(v.email||"Viewer account")}</strong><div class="small">Read-only viewer</div></div><button class="btn" type="button" onclick="revokeMyHubViewer(${jsArg(v.viewer_id)})">Revoke access</button></div>`).join("");
+ }catch(e){console.error(e);box.textContent="Could not load viewer list. Run the MY HUB sharing SQL in Supabase and refresh."}
+}
+async function revokeMyHubViewer(viewerId){
+ if(myHubReadOnly)return;const client=window.myHubSupabase;if(!confirm("Revoke this person's access to your MY HUB workspace?"))return;
+ try{const {error}=await client.rpc("myhub_revoke_viewer",{target_viewer_id:viewerId});if(error)throw error;showToast("Viewer access revoked.");await loadMyHubViewers();}
+ catch(e){console.error(e);showToast("Could not revoke access. Check the Supabase sharing policies.")}
+}
+function exportData(){
+try{const backup={...data,_myHubBackup:{format:1,createdAt:new Date().toISOString(),app:"MY HUB"}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-hub-backup-"+localDateKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
+catch(e){console.error(e);showToast("Backup could not be exported.")}
+}
+function importData(){
+const f=document.getElementById("importFile")?.files?.[0];if(!f){showToast("Choose a backup file first.");return}
+if(!confirm("Importing replaces your current workspace. MY HUB will first save a recovery copy in this browser. Continue only if you trust this backup."))return;
+const reader=new FileReader();reader.onload=()=>{
+try{
+ const imported=JSON.parse(reader.result);
+ if(!imported||typeof imported!=="object"||Array.isArray(imported))throw Error("Backup must be a JSON object");
+ const hasMarker=Object.prototype.hasOwnProperty.call(imported,"_myHubBackup");
+ const marker=imported._myHubBackup;
+ const isLegacy=!hasMarker;
+ if(hasMarker&&(!marker||marker.app!=="MY HUB"||marker.format!==1))throw Error("The MY HUB backup marker is invalid or from an unsupported format.");
+ const next=cloneDefaults();
+ Object.keys(defaultData).forEach(k=>{
+  if(!Object.prototype.hasOwnProperty.call(imported,k)||!Array.isArray(imported[k]))throw Error("Missing or invalid collection "+k);
+  if(imported[k].some(record=>!record||typeof record!=="object"||Array.isArray(record)))throw Error("Invalid record in "+k);
+  next[k]=imported[k];
+ });
+ // Preserve the exact current storage value before replacing it. If this fails, do not import.
+ const currentRaw=localStorage.getItem(storeKey);
+ const recoveryKey=storeKey+"_recovery_"+new Date().toISOString().replace(/[:.]/g,"-");
+ try{localStorage.setItem(recoveryKey,JSON.stringify({app:"MY HUB",createdAt:new Date().toISOString(),storeKey,raw:currentRaw,data:currentRaw?undefined:data}));}
+ catch(recoveryError){throw Error("Could not create a recovery copy. Free browser storage or export your data, then try again.")}
+ const old=data;data=next;recoveryWrite=true;const saved=saveData();recoveryWrite=false;
+ if(!saved){data=old;throw Error("Imported data could not be saved. Your existing storage was not intentionally replaced.")}
+ storageLoadIssue=false;window.selectedGoalYear=currentYear;currentPage="dashboard";render();showToast((isLegacy?"Legacy backup imported. ":"Backup imported. ")+"A recovery copy was saved in this browser.");
+}catch(e){recoveryWrite=false;console.error(e);showToast(e.message||"Invalid MY HUB backup. No import was completed.")}};
+reader.onerror=()=>showToast("Could not read the backup file.");reader.readAsText(f)
+}
+
+/* MOBILE DEPARTMENTS */
+function morePage(){
+const groups=[["Plan & Execute",["daily","weekly","inbox","calendar","habits"]],["Goals & Vision",["mygoals","vision","milestones","achievements"]],["Personal Life",["health","journal"]],["Topics to Study",["topics"]],["Work & Growth",["business","learning","books","knowledge","ideas","decisions"]],["Major Acquisitions & Purchases",["assets"]],["Reflect & Improve",["reviews","analytics"]],["System",["settings"]]];
+return `<div class="page-heading"><div><h1>Departments</h1><div class="subtitle">Explore the different areas of your personal workspace.</div></div></div>${groups.map(([group,pages])=>`<div class="section-head"><h2>${group}</h2></div><div class="quick-grid">${pages.map(p=>`<button class="quick-link" onclick="goTo(${jsArg(p)})"><strong>${escapeHTML(pageNames[p])}</strong><span>Open section</span></button>`).join("")}</div>`).join("")}`
+}
+render();
+if(storageLoadIssue)showToast("Warning: saved workspace data could not be read. Import a valid backup before making changes.");
+(async()=>{try{const client=window.myHubSupabase;if(!client)return;const {data:sessionData,error}=await client.auth.getSession();if(!error&&sessionData.session)await startMyHubCloudSync(sessionData.session);}catch(e){console.error("MY HUB cloud session check failed:",e);}})();
+</script>
+</body>
+</html>
