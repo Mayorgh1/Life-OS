@@ -514,6 +514,21 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 @media(max-width:620px){.vision-grid-upgraded{grid-template-columns:1fr}.vision-hero{padding:19px}.vision-hero h2{font-size:20px}.vision-toolbar .field{max-width:none;flex:1 1 100%}.vision-metrics{gap:8px}.vision-metric{padding:11px}.vision-metric strong{font-size:21px}}
 
 
+/* WELCOME + TOP GOALS: one divided dashboard card, with goals on the right. */
+.hub-welcome-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:stretch;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,var(--panel2),var(--panel) 72%,#15140f);box-shadow:0 12px 36px rgba(0,0,0,.16)}
+.hub-welcome-split>.hub-welcome{min-width:0;min-height:220px;border:0;border-radius:0;background:transparent;box-shadow:none;padding:32px;}
+.hub-welcome-split>.hub-welcome:after{right:12px;top:-115px}
+.hub-welcome-split>.top-goal-panel{min-width:0;min-height:220px;align-self:stretch;display:flex;align-items:center;padding:25px 26px;border:0;border-left:1px solid var(--line);border-radius:0;background:rgba(0,0,0,.10);box-shadow:none;gap:14px}
+.hub-welcome-split .top-goal-mark{display:none}
+.hub-welcome-split .top-goal-eyebrow{font-size:10px;letter-spacing:1.5px}
+.hub-welcome-split .top-goal-list{gap:11px;margin-top:13px}
+.hub-welcome-split .top-goal-list li{gap:10px}
+.hub-welcome-split .top-goal-number{flex-basis:27px;width:27px;height:27px;border-radius:8px;font-size:12px}
+.hub-welcome-split .top-goal-list h2{font-size:clamp(13px,1.25vw,17px);font-weight:650;line-height:1.4}
+.hub-welcome-split .top-goal-copy>p{font-size:10px;margin-top:12px}
+@media(max-width:900px){.hub-welcome-split{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)}.hub-welcome-split>.hub-welcome{padding:25px 22px}.hub-welcome-split>.top-goal-panel{padding:22px 18px}}
+@media(max-width:680px){.hub-welcome-split{grid-template-columns:1fr}.hub-welcome-split>.hub-welcome{min-height:0;padding:24px 21px}.hub-welcome-split>.top-goal-panel{min-height:0;border-left:0;border-top:1px solid var(--line);padding:21px}.hub-welcome-split .top-goal-list h2{font-size:14px}}
+
 /* MY 2027 TOP GOAL — prominent display; editing lives in My Goals. */
 .top-goal-panel{position:relative;display:flex;align-items:center;gap:22px;padding:clamp(24px,4vw,42px);border:2px solid #b9914b;border-radius:20px;background:radial-gradient(ellipse at 85% 10%,rgba(216,179,107,.19),transparent 42%),linear-gradient(115deg,var(--panel),var(--panel2));box-shadow:0 12px 36px rgba(0,0,0,.18);min-height:190px;overflow:hidden}
 .top-goal-mark{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border-radius:18px;background:rgba(213,173,99,.16);border:1px solid rgba(216,179,107,.4);color:var(--gold2);font-size:32px}
