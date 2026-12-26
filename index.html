@@ -639,6 +639,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
   #myhubAuthGate .auth-message.success{color:#9dd6ae;background:#17352366;border:1px solid #315d3e}
   #myhubAuthGate .auth-foot{color:#777367;text-align:center;font-size:12px;margin:18px 0 0}
   @media(max-width:420px){#myhubAuthGate{padding:16px}#myhubAuthGate .auth-card{border-radius:18px}}
+  body.myhub-readonly .modal-backdrop{display:none!important}
+  body.myhub-readonly button[onclick*="open"],body.myhub-readonly button[onclick*="add"],body.myhub-readonly button[onclick*="edit"],body.myhub-readonly button[onclick*="delete"],body.myhub-readonly button[onclick*="save"],body.myhub-readonly button[onclick*="remove"],body.myhub-readonly button[onclick*="complete"],body.myhub-readonly button[onclick*="toggle"],body.myhub-readonly button[onclick*="import"],body.myhub-readonly button[onclick*="setBookStatus"]{display:none!important}
+  body.myhub-readonly #myhubReadOnlyBanner{display:block!important}
 </style>
 <div id="myhubAuthGate">
   <main class="auth-shell">
@@ -729,6 +732,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 })();
 </script>
 
+<div id="myhubReadOnlyBanner" style="display:none;position:sticky;top:0;z-index:9997;padding:10px 16px;text-align:center;background:#292315;border-bottom:1px solid #8d7336;color:#f0d78f;font-weight:700">READ-ONLY VIEW — You can view this workspace, but you cannot change its records.</div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
 <div class="brand"><div class="brand-name">MY HUB</div><div class="brand-sub">MY LIFE. MY VISION. MY CONTROL.</div></div>
@@ -866,34 +870,54 @@ function queueCloudSave(){
  if(!cloudSyncReady||!cloudSyncUserId)return;
  cloudSyncRevision++;cloudStatus("Changes waiting to sync…","pending");clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(()=>pushWorkspaceToCloud(),800);
 }
+let myHubReadOnly=false,myHubSharedOwnerId=null;
+function applyReadOnlyMode(){
+ document.body.classList.toggle("myhub-readonly",myHubReadOnly);
+ if(!myHubReadOnly)return;
+ // Disable form controls and direct edit/delete actions while leaving navigation, search, filters and external links usable.
+ document.querySelectorAll("input,textarea,select").forEach(el=>{
+  const id=(el.id||"").toLowerCase(),placeholder=(el.getAttribute("placeholder")||"").toLowerCase();
+  const isSearch=/search|filter/.test(id+" "+placeholder)||el.type==="search";
+  if(!isSearch){el.disabled=true;el.setAttribute("aria-disabled","true")}
+ });
+ document.querySelectorAll("button[onclick],button[type=submit],#modalSave").forEach(el=>{
+  const h=(el.getAttribute("onclick")||"").toLowerCase(),txt=(el.textContent||"").trim().toLowerCase();
+  const safe=/goto\(|filter|search|toggleSidebar|closeSidebar|openReviewTab|exportData|window\.open/.test(h)||/^(dashboard|command centre|daily planner|weekly planner|calendar|habits|my goals|vision board|life milestones|achievements|health & wellness|settings & backup|more|search|filter|export json backup|export backup)$/.test(txt);
+  const mutation=/add|edit|delete|remove|save|import|complete|update|create|toggle|set[A-Z]|open[A-Z].*Modal|openModal/.test(h)||/^(add|edit|delete|save|import|restore|complete|mark done)/.test(txt);
+  if(mutation&&!safe){el.disabled=true;el.setAttribute("aria-disabled","true");el.style.display="none"}
+ });
+}
+async function loadSharedWorkspace(client,viewerId,ownerId){
+ const {data:row,error}=await client.from("myhub_data").select("workspace_data,updated_at").eq("user_id",ownerId).maybeSingle();
+ if(error)throw error;if(!row)throw new Error("The shared workspace is unavailable. Ask the owner to check your access.");
+ data=mergeWorkspaceData(null,row.workspace_data||{});myHubReadOnly=true;myHubSharedOwnerId=ownerId;cloudSyncReady=false;cloudSyncUserId=null;
+ cloudStatus("Viewing shared workspace · read-only","saved");
+ render();applyReadOnlyMode();
+}
 async function startMyHubCloudSync(session){
- const client=window.myHubSupabase;
- if(!client||!session?.user?.id)return;
+ const client=window.myHubSupabase;if(!client||!session?.user?.id)return;
  if(cloudSyncUserId===session.user.id&&cloudSyncReady)return;
- cloudSyncReady=false;cloudSyncBusy=false;cloudSyncUserId=session.user.id;cloudStatus("Connecting to cloud…","pending");
+ cloudSyncReady=false;cloudSyncBusy=false;cloudSyncUserId=session.user.id;myHubReadOnly=false;myHubSharedOwnerId=null;document.body.classList.remove("myhub-readonly");
+ cloudStatus("Checking workspace access…","pending");
  try{
+  const {data:shares,error:shareError}=await client.from("myhub_shares").select("owner_id").eq("viewer_id",session.user.id).limit(1);
+  if(shareError)throw shareError;
+  if(shares&&shares.length){await loadSharedWorkspace(client,session.user.id,shares[0].owner_id);return;}
+  cloudStatus("Connecting to cloud…","pending");
   const {data:row,error}=await client.from("myhub_data").select("workspace_data,updated_at").eq("user_id",session.user.id).maybeSingle();
   if(error)throw error;
   let cloudData=row?.workspace_data;
   const localHas=hasWorkspaceRecords(data),cloudHas=hasWorkspaceRecords(cloudData);
-  if(cloudHas&&localHas){
-   data=mergeWorkspaceData(data,cloudData);
-   localStorage.setItem(storeKey,JSON.stringify(data));
-   cloudSyncReady=true;cloudSyncRevision++;await pushWorkspaceToCloud();
-   showToast("Local and cloud records were combined safely.");
-  }else if(cloudHas){
-   data=mergeWorkspaceData(null,cloudData);localStorage.setItem(storeKey,JSON.stringify(data));cloudSyncReady=true;cloudStatus("Cloud data loaded","saved");
-  }else if(localHas){
-   cloudSyncReady=true;cloudSyncRevision++;await pushWorkspaceToCloud();
-   showToast("Your existing browser data was copied to the cloud.");
-  }else{
-   data=mergeWorkspaceData(data,cloudData);cloudSyncReady=true;cloudStatus("Cloud sync ready","saved");
-  }
+  if(cloudHas&&localHas){data=mergeWorkspaceData(data,cloudData);localStorage.setItem(storeKey,JSON.stringify(data));cloudSyncReady=true;cloudSyncRevision++;await pushWorkspaceToCloud();showToast("Local and cloud records were combined safely.");}
+  else if(cloudHas){data=mergeWorkspaceData(null,cloudData);localStorage.setItem(storeKey,JSON.stringify(data));cloudSyncReady=true;cloudStatus("Cloud data loaded","saved");}
+  else if(localHas){cloudSyncReady=true;cloudSyncRevision++;await pushWorkspaceToCloud();showToast("Your existing browser data was copied to the cloud.");}
+  else{data=mergeWorkspaceData(data,cloudData);cloudSyncReady=true;cloudStatus("Cloud sync ready","saved");}
   render();
- }catch(e){console.error("MY HUB cloud sync could not start:",e);cloudSyncReady=false;cloudStatus("Cloud connection failed — local copy kept","error");showToast("Cloud sync could not start. Your browser data is still available; check the database table and policies.");}
+ }catch(e){console.error("MY HUB cloud sync could not start:",e);cloudSyncReady=false;cloudStatus("Cloud connection failed — local copy kept","error");showToast("Cloud connection or sharing setup failed. Check that the MY HUB sharing SQL has been run in Supabase.");}
 }
 window.myHubCloudSync=startMyHubCloudSync;
 function saveData(){
+if(myHubReadOnly){showToast("Read-only access: changes are disabled for this shared workspace.");return false}
 try{if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}localStorage.setItem(storeKey,JSON.stringify(data));queueCloudSave();return true}
 catch(e){console.error(e);showToast("Could not save. Export a backup and check available browser storage.");return false}
 }
@@ -1067,6 +1091,8 @@ const years=new Set(),saved=data.goals.map(g=>Number(g.targetYear)).filter(y=>Nu
 const last=Math.max(currentYear+20,...saved.map(y=>y+5));
 for(let y=currentYear-5;y<=last;y++)years.add(y);saved.forEach(y=>years.add(y));
 return [...years].sort((a,b)=>a-b)
+ applyReadOnlyMode();
+ if(currentPage==="settings"&&!myHubReadOnly)loadMyHubViewers();
 }
 function getGoalArea(g){return lifeAreas.includes(g.lifeArea)?g.lifeArea:lifeAreas.includes(g.category)?g.category:""}
 function goalsPage(){
@@ -2132,7 +2158,29 @@ function settingsPage(){
  <div class="grid grid-3"><div class="card"><div class="stat-label">Saved records</div><div class="stat-value">${recordCount}</div><div class="stat-note">Across ${collections} populated collections</div></div><div class="card"><div class="stat-label">Estimated data size</div><div class="stat-value" style="font-size:23px">${storageLabel}</div><div class="stat-note">Approximate JSON size; browser overhead may differ</div></div><div class="card"><div class="stat-label">Storage status</div><div class="stat-value" style="font-size:20px;color:${storageLoadIssue?'var(--danger)':'var(--green)'}">${storageLoadIssue?'Needs recovery':'Loaded'}</div><div class="stat-note">${storageLoadIssue?'Saving is paused until a valid backup is imported.':'Workspace data was loaded for this session.'}</div></div></div>
  <div class="grid grid-2" style="margin-top:16px"><div class="card"><h2>Export your data</h2><p class="small">Download a JSON backup of all workspace records, including Vision Board images and planning links. Store a copy somewhere outside this browser, such as a secure drive.</p><button class="btn primary" onclick="exportData()">Export JSON Backup</button></div>
  <div class="card"><h2>Import your data</h2><p class="small">Importing replaces the current workspace. Use a backup you trust, and keep a separate copy of important data before restoring.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn" style="margin-top:10px" onclick="importData()">Import Backup</button></div></div>
+ <div class="card" style="margin-top:16px" id="myhubSharingCard"><h2>Sharing & Access</h2><p class="small">Invite someone who already has a MY HUB account. They will be able to view your full workspace but cannot add, edit, or delete records. The database enforces their viewer permissions.</p><div class="form-group"><label class="field-label" for="myhubViewerEmail">Viewer email address</label><input class="field" id="myhubViewerEmail" type="email" placeholder="person@example.com" autocomplete="email"></div><button class="btn primary" type="button" onclick="inviteMyHubViewer()">Invite as read-only viewer</button><div id="myhubShareMessage" class="small" role="status" style="margin-top:10px"></div><div id="myhubViewerList" style="margin-top:14px"><button class="btn" type="button" onclick="loadMyHubViewers()">Refresh viewer list</button></div><p class="small" style="margin-top:10px">The invited person must sign up and confirm their email first. After you invite them, ask them to sign out and sign back in if MY HUB is already open.</p></div>
  <div class="card" style="margin-top:16px"><h2>Browser Storage & Recovery</h2><p class="small">Your records are stored in this browser on this device. They do not automatically sync to another device, and clearing browser data may remove them. Export a backup regularly. Before a valid backup is imported, MY HUB attempts to save a recovery copy in this browser. If stored data cannot be read, saving is paused until you restore a valid backup, helping prevent accidental overwrites.</p><p class="small">Recommended routine: export a backup after major updates and keep at least one separate copy. An export is a snapshot, so repeat it after making important changes.</p></div>`
+}
+async function inviteMyHubViewer(){
+ if(myHubReadOnly){showToast("Only the workspace owner can manage sharing.");return}
+ const client=window.myHubSupabase,email=document.getElementById("myhubViewerEmail")?.value.trim();const msg=document.getElementById("myhubShareMessage");
+ if(!client){if(msg)msg.textContent="Supabase is not connected.";return}if(!email||!email.includes("@")){if(msg)msg.textContent="Enter a valid email address.";return}
+ if(msg)msg.textContent="Sending invitation…";
+ try{const {data,error}=await client.rpc("myhub_invite_viewer",{viewer_email:email});if(error)throw error;if(msg)msg.textContent="Viewer access granted to "+email+". They can view but cannot change your records.";document.getElementById("myhubViewerEmail").value="";await loadMyHubViewers();}
+ catch(e){console.error(e);if(msg)msg.textContent=e.message||"Could not grant access. Confirm the sharing SQL is installed and the person has signed up and confirmed their account."}
+}
+async function loadMyHubViewers(){
+ if(myHubReadOnly){return}const client=window.myHubSupabase,box=document.getElementById("myhubViewerList");if(!client||!box)return;
+ box.textContent="Loading viewers…";
+ try{const {data,error}=await client.rpc("myhub_list_viewers");if(error)throw error;
+  if(!data||!data.length){box.innerHTML='<p class="small">No viewers have been invited yet.</p>';return}
+  box.innerHTML='<div class="small" style="margin-bottom:8px">People who can view your workspace</div>'+data.map(v=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)"><div><strong>${escapeHTML(v.email||"Viewer account")}</strong><div class="small">Read-only viewer</div></div><button class="btn" type="button" onclick="revokeMyHubViewer(${jsArg(v.viewer_id)})">Revoke access</button></div>`).join("");
+ }catch(e){console.error(e);box.textContent="Could not load viewer list. Run the MY HUB sharing SQL in Supabase and refresh."}
+}
+async function revokeMyHubViewer(viewerId){
+ if(myHubReadOnly)return;const client=window.myHubSupabase;if(!confirm("Revoke this person's access to your MY HUB workspace?"))return;
+ try{const {error}=await client.from("myhub_shares").delete().eq("owner_id",cloudSyncUserId).eq("viewer_id",viewerId);if(error)throw error;showToast("Viewer access revoked.");await loadMyHubViewers();}
+ catch(e){console.error(e);showToast("Could not revoke access. Check the Supabase sharing policies.")}
 }
 function exportData(){
 try{const backup={...data,_myHubBackup:{format:1,createdAt:new Date().toISOString(),app:"MY HUB"}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-hub-backup-"+localDateKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Backup exported.")}
