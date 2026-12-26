@@ -790,7 +790,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
 <main class="main">
-<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><div class="topbar-actions"><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button></div></header>
+<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><div class="topbar-actions"><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button><button class="btn" id="myHubLogoutBtn" type="button" onclick="myHubSignOut()" title="Sign out of MY HUB">Log out</button></div></header>
 <div class="content" id="content"></div>
 </main>
 </div>
@@ -966,6 +966,33 @@ document.addEventListener("keydown",e=>{
  }
 });
 document.getElementById("modalBackdrop").addEventListener("mousedown",e=>{if(e.target===e.currentTarget)closeModal()});
+async function myHubSignOut(){
+ const client=window.myHubSupabase;
+ if(!client){alert("Sign-out is unavailable because authentication could not load.");return}
+ const btn=document.getElementById("myHubLogoutBtn");if(btn){btn.disabled=true;btn.textContent="Signing out…"}
+ try{
+  // Ensure the owner’s latest edits are pushed before signing out whenever cloud sync is available.
+  if(!myHubReadOnly&&cloudSyncReady&&cloudSyncUserId){
+   clearTimeout(cloudSyncTimer);
+   if(cloudSyncBusy){
+    const deadline=Date.now()+5000;
+    while(cloudSyncBusy&&Date.now()<deadline)await new Promise(r=>setTimeout(r,100));
+   }
+   if(!cloudSyncBusy)await pushWorkspaceToCloud();
+  }
+  const {error}=await client.auth.signOut();if(error)throw error;
+  // Remove the shared browser cache so a different account on this device cannot inherit it.
+  try{localStorage.removeItem(storeKey)}catch(e){console.warn("Could not clear local MY HUB cache",e)}
+  data=cloneDefaults();cloudSyncReady=false;cloudSyncBusy=false;cloudSyncUserId=null;myHubReadOnly=false;myHubSharedOwnerId=null;
+  document.body.classList.remove("myhub-authenticated","myhub-readonly");
+  const form=document.getElementById("myhubAuthForm");if(form)form.reset();
+  const message=document.getElementById("myhubAuthMessage");if(message){message.textContent="You have signed out securely.";message.className="auth-message show success"}
+  const heading=document.getElementById("myhubAuthHeading");if(heading)heading.textContent="Welcome back.";
+  const intro=document.getElementById("myhubAuthIntro");if(intro)intro.textContent="Sign in to access your workspace and keep your data connected across devices.";
+  document.getElementById("myhubSignInTab")?.click();
+ }catch(e){console.error("MY HUB sign-out failed",e);alert("Could not sign out: "+(e.message||"Please try again."))}
+ finally{if(btn){btn.disabled=false;btn.textContent="Log out"}}
+}
 function render(){
 document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY HUB";
 document.querySelectorAll(".nav-item").forEach(b=>{
