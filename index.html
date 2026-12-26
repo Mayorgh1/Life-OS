@@ -671,6 +671,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
   const authClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   }) : null;
+  window.myHubSupabase = authClient;
   const $ = id => document.getElementById(id);
   let mode = "signin";
   function msg(text,type){$("myhubAuthMessage").textContent=text;$("myhubAuthMessage").className="auth-message show "+type;}
@@ -724,7 +725,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
     if(!error&&data.session)enterWorkspace();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",checkSession);else checkSession();
-  authClient?.auth.onAuthStateChange((event,session)=>{if(session)enterWorkspace();});
+  authClient?.auth.onAuthStateChange((event,session)=>{if(session){enterWorkspace();window.myHubCloudSync?.(session);}});
 })();
 </script>
 
@@ -825,8 +826,75 @@ let data=loadData(),currentPage="dashboard",editingRecord=null,modalType=null,da
 let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let modalReturnFocus=null;
 window.selectedGoalYear=currentYear;let selectedVisionImage=null;
+/* Cloud sync: browser storage remains the immediate local safety copy; Supabase is the cross-device copy. */
+let cloudSyncReady=false,cloudSyncBusy=false,cloudSyncTimer=null,cloudSyncUserId=null,cloudSyncRevision=0;
+function cloudStatus(text,state="neutral"){
+ let el=document.getElementById("myhubCloudStatus");
+ if(!el){el=document.createElement("div");el.id="myhubCloudStatus";el.setAttribute("role","status");el.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9998;padding:8px 12px;border:1px solid #8b7444;border-radius:999px;background:#15140f;color:#e6c77a;font:12px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px #0005;max-width:calc(100vw - 24px)";document.body.appendChild(el)}
+ el.textContent=text;el.dataset.state=state;el.style.borderColor=state==="error"?"#c45d5d":state==="saved"?"#6e9c79":"#8b7444";el.style.color=state==="error"?"#ffb8b8":state==="saved"?"#bce8c4":"#e6c77a";
+}
+function hasWorkspaceRecords(obj){return !!obj&&Object.keys(defaultData).some(k=>Array.isArray(obj[k])&&obj[k].length>0)}
+function mergeWorkspaceData(localObj,cloudObj){
+ const merged={...cloneDefaults(),...(cloudObj&&typeof cloudObj==="object"?cloudObj:{}),...(localObj&&typeof localObj==="object"?localObj:{})};
+ for(const k of Object.keys(defaultData)){
+  const a=Array.isArray(cloudObj?.[k])?cloudObj[k]:[],b=Array.isArray(localObj?.[k])?localObj[k]:[];
+  const map=new Map();
+  for(const item of [...a,...b]){
+   if(!item||typeof item!=="object")continue;
+   const key=item.id!=null?String(item.id):JSON.stringify(item);
+   const prev=map.get(key);
+   if(!prev||String(item.updatedAt||item.updated_at||"")>=String(prev.updatedAt||prev.updated_at||""))map.set(key,item);
+  }
+  merged[k]=[...map.values()];
+ }
+ delete merged.accountability;
+ return merged;
+}
+async function pushWorkspaceToCloud(){
+ const client=window.myHubSupabase;if(!client||!cloudSyncReady||!cloudSyncUserId||cloudSyncBusy||storageLoadIssue)return;
+ const revision=cloudSyncRevision;cloudSyncBusy=true;cloudStatus("Saving to cloud…","pending");
+ try{
+  const payload={user_id:cloudSyncUserId,workspace_data:data,updated_at:new Date().toISOString()};
+  const {error}=await client.from("myhub_data").upsert(payload,{onConflict:"user_id"});
+  if(error)throw error;
+  if(revision===cloudSyncRevision)cloudStatus("Synced to cloud","saved");
+  else{cloudSyncBusy=false;return pushWorkspaceToCloud();}
+ }catch(e){console.error("MY HUB cloud save failed:",e);cloudStatus("Cloud save failed — local copy kept","error");}
+ finally{cloudSyncBusy=false;}
+}
+function queueCloudSave(){
+ if(!cloudSyncReady||!cloudSyncUserId)return;
+ cloudSyncRevision++;cloudStatus("Changes waiting to sync…","pending");clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(()=>pushWorkspaceToCloud(),800);
+}
+async function startMyHubCloudSync(session){
+ const client=window.myHubSupabase;
+ if(!client||!session?.user?.id)return;
+ if(cloudSyncUserId===session.user.id&&cloudSyncReady)return;
+ cloudSyncReady=false;cloudSyncBusy=false;cloudSyncUserId=session.user.id;cloudStatus("Connecting to cloud…","pending");
+ try{
+  const {data:row,error}=await client.from("myhub_data").select("workspace_data,updated_at").eq("user_id",session.user.id).maybeSingle();
+  if(error)throw error;
+  let cloudData=row?.workspace_data;
+  const localHas=hasWorkspaceRecords(data),cloudHas=hasWorkspaceRecords(cloudData);
+  if(cloudHas&&localHas){
+   data=mergeWorkspaceData(data,cloudData);
+   localStorage.setItem(storeKey,JSON.stringify(data));
+   cloudSyncReady=true;cloudSyncRevision++;await pushWorkspaceToCloud();
+   showToast("Local and cloud records were combined safely.");
+  }else if(cloudHas){
+   data=mergeWorkspaceData(null,cloudData);localStorage.setItem(storeKey,JSON.stringify(data));cloudSyncReady=true;cloudStatus("Cloud data loaded","saved");
+  }else if(localHas){
+   cloudSyncReady=true;cloudSyncRevision++;await pushWorkspaceToCloud();
+   showToast("Your existing browser data was copied to the cloud.");
+  }else{
+   data=mergeWorkspaceData(data,cloudData);cloudSyncReady=true;cloudStatus("Cloud sync ready","saved");
+  }
+  render();
+ }catch(e){console.error("MY HUB cloud sync could not start:",e);cloudSyncReady=false;cloudStatus("Cloud connection failed — local copy kept","error");showToast("Cloud sync could not start. Your browser data is still available; check the database table and policies.");}
+}
+window.myHubCloudSync=startMyHubCloudSync;
 function saveData(){
-try{if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}localStorage.setItem(storeKey,JSON.stringify(data));return true}
+try{if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}localStorage.setItem(storeKey,JSON.stringify(data));queueCloudSave();return true}
 catch(e){console.error(e);showToast("Could not save. Export a backup and check available browser storage.");return false}
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
@@ -2106,6 +2174,7 @@ return `<div class="page-heading"><div><h1>Departments</h1><div class="subtitle"
 }
 render();
 if(storageLoadIssue)showToast("Warning: saved workspace data could not be read. Import a valid backup before making changes.");
+(async()=>{try{const client=window.myHubSupabase;if(!client)return;const {data:sessionData,error}=await client.auth.getSession();if(!error&&sessionData.session)await startMyHubCloudSync(sessionData.session);}catch(e){console.error("MY HUB cloud session check failed:",e);}})();
 </script>
 </body>
 </html>
