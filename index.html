@@ -514,11 +514,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 @media(max-width:620px){.vision-grid-upgraded{grid-template-columns:1fr}.vision-hero{padding:19px}.vision-hero h2{font-size:20px}.vision-toolbar .field{max-width:none;flex:1 1 100%}.vision-metrics{gap:8px}.vision-metric{padding:11px}.vision-metric strong{font-size:21px}}
 
 
-/* Top Goal: shared, editable focus displayed on Dashboard and Command Centre. */
-.top-goal-panel{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:17px 19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,var(--panel),var(--panel2));}
-.top-goal-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:rgba(213,173,99,.12);color:var(--gold);font-size:21px}
-.top-goal-copy{flex:1;min-width:180px}.top-goal-eyebrow{font-size:9px;font-weight:750;letter-spacing:1.3px;color:var(--gold2);text-transform:uppercase}.top-goal-copy h2{margin:5px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.top-goal-copy p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.top-goal-form{display:flex;gap:8px;flex:1 1 280px;min-width:min(100%,240px)}.top-goal-input{min-width:0;flex:1;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:12px}.top-goal-input:focus{outline:2px solid var(--gold);outline-offset:1px}.top-goal-save{white-space:nowrap}.top-goal-panel .top-goal-edit-note{width:100%;margin:0;color:var(--muted);font-size:10px}
-@media(max-width:560px){.top-goal-panel{align-items:flex-start;padding:14px}.top-goal-mark{flex-basis:36px;width:36px;height:36px}.top-goal-form{flex-basis:100%;min-width:0}.top-goal-copy h2{font-size:14px}}
+/* MY 2027 TOP GOAL — prominent display; editing lives in My Goals. */
+.top-goal-panel{position:relative;display:flex;align-items:center;gap:22px;padding:clamp(24px,4vw,42px);border:2px solid #b9914b;border-radius:20px;background:radial-gradient(ellipse at 85% 10%,rgba(216,179,107,.19),transparent 42%),linear-gradient(115deg,var(--panel),var(--panel2));box-shadow:0 12px 36px rgba(0,0,0,.18);min-height:190px;overflow:hidden}
+.top-goal-mark{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border-radius:18px;background:rgba(213,173,99,.16);border:1px solid rgba(216,179,107,.4);color:var(--gold2);font-size:32px}
+.top-goal-copy{flex:1;min-width:0}.top-goal-eyebrow{font-size:12px;font-weight:850;letter-spacing:2px;color:var(--gold2);text-transform:uppercase}.top-goal-copy h2{margin:13px 0 0;font-size:clamp(26px,3.2vw,42px);font-weight:850;line-height:1.2;letter-spacing:-.7px;overflow-wrap:anywhere;color:var(--text)}.top-goal-copy p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6}.top-goal-form{display:flex;gap:8px;flex-wrap:wrap}.top-goal-input{min-width:0;flex:1;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}.top-goal-input:focus{outline:2px solid var(--gold);outline-offset:1px}.top-goal-save{white-space:nowrap}.top-goal-editor{margin-bottom:22px;padding:22px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.top-goal-editor h2{margin:0 0 6px;font-size:20px}.top-goal-editor>p{margin:0 0 14px;color:var(--muted);font-size:12px}.top-goal-editor .top-goal-form{width:100%}.top-goal-editor .top-goal-input{min-height:48px;font-size:14px}.top-goal-edit-note{width:100%;margin:0;color:var(--muted);font-size:11px}
+@media(max-width:560px){.top-goal-panel{align-items:flex-start;padding:20px;gap:14px;min-height:0}.top-goal-mark{flex-basis:44px;width:44px;height:44px;border-radius:13px;font-size:23px}.top-goal-copy h2{font-size:25px}.top-goal-copy p{font-size:12px}.top-goal-eyebrow{font-size:10px;letter-spacing:1.5px}.top-goal-editor{padding:16px}.top-goal-editor .top-goal-form{flex-direction:column}.top-goal-editor .top-goal-save{width:100%}}
 </style>
 <style>
 
@@ -1076,11 +1076,15 @@ else if(currentPage==="assets")c.innerHTML=assetsPage();
 else c.innerHTML=genericPage(currentPage);
 }
 
-/* TOP GOAL — one saved focus shared by Dashboard and Command Centre. */
+/* MY 2027 TOP GOAL — edit in My Goals; display prominently on Dashboard and Command Centre. */
+function topGoalValue(){return String(data.topGoal2027??data.topGoal??"")}
 function topGoalPanel(){
- const value=String(data.topGoal||"");
- const readOnly=!!myHubReadOnly;
- return `<section class="top-goal-panel" aria-label="Top goal"><div class="top-goal-mark" aria-hidden="true">✦</div><div class="top-goal-copy"><div class="top-goal-eyebrow">YOUR TOP GOAL</div>${value?`<h2>${escapeHTML(value)}</h2><p>Your main focus, shown on both Dashboard and Command Centre.</p>`:`<h2>What matters most right now?</h2><p>Write your top goal once. It will automatically appear on Dashboard and Command Centre.</p>`}</div><form class="top-goal-form" onsubmit="saveTopGoal(event)"><input class="top-goal-input" id="topGoalInput" type="text" maxlength="240" aria-label="Your top goal" placeholder="e.g. Buy land, grow my business, or finish a course" value="${escapeHTML(value)}" ${readOnly?'disabled':''}><button class="btn primary top-goal-save" type="submit" ${readOnly?'disabled':''}>${value?'Update goal':'Save goal'}</button></form>${readOnly?`<p class="top-goal-edit-note">Read-only view: the owner controls this top goal.</p>`:""}</section>`;
+ const value=topGoalValue();
+ return `<section class="top-goal-panel" aria-label="My 2027 top goal"><div class="top-goal-mark" aria-hidden="true">✦</div><div class="top-goal-copy"><div class="top-goal-eyebrow">MY 2027 TOP GOAL</div>${value?`<h2>${escapeHTML(value)}</h2><p>My main priority for 2027. Keep this goal in sight and let your daily actions support it.</p>`:`<h2>Your biggest priority for 2027.</h2><p>Set your goal in My Goals. It will appear here on your Dashboard automatically.</p>`}</div></section>`;
+}
+function topGoalEditor(){
+ const value=topGoalValue(),readOnly=!!myHubReadOnly;
+ return `<section class="top-goal-editor" aria-label="Edit my 2027 top goal"><h2>✦ My 2027 Top Goal</h2><p>Write the one goal you most want to make real in 2027. Save it here and it will stand out on your Dashboard.</p><form class="top-goal-form" onsubmit="saveTopGoal(event)"><input class="top-goal-input" id="topGoalInput" type="text" maxlength="240" aria-label="My 2027 top goal" placeholder="What is your biggest goal for 2027?" value="${escapeHTML(value)}" ${readOnly?'disabled':''}><button class="btn primary top-goal-save" type="submit" ${readOnly?'disabled':''}>${value?'Update Top Goal':'Save Top Goal'}</button></form>${readOnly?`<p class="top-goal-edit-note">Read-only view: only the owner can edit this goal.</p>`:""}</section>`;
 }
 function saveTopGoal(event){
  if(event)event.preventDefault();
@@ -1088,9 +1092,10 @@ function saveTopGoal(event){
  const input=document.getElementById("topGoalInput");
  if(!input)return;
  const value=String(input.value||"").trim();
- data.topGoal=value;
+ data.topGoal2027=value;
+ data.topGoal=value; // Keep compatibility with earlier MY HUB versions.
  if(!saveData())return;
- render();showToast(value?"Top goal saved and updated across MY HUB.":"Top goal cleared.");
+ render();showToast(value?"My 2027 Top Goal saved and shown on the Dashboard.":"Top Goal cleared.");
 }
 
 /* DASHBOARD */
@@ -1219,6 +1224,7 @@ const visibleAreas=areaSelected==="All areas"?areasWithGoals:areasWithGoals.filt
 const unassigned=goals.filter(g=>!getGoalArea(g));
 const shownUnassigned=areaSelected==="All areas"||areaSelected==="Unassigned";
 return `<div class="page-heading"><div><h1>My Goals</h1><div class="subtitle">A clear view of what you’re working toward.</div></div><button class="btn primary" onclick="openGoalModal()">＋ Add Goal</button></div>
+${topGoalEditor()}
 <div class="goal-overview"><div><span>ALL GOALS</span><strong>${goals.length}</strong></div><div><span>OPEN</span><strong>${active}</strong></div><div><span>COMPLETED</span><strong>${completed}</strong></div></div>
 <div class="goal-controls"><label><span>Target year</span><select class="field" onchange="selectGoalYear(this.value)">${years.map(y=>`<option value="${y}" ${y===Number(selected)?"selected":""}>${y}</option>`).join("")}</select></label><label><span>Life area</span><select class="field" onchange="selectGoalArea(this.value)"><option ${areaSelected==="All areas"?"selected":""}>All areas</option>${lifeAreas.map(a=>`<option ${areaSelected===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}${unassigned.length?`<option ${areaSelected==="Unassigned"?"selected":""}>Unassigned</option>`:""}</select></label><p>${areaSelected==="All areas"?"Showing goals grouped by life area.":"Filtered goals · "+escapeHTML(areaSelected)}</p></div>
 ${goals.length?`${visibleAreas.map(area=>{const list=goals.filter(g=>getGoalArea(g)===area);return `<section class="goal-simple-section"><div class="goal-simple-heading"><h3>${escapeHTML(area)}</h3><span>${list.length}</span></div><div class="goal-list">${list.map(goalCard).join("")}</div></section>`}).join("")}${shownUnassigned&&unassigned.length?`<section class="goal-simple-section"><div class="goal-simple-heading"><h3>Unassigned</h3><span>${unassigned.length}</span></div><div class="goal-list">${unassigned.map(goalCard).join("")}</div></section>`:""}${!visibleAreas.length&&!(shownUnassigned&&unassigned.length)?`<div class="card goal-empty">No goals in this life area for ${selected}.</div>`:""}`:`<div class="card goal-empty"><strong>No goals for ${selected} yet.</strong><p>Add a goal to make your next steps visible here.</p><button class="btn primary" onclick="openGoalModal()">＋ Add your first goal</button></div>`}`
