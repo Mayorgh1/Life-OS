@@ -513,6 +513,12 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 @media(max-width:1000px){.vision-grid-upgraded{grid-template-columns:repeat(2,minmax(0,1fr))}.vision-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.vision-grid-upgraded{grid-template-columns:1fr}.vision-hero{padding:19px}.vision-hero h2{font-size:20px}.vision-toolbar .field{max-width:none;flex:1 1 100%}.vision-metrics{gap:8px}.vision-metric{padding:11px}.vision-metric strong{font-size:21px}}
 
+
+/* Top Goal: shared, editable focus displayed on Dashboard and Command Centre. */
+.top-goal-panel{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:17px 19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,var(--panel),var(--panel2));}
+.top-goal-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:rgba(213,173,99,.12);color:var(--gold);font-size:21px}
+.top-goal-copy{flex:1;min-width:180px}.top-goal-eyebrow{font-size:9px;font-weight:750;letter-spacing:1.3px;color:var(--gold2);text-transform:uppercase}.top-goal-copy h2{margin:5px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.top-goal-copy p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.top-goal-form{display:flex;gap:8px;flex:1 1 280px;min-width:min(100%,240px)}.top-goal-input{min-width:0;flex:1;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:12px}.top-goal-input:focus{outline:2px solid var(--gold);outline-offset:1px}.top-goal-save{white-space:nowrap}.top-goal-panel .top-goal-edit-note{width:100%;margin:0;color:var(--muted);font-size:10px}
+@media(max-width:560px){.top-goal-panel{align-items:flex-start;padding:14px}.top-goal-mark{flex-basis:36px;width:36px;height:36px}.top-goal-form{flex-basis:100%;min-width:0}.top-goal-copy h2{font-size:14px}}
 </style>
 <style>
 
@@ -1070,6 +1076,23 @@ else if(currentPage==="assets")c.innerHTML=assetsPage();
 else c.innerHTML=genericPage(currentPage);
 }
 
+/* TOP GOAL — one saved focus shared by Dashboard and Command Centre. */
+function topGoalPanel(){
+ const value=String(data.topGoal||"");
+ const readOnly=!!myHubReadOnly;
+ return `<section class="top-goal-panel" aria-label="Top goal"><div class="top-goal-mark" aria-hidden="true">✦</div><div class="top-goal-copy"><div class="top-goal-eyebrow">YOUR TOP GOAL</div>${value?`<h2>${escapeHTML(value)}</h2><p>Your main focus, shown on both Dashboard and Command Centre.</p>`:`<h2>What matters most right now?</h2><p>Write your top goal once. It will automatically appear on Dashboard and Command Centre.</p>`}</div><form class="top-goal-form" onsubmit="saveTopGoal(event)"><input class="top-goal-input" id="topGoalInput" type="text" maxlength="240" aria-label="Your top goal" placeholder="e.g. Buy land, grow my business, or finish a course" value="${escapeHTML(value)}" ${readOnly?'disabled':''}><button class="btn primary top-goal-save" type="submit" ${readOnly?'disabled':''}>${value?'Update goal':'Save goal'}</button></form>${readOnly?`<p class="top-goal-edit-note">Read-only view: the owner controls this top goal.</p>`:""}</section>`;
+}
+function saveTopGoal(event){
+ if(event)event.preventDefault();
+ if(myHubReadOnly){showToast("Read-only access: you cannot change the top goal.");return}
+ const input=document.getElementById("topGoalInput");
+ if(!input)return;
+ const value=String(input.value||"").trim();
+ data.topGoal=value;
+ if(!saveData())return;
+ render();showToast(value?"Top goal saved and updated across MY HUB.":"Top goal cleared.");
+}
+
 /* DASHBOARD */
 function dashboardPage(){
  const now=new Date(),today=localDateKey(now),yesterday=dateOffsetKey(-1);
@@ -1096,6 +1119,7 @@ function dashboardPage(){
  const progressWidth=n=>Math.max(0,Math.min(100,Number(n)||0));
  return `<div class="hub-dashboard">
  <section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}.</h1><p>${welcomeLine}</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>
+ ${topGoalPanel()}
  <section class="hub-stat-grid" aria-label="Your progress">
  <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE GOALS</span><span class="hub-stat-icon">◎</span></div><div class="hub-stat-value">${total-completed}<span class="hub-stat-unit"> / ${total}</span></div><div class="hub-stat-foot">${completed} completed so far</div><div class="hub-mini-track"><span style="width:${total?Math.round(completed/total*100):0}%"></span></div></div>
  <div class="hub-stat-card"><div class="hub-stat-top"><span>TODAY'S TASKS</span><span class="hub-stat-icon">☷</span></div><div class="hub-stat-value">${done}<span class="hub-stat-unit"> / ${todayTasks.length}</span></div><div class="hub-stat-foot">${todayTasks.length?Math.round(done/todayTasks.length*100):0}% of today's plan complete</div><div class="hub-mini-track"><span style="width:${todayTasks.length?Math.round(done/todayTasks.length*100):0}%"></span></div></div>
@@ -1160,6 +1184,7 @@ function commandCentrePage(){
  const countPill=(n,label)=>`<span class="cc-count">${n} ${label}</span>`;
  return `<div class="cc-page">
  <section class="cc-hero"><div><div class="hub-eyebrow"><span class="hub-live-dot"></span> EXECUTION SPACE</div><h1>Command Centre</h1><p>Turn your plans into action. Clear blockers, handle what is due, and choose your next move.</p><div class="cc-date">${escapeHTML(dateLabel)}</div></div><div class="cc-hero-actions"><button class="btn primary" onclick="openPlanModal('daily')">＋ Add task</button><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button></div></section>
+ ${topGoalPanel()}
  <section class="cc-alert-strip" aria-label="Items needing attention"><div class="cc-alert-icon">${urgentCount?'!':'✓'}</div><div><strong>${urgentCount?`${urgentCount} item${urgentCount===1?'':'s'} need attention`:'You are clear for now'}</strong><p>${overdue.length?`${overdue.length} overdue task${overdue.length===1?'':'s'}`:'No overdue tasks'}${decisionsDue.length?` · ${decisionsDue.length} decision review${decisionsDue.length===1?'':'s'} due`:''}. ${urgentCount?'Start here before adding more work.':'Review today’s plan and move one important thing forward.'}</p></div><button class="btn" onclick="${overdue.length?'goTo(\'daily\')':decisionsDue.length?'goTo(\'decisions\')':'goTo(\'daily\')'}">${overdue.length?'Resolve overdue':decisionsDue.length?'Review decisions':'Open daily plan'} ↗</button></section>
  <section class="cc-metrics"><div class="cc-metric"><span>OVERDUE TASKS</span><strong class="${overdue.length?'cc-danger':''}">${overdue.length}</strong><small>Need a new plan or completion</small></div><div class="cc-metric"><span>TODAY'S PROGRESS</span><strong>${doneToday}<i> / ${todays.length}</i></strong><div class="cc-progress"><span style="width:${todays.length?Math.round(doneToday/todays.length*100):0}%"></span></div><small>${todays.length?Math.round(doneToday/todays.length*100):0}% of today's scheduled tasks done</small></div><div class="cc-metric"><span>DECISIONS TO REVIEW</span><strong class="${decisionsDue.length?'cc-warn':''}">${decisionsDue.length}</strong><small>Review outcomes and lessons</small></div><div class="cc-metric"><span>ACTIVE PROJECTS</span><strong>${activeProjects.length}</strong><small>${projectsDue.length} with dates this week</small></div></section>
  <div class="cc-layout"><div class="cc-primary-column">
