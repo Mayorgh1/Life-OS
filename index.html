@@ -603,6 +603,23 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="myhub-hide-cloud-sync-status">
+/* Keep cloud syncing automatic and remove the visible sync-to-cloud pill/button. */
+#myhubCloudStatus, [id*="CloudStatus"], [class*="cloud-status"], [class*="cloudStatus"], .myhub-cloud-sync-button { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+</style>
+<script id="myhub-cloud-status-removal-guard">
+(function(){
+  function removeCloudStatus(){
+    document.querySelectorAll('#myhubCloudStatus, [id*="CloudStatus"], [class*="cloud-status"], [class*="cloudStatus"], .myhub-cloud-sync-button').forEach(function(el){el.remove();});
+    document.querySelectorAll('button, a, [role="button"], [role="status"]').forEach(function(el){
+      var t=(el.textContent||'').trim().replace(/\s+/g,' ').toLowerCase();
+      if(t==='synced to cloud'||t==='sync to cloud'||t==='syncing to cloud'||t==='saving to cloud'||t==='changes waiting to sync'){el.remove();}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeCloudStatus);else removeCloudStatus();
+  new MutationObserver(removeCloudStatus).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </head>
 <body>
 
