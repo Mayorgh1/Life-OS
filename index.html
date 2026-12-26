@@ -534,6 +534,19 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 .top-goal-mark{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border-radius:18px;background:rgba(213,173,99,.16);border:1px solid rgba(216,179,107,.4);color:var(--gold2);font-size:32px}
 .top-goal-copy{flex:1;min-width:0}.top-goal-eyebrow{font-size:12px;font-weight:850;letter-spacing:2px;color:var(--gold2);text-transform:uppercase}.top-goal-copy h2{margin:13px 0 0;font-size:clamp(26px,3.2vw,42px);font-weight:850;line-height:1.2;letter-spacing:-.7px;overflow-wrap:anywhere;color:var(--text)}.top-goal-copy p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6}.top-goal-form{display:flex;gap:8px;flex-wrap:wrap}.top-goal-input{min-width:0;flex:1;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}.top-goal-input:focus{outline:2px solid var(--gold);outline-offset:1px}.top-goal-save{white-space:nowrap}.top-goal-editor{margin-bottom:22px;padding:22px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.top-goal-editor h2{margin:0 0 6px;font-size:20px}.top-goal-editor>p{margin:0 0 14px;color:var(--muted);font-size:12px}.top-goal-editor .top-goal-form{width:100%}.top-goal-editor .top-goal-input{min-height:48px;font-size:14px}.top-goal-edit-note{width:100%;margin:0;color:var(--muted);font-size:11px}.top-goal-form-three{display:grid;grid-template-columns:1fr;gap:12px}.top-goal-field-label{display:flex;flex-direction:column;gap:6px;color:var(--gold2);font-size:12px;font-weight:750}.top-goal-form-three .top-goal-save{justify-self:start}.top-goal-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}.top-goal-list li{display:flex;align-items:flex-start;gap:13px}.top-goal-number{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(213,173,99,.16);border:1px solid rgba(216,179,107,.4);color:var(--gold2);font-weight:850;font-size:16px}.top-goal-list h2{margin:0;font-size:clamp(21px,2.6vw,34px);font-weight:850;line-height:1.2;overflow-wrap:anywhere;color:var(--text)}.top-goal-list h2.top-goal-placeholder{color:var(--muted);font-weight:600;font-style:italic}
 @media(max-width:560px){.top-goal-panel{align-items:flex-start;padding:20px;gap:14px;min-height:0}.top-goal-mark{flex-basis:44px;width:44px;height:44px;border-radius:13px;font-size:23px}.top-goal-copy h2{font-size:25px}.top-goal-copy p{font-size:12px}.top-goal-eyebrow{font-size:10px;letter-spacing:1.5px}.top-goal-editor{padding:16px}.top-goal-editor .top-goal-form{flex-direction:column}.top-goal-editor .top-goal-save{width:100%}}
+
+/* TOP GOALS WIDGET — separate from the welcome banner, aligned to the right. */
+.top-goal-dock{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:-5px;margin-bottom:2px}
+.top-goal-dock .top-goal-panel{width:min(560px,58%);min-height:0;align-items:flex-start;gap:14px;padding:17px 19px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,var(--panel),var(--panel2));box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.top-goal-dock .top-goal-mark{display:none}
+.top-goal-dock .top-goal-eyebrow{font-size:9px;letter-spacing:1.5px}
+.top-goal-dock .top-goal-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.top-goal-dock .top-goal-list li{align-items:center;gap:9px}
+.top-goal-dock .top-goal-number{flex:0 0 23px;width:23px;height:23px;border-radius:7px;font-size:10px}
+.top-goal-dock .top-goal-list h2{margin:0;font-size:12px;font-weight:650;line-height:1.4}
+.top-goal-dock .top-goal-copy>p{margin-top:9px;font-size:9px;line-height:1.5}
+@media(max-width:760px){.top-goal-dock{justify-content:stretch;margin-top:0}.top-goal-dock .top-goal-panel{width:100%;padding:16px}.top-goal-dock .top-goal-list h2{font-size:12px}}
+
 </style>
 <style>
 
@@ -984,7 +997,8 @@ function dashboardPage(){
  const latestReview=data.reviews.slice().sort((a,b)=>String(b.date||b.createdAt||"").localeCompare(String(a.date||a.createdAt||"")))[0];
  const progressWidth=n=>Math.max(0,Math.min(100,Number(n)||0));
  return `<div class="hub-dashboard">
- <div class="hub-welcome-split"><section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}.</h1><p>${welcomeLine}</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>${topGoalPanel(true)}</div>
+ <section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}.</h1><p>${welcomeLine}</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>
+ <div class="top-goal-dock">${topGoalPanel(true)}</div>
  <section class="hub-stat-grid" aria-label="Your progress">
  <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE GOALS</span><span class="hub-stat-icon">◎</span></div><div class="hub-stat-value">${total-completed}<span class="hub-stat-unit"> / ${total}</span></div><div class="hub-stat-foot">${completed} completed so far</div><div class="hub-mini-track"><span style="width:${total?Math.round(completed/total*100):0}%"></span></div></div>
  <div class="hub-stat-card"><div class="hub-stat-top"><span>TODAY'S TASKS</span><span class="hub-stat-icon">☷</span></div><div class="hub-stat-value">${done}<span class="hub-stat-unit"> / ${todayTasks.length}</span></div><div class="hub-stat-foot">${todayTasks.length?Math.round(done/todayTasks.length*100):0}% of today's plan complete</div><div class="hub-mini-track"><span style="width:${todayTasks.length?Math.round(done/todayTasks.length*100):0}%"></span></div></div>
