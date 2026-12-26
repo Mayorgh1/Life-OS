@@ -996,6 +996,9 @@ async function myHubSignOut(){
 }
 function render(){
 document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY HUB";
+// The mobile Back button is intentionally hidden on the two top-level landing pages.
+const mobileBackButton=document.querySelector(".mobile-back-btn");
+if(mobileBackButton){const isTopLevelPage=currentPage==="dashboard"||currentPage==="inbox";mobileBackButton.hidden=isTopLevelPage;mobileBackButton.setAttribute("aria-hidden",String(isTopLevelPage));}
 document.querySelectorAll(".nav-item").forEach(b=>{
  const active=b.dataset.page===currentPage;
  b.classList.toggle("active",active);
