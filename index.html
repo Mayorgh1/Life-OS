@@ -740,8 +740,135 @@ table { max-width: 100%; }
 .top-goal-complete-btn:hover{color:var(--gold2);border-color:var(--gold)}
 @media(max-width:560px){.top-goal-progress-controls{align-items:flex-start;flex-direction:column;gap:6px}.top-goal-progress-controls input[type=range]{width:min(180px,55vw)}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+
+<style>
+<style>
+  body:not(.myhub-authenticated) .app { display:none !important; }
+  #myhubAuthGate{display:grid}
+  #myhubAuthGate{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% -15%,#40351b 0,transparent 45%),#101010;color:#f5f1e7;font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  body.myhub-authenticated #myhubAuthGate{display:none}
+  #myhubAuthGate *{box-sizing:border-box}
+  #myhubAuthGate .auth-shell{width:min(100%,440px)}
+  #myhubAuthGate .auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px}
+  #myhubAuthGate .auth-mark{width:44px;height:44px;border:1px solid #8d7336;border-radius:14px;display:grid;place-items:center;color:#f0d78f;font-size:22px;font-weight:800}
+  #myhubAuthGate .auth-brand-name{font-size:21px;font-weight:800;letter-spacing:.16em}
+  #myhubAuthGate .auth-brand-sub{font-size:11px;color:#aaa69a;letter-spacing:.22em;text-transform:uppercase}
+  #myhubAuthGate .auth-card{background:linear-gradient(155deg,#1c1c1c,#151515);border:1px solid #37342b;border-radius:22px;padding:clamp(24px,6vw,36px);box-shadow:0 24px 90px #0008}
+  #myhubAuthGate .auth-eyebrow{color:#d8b45a;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+  #myhubAuthGate h1{font-size:29px;line-height:1.2;margin:9px 0 8px;letter-spacing:-.035em}
+  #myhubAuthGate .auth-intro{color:#aaa69a;font-size:14px;margin:0 0 26px}
+  #myhubAuthGate .auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#101010;padding:4px;border:1px solid #302d25;border-radius:12px;margin-bottom:22px}
+  #myhubAuthGate .auth-tab{border:0;background:transparent;color:#aaa69a;padding:10px;border-radius:9px;font:inherit;font-size:14px;cursor:pointer}
+  #myhubAuthGate .auth-tab[aria-selected="true"]{background:#302819;color:#f0d78f;box-shadow:inset 0 0 0 1px #6d5728}
+  #myhubAuthGate label{display:block;font-size:13px;color:#ddd7c8;margin:16px 0 7px}
+  #myhubAuthGate input{width:100%;padding:13px 14px;background:#101010;border:1px solid #3a382f;border-radius:11px;color:#f5f1e7;font:inherit;outline:none}
+  #myhubAuthGate input:focus{border-color:#d8b45a;box-shadow:0 0 0 3px #d8b45a20}
+  #myhubAuthGate .auth-password{position:relative}
+  #myhubAuthGate .auth-password input{padding-right:76px}
+  #myhubAuthGate .auth-show{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#f0d78f;padding:7px;font-size:12px;cursor:pointer}
+  #myhubAuthGate .auth-rowline{display:flex;justify-content:flex-end;margin-top:10px}
+  #myhubAuthGate .auth-text-button{border:0;background:transparent;color:#f0d78f;font:inherit;font-size:13px;cursor:pointer;padding:2px}
+  #myhubAuthGate .auth-primary{width:100%;border:1px solid #f0d78f;background:linear-gradient(135deg,#e8cc7b,#bd963e);color:#17130a;border-radius:12px;padding:13px 16px;margin-top:22px;font:inherit;font-weight:800;cursor:pointer}
+  #myhubAuthGate .auth-primary:disabled{opacity:.6;cursor:wait}
+  #myhubAuthGate .auth-message{display:none;margin-top:16px;border-radius:10px;padding:11px 12px;font-size:13px;overflow-wrap:anywhere}
+  #myhubAuthGate .auth-message.show{display:block}
+  #myhubAuthGate .auth-message.error{color:#ff9d91;background:#451f1d66;border:1px solid #783b36}
+  #myhubAuthGate .auth-message.success{color:#9dd6ae;background:#17352366;border:1px solid #315d3e}
+  #myhubAuthGate .auth-foot{color:#777367;text-align:center;font-size:12px;margin:18px 0 0}
+  @media(max-width:420px){#myhubAuthGate{padding:16px}#myhubAuthGate .auth-card{border-radius:18px}}
+
+</style>
+<div id="myhubAuthGate">
+  <main class="auth-shell">
+    <div class="auth-brand"><div class="auth-mark">M</div><div><div class="auth-brand-name">MY HUB</div><div class="auth-brand-sub">Your life, in one place</div></div></div>
+    <section class="auth-card">
+      <div class="auth-eyebrow">Your personal workspace</div>
+      <h1 id="myhubAuthHeading">Welcome back.</h1>
+      <p class="auth-intro" id="myhubAuthIntro">Sign in to access your workspace and keep your data connected across devices.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab" id="myhubSignInTab" role="tab" aria-selected="true" type="button">Sign in</button>
+        <button class="auth-tab" id="myhubSignUpTab" role="tab" aria-selected="false" type="button">Create account</button>
+      </div>
+      <form id="myhubAuthForm">
+        <label for="myhubEmail">Email address</label>
+        <input id="myhubEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="myhubPassword">Password</label>
+        <div class="auth-password"><input id="myhubPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required><button class="auth-show" id="myhubTogglePassword" type="button">Show</button></div>
+        <div class="auth-rowline" id="myhubForgotRow"><button class="auth-text-button" id="myhubForgotBtn" type="button">Forgot password?</button></div>
+        <button class="auth-primary" id="myhubSubmitBtn" type="submit">Sign in securely</button>
+      </form>
+      <div class="auth-message" id="myhubAuthMessage" role="status" aria-live="polite"></div>
+    </section>
+    <p class="auth-foot">Private by design. Only sign in on a device you trust.</p>
+  </main>
+</div>
+<script>
+(function(){
+  const SUPABASE_URL = "https://jkviqzpnhdqyxuwaqptc.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_rQwq0ZRtmC64TMWJ7WV4mA_d5pALrm6";
+  const authClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  }) : null;
+  window.myHubSupabase = authClient;
+  const $ = id => document.getElementById(id);
+  let mode = "signin";
+  function msg(text,type){$("myhubAuthMessage").textContent=text;$("myhubAuthMessage").className="auth-message show "+type;}
+  function enterWorkspace(){document.body.classList.add("myhub-authenticated");}
+  function setMode(next){
+    mode=next;const up=mode==="signup";
+    $("myhubSignInTab").setAttribute("aria-selected",String(!up));
+    $("myhubSignUpTab").setAttribute("aria-selected",String(up));
+    $("myhubAuthHeading").textContent=up?"Create your account.":"Welcome back.";
+    $("myhubAuthIntro").textContent=up?"Create your secure account to access MY HUB across your devices.":"Sign in to access your workspace and keep your data connected across devices.";
+    $("myhubSubmitBtn").textContent=up?"Create account":"Sign in securely";
+    $("myhubPassword").autocomplete=up?"new-password":"current-password";
+    $("myhubForgotRow").style.display=up?"none":"flex";
+    $("myhubAuthMessage").className="auth-message";
+  }
+  $("myhubSignInTab").addEventListener("click",()=>setMode("signin"));
+  $("myhubSignUpTab").addEventListener("click",()=>setMode("signup"));
+  $("myhubTogglePassword").addEventListener("click",e=>{const reveal=$("myhubPassword").type==="password";$("myhubPassword").type=reveal?"text":"password";e.currentTarget.textContent=reveal?"Hide":"Show";});
+  $("myhubAuthForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!authClient){msg("Sign-in is temporarily unavailable. Please try again later.","error");return;}
+    const email=$("myhubEmail").value.trim(), password=$("myhubPassword").value;
+    $("myhubSubmitBtn").disabled=true;$("myhubSubmitBtn").textContent=mode==="signup"?"Creating account…":"Signing in…";
+    try{
+      if(mode==="signup"){
+        const {data,error}=await authClient.auth.signUp({email,password});
+        if(error)throw error;
+        if(data.session){enterWorkspace();}
+        else{msg("Account created. Check your email for a confirmation link, then return here to sign in.","success");}
+      }else{
+        const {error}=await authClient.auth.signInWithPassword({email,password});
+        if(error)throw error;
+        enterWorkspace();
+      }
+    }catch(error){msg(error.message||"Something went wrong. Please try again.","error");}
+    finally{$("myhubSubmitBtn").disabled=false;$("myhubSubmitBtn").textContent=mode==="signup"?"Create account":"Sign in securely";}
+  });
+  $("myhubForgotBtn").addEventListener("click",async()=>{
+    if(!authClient){msg("Password recovery is temporarily unavailable. Please try again later.","error");return;}
+    const email=$("myhubEmail").value.trim();
+    if(!email){msg("Enter your email address first, then select Forgot password again.","error");$("myhubEmail").focus();return;}
+    try{
+      const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split("#")[0]});
+      if(error)throw error;
+      msg("If an account exists for that email, a password-reset link will be sent. Check your inbox.","success");
+    }catch(error){msg(error.message||"Could not request a password reset. Please try again.","error");}
+  });
+  async function checkSession(){
+    if(!authClient){msg("Sign-in is temporarily unavailable. Please try again later.","error");return;}
+    const {data,error}=await authClient.auth.getSession();
+    if(!error&&data.session)enterWorkspace();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",checkSession);else checkSession();
+  authClient?.auth.onAuthStateChange((event,session)=>{if(session){enterWorkspace();window.myHubCloudSync?.(session);}});
+})();
+</script>
 
 <div id="myhubReadOnlyBanner" style="display:none;position:sticky;top:0;z-index:9997;padding:10px 16px;text-align:center;background:#292315;border-bottom:1px solid #8d7336;color:#f0d78f;font-weight:700">READ-ONLY VIEW — You can view this workspace, but you cannot change its records.</div>
 <div class="app">
@@ -783,7 +910,7 @@ table { max-width: 100%; }
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
 <main class="main">
-<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><div class="topbar-actions"><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button></div></header>
+<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><div class="topbar-actions"><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button><button class="btn" id="myHubLogoutBtn" type="button" onclick="myHubSignOut()" title="Sign out of MY HUB">Log out</button></div></header>
 <div class="content" id="content"></div>
 </main>
 </div>
@@ -926,6 +1053,8 @@ async function startMyHubCloudSync(session){
  }catch(e){console.error("MY HUB cloud sync could not start:",e);cloudSyncReady=false;cloudStatus("Cloud connection failed — local copy kept","error");showToast("Cloud connection failed. Your local copy has been kept; check your Supabase connection and cloud table permissions.");}
 }
 window.myHubCloudSync=startMyHubCloudSync;
+// Resume cross-device sync for an existing Supabase session after the workspace code is ready.
+window.myHubSupabase?.auth.getSession().then(({data,error})=>{if(!error&&data?.session){document.body.classList.add("myhub-authenticated");startMyHubCloudSync(data.session);}}).catch(e=>console.error("MY HUB session restore failed:",e));
 function saveData(){
 if(myHubReadOnly){showToast("Read-only access: changes are disabled for this shared workspace.");return false}
 try{if(storageLoadIssue&&!recoveryWrite){showToast("Saved data could not be read safely. Import a valid backup before saving to avoid overwriting recoverable data.");return false}localStorage.setItem(storeKey,JSON.stringify(data));queueCloudSave();return true}
@@ -956,6 +1085,33 @@ document.addEventListener("keydown",e=>{
  }
 });
 document.getElementById("modalBackdrop").addEventListener("mousedown",e=>{if(e.target===e.currentTarget)closeModal()});
+async function myHubSignOut(){
+ const client=window.myHubSupabase;
+ if(!client){alert("Sign-out is unavailable because authentication could not load.");return}
+ const btn=document.getElementById("myHubLogoutBtn");if(btn){btn.disabled=true;btn.textContent="Signing out…"}
+ try{
+  // Ensure the owner’s latest edits are pushed before signing out whenever cloud sync is available.
+  if(!myHubReadOnly&&cloudSyncReady&&cloudSyncUserId){
+   clearTimeout(cloudSyncTimer);
+   if(cloudSyncBusy){
+    const deadline=Date.now()+5000;
+    while(cloudSyncBusy&&Date.now()<deadline)await new Promise(r=>setTimeout(r,100));
+   }
+   if(!cloudSyncBusy)await pushWorkspaceToCloud();
+  }
+  const {error}=await client.auth.signOut();if(error)throw error;
+  // Remove the shared browser cache so a different account on this device cannot inherit it.
+  try{localStorage.removeItem(storeKey)}catch(e){console.warn("Could not clear local MY HUB cache",e)}
+  data=cloneDefaults();cloudSyncReady=false;cloudSyncBusy=false;cloudSyncUserId=null;myHubReadOnly=false;myHubSharedOwnerId=null;
+  document.body.classList.remove("myhub-authenticated","myhub-readonly");
+  const form=document.getElementById("myhubAuthForm");if(form)form.reset();
+  const message=document.getElementById("myhubAuthMessage");if(message){message.textContent="You have signed out securely.";message.className="auth-message show success"}
+  const heading=document.getElementById("myhubAuthHeading");if(heading)heading.textContent="Welcome back.";
+  const intro=document.getElementById("myhubAuthIntro");if(intro)intro.textContent="Sign in to access your workspace and keep your data connected across devices.";
+  document.getElementById("myhubSignInTab")?.click();
+ }catch(e){console.error("MY HUB sign-out failed",e);alert("Could not sign out: "+(e.message||"Please try again."))}
+ finally{if(btn){btn.disabled=false;btn.textContent="Log out"}}
+}
 function render(){
 document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY HUB";
 document.querySelectorAll(".nav-item").forEach(b=>{
