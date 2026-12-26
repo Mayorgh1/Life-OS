@@ -30,6 +30,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .sidebar-bottom{margin-top:auto;padding:18px 12px 5px;color:#6f7785;font-size:11px;border-top:1px solid var(--line)}
 .main{flex:1;min-width:0}.topbar{height:67px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:rgba(13,15,19,.8)}
 .topbar-left{display:flex;align-items:center;gap:14px}.page-label{font-size:13px;color:var(--muted)}.menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:white;border-radius:9px;padding:8px 11px}.mobile-back-btn{display:none;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 10px;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.mobile-back-btn:active{border-color:var(--gold);color:var(--gold2)}
+/* Ensure the hidden attribute wins over mobile display styling. */
+.mobile-back-btn[hidden]{display:none!important}
 .content{padding:30px;max-width:1500px;margin:auto}.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}
 h1{font-size:25px;margin:0 0 8px;font-weight:700}h2{font-size:16px;margin:0 0 15px}h3{font-size:14px;margin:0 0 8px}
 .subtitle{font-size:13px;color:var(--muted);line-height:1.6}.gold{color:var(--gold2)}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
@@ -998,7 +1000,7 @@ function render(){
 document.getElementById("topPageLabel").textContent=pageNames[currentPage]||"MY HUB";
 // The mobile Back button is intentionally hidden on the two top-level landing pages.
 const mobileBackButton=document.querySelector(".mobile-back-btn");
-if(mobileBackButton){const isTopLevelPage=currentPage==="dashboard"||currentPage==="inbox";mobileBackButton.hidden=isTopLevelPage;mobileBackButton.setAttribute("aria-hidden",String(isTopLevelPage));}
+if(mobileBackButton){const isTopLevelPage=["dashboard","inbox","commandCentre","command-centre","command_center"].includes(currentPage);mobileBackButton.hidden=isTopLevelPage;mobileBackButton.setAttribute("aria-hidden",String(isTopLevelPage));mobileBackButton.style.display=isTopLevelPage?"none":"";}
 document.querySelectorAll(".nav-item").forEach(b=>{
  const active=b.dataset.page===currentPage;
  b.classList.toggle("active",active);
