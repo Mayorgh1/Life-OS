@@ -29,7 +29,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .department-items{display:block;padding-left:10px}.department-heading{width:100%;color:#aeb4c0;padding:11px 12px 7px;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;margin:5px 0 0;cursor:default}.department-heading .left{display:flex;align-items:center;gap:10px}.department-heading .nav-icon{color:var(--gold2)}
 .sidebar-bottom{margin-top:auto;padding:18px 12px 5px;color:#6f7785;font-size:11px;border-top:1px solid var(--line)}
 .main{flex:1;min-width:0}.topbar{height:67px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:rgba(13,15,19,.8)}
-.topbar-left{display:flex;align-items:center;gap:14px}.page-label{font-size:13px;color:var(--muted)}.menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:white;border-radius:9px;padding:8px 11px}
+.topbar-left{display:flex;align-items:center;gap:14px}.page-label{font-size:13px;color:var(--muted)}.menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:white;border-radius:9px;padding:8px 11px}.mobile-back-btn{display:none;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 10px;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.mobile-back-btn:active{border-color:var(--gold);color:var(--gold2)}
 .content{padding:30px;max-width:1500px;margin:auto}.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}
 h1{font-size:25px;margin:0 0 8px;font-weight:700}h2{font-size:16px;margin:0 0 15px}h3{font-size:14px;margin:0 0 8px}
 .subtitle{font-size:13px;color:var(--muted);line-height:1.6}.gold{color:var(--gold2)}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
@@ -82,7 +82,7 @@ textarea.field{resize:vertical;min-height:85px}select.field{color-scheme:dark}
 @media(max-width:760px){
 .sidebar{position:fixed;top:0;bottom:0;left:-285px;width:275px;z-index:120;overflow-y:auto;transition:.25s}
 .sidebar.mobile-open{left:0}.overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:110}
-.menu-btn{display:block}.topbar{height:60px;padding:0 16px}.content{padding:21px 15px 100px}
+.menu-btn{display:block}.mobile-back-btn{display:inline-flex}.topbar{height:60px;padding:0 12px}.topbar-left{gap:7px}.page-label{font-size:12px}.content{padding:21px 15px 100px}
 .page-heading{align-items:flex-start}h1{font-size:22px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid-3,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.vision-grid{grid-template-columns:1fr}
 .reflection-grid{grid-template-columns:1fr}
@@ -790,7 +790,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
 <main class="main">
-<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><span class="page-label" id="topPageLabel">Dashboard</span></div><div class="topbar-actions"><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button><button class="btn" id="myHubLogoutBtn" type="button" onclick="myHubSignOut()" title="Sign out of MY HUB">Log out</button></div></header>
+<header class="topbar"><div class="topbar-left"><button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button><button class="mobile-back-btn" type="button" aria-label="Go back to previous MY HUB page" onclick="mobileGoBack()">← <span>Back</span></button><span class="page-label" id="topPageLabel">Dashboard</span></div><div class="topbar-actions"><button class="btn" onclick="openQuickCapture()">＋ Quick capture</button><button class="btn" id="myHubLogoutBtn" type="button" onclick="myHubSignOut()" title="Sign out of MY HUB">Log out</button></div></header>
 <div class="content" id="content"></div>
 </main>
 </div>
@@ -844,7 +844,7 @@ if(hadAccountabilityData){try{localStorage.setItem(storeKey,JSON.stringify(merge
 return merged;
 }catch(e){console.error("MY HUB could not read saved workspace data:",e);storageLoadIssue=true;return cloneDefaults()}
 }
-let data=loadData(),currentPage="dashboard",editingRecord=null,modalType=null,dailyReviewEditing=null,reviewTab="daily",plannerSelectedDate=localDateKey();
+let data=loadData(),currentPage="dashboard",pageHistory=[],editingRecord=null,modalType=null,dailyReviewEditing=null,reviewTab="daily",plannerSelectedDate=localDateKey();
 let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let modalReturnFocus=null;
 window.selectedGoalYear=currentYear;let selectedVisionImage=null;
@@ -947,7 +947,8 @@ function jsArg(v){return JSON.stringify(String(v??"")).replace(/</g,"\\u003c").r
 function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),3000)}
 function closeSidebar(){sidebar.classList.remove("mobile-open");overlay.classList.remove("show");const b=document.querySelector(".menu-btn");if(b)b.setAttribute("aria-expanded","false")}
 function toggleSidebar(){const open=sidebar.classList.toggle("mobile-open");overlay.classList.toggle("show");const b=document.querySelector(".menu-btn");if(b)b.setAttribute("aria-expanded",String(open))}
-function goTo(p){if(p==="dailyReview"){reviewTab="daily";p="reviews"}if(!pageNames[p])p="dashboard";currentPage=p;closeSidebar();render()}
+function goTo(p){if(p==="dailyReview"){reviewTab="daily";p="reviews"}if(!pageNames[p])p="dashboard";if(p!==currentPage){pageHistory.push(currentPage);if(pageHistory.length>40)pageHistory.shift()}currentPage=p;closeSidebar();render()}
+function mobileGoBack(){closeSidebar();if(pageHistory.length){currentPage=pageHistory.pop()}else{currentPage="dashboard"}render();window.scrollTo({top:0,behavior:"smooth"})}
 function openReviewTab(tab){reviewTab=tab==="weekly"?"weekly":"daily";goTo("reviews")}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.page)));
 document.querySelectorAll("[data-mobile]").forEach(b=>b.addEventListener("click",()=>goTo(b.dataset.mobile)));
