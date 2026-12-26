@@ -708,6 +708,19 @@ table { max-width: 100%; }
   body.myhub-readonly #myhubReadOnlyBanner{display:block!important}
   body.myhub-readonly #myhubSharingCard,body.myhub-readonly [onclick*="inviteMyHubViewer"],body.myhub-readonly [onclick*="revokeMyHubViewer"]{display:none!important}
 
+/* Split the dashboard welcome card into greetings and 2027 top-goals halves. */
+.hub-dashboard .hub-welcome-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;overflow:hidden;border-radius:16px}
+.hub-dashboard .hub-welcome-split>.hub-welcome{min-width:0;height:100%;border-radius:16px 0 0 16px;border-right:0}
+.hub-dashboard .hub-welcome-split>.top-goal-panel{min-width:0;height:100%;border-radius:0 16px 16px 0;border-width:1px 1px 1px 2px;box-shadow:none}
+.hub-dashboard .hub-welcome-split .top-goal-mark{display:none}
+.hub-dashboard .hub-welcome-split .top-goal-panel{align-items:flex-start}
+.hub-dashboard .hub-welcome-split .top-goal-copy{width:100%}
+.hub-dashboard .hub-welcome-split .top-goal-eyebrow{font-size:10px;letter-spacing:1.4px}
+.hub-dashboard .hub-welcome-split .top-goal-list{margin-top:10px;gap:8px}
+.hub-dashboard .hub-welcome-split .top-goal-list li{gap:9px}
+.hub-dashboard .hub-welcome-split .top-goal-list h2{font-size:clamp(13px,1.15vw,17px);line-height:1.25;font-weight:750}
+.hub-dashboard .hub-welcome-split .top-goal-number{flex-basis:23px;width:23px;height:23px;font-size:11px;border-radius:7px}
+.hub-dashboard .hub-welcome-split .top-goal-copy p{font-size:10px;line-height:1.45;margin-top:8px}
 /* Compact dashboard welcome area and more restrained 2027 top-goal typography. */
 .hub-dashboard .hub-welcome{min-height:138px;padding:20px 26px;border-radius:16px}
 .hub-dashboard .hub-welcome h1{font-size:clamp(23px,2.5vw,30px);margin:9px 0 5px;letter-spacing:-.6px}
@@ -722,6 +735,10 @@ table { max-width: 100%; }
 .hub-dashboard .top-goal-number{flex-basis:29px;width:29px;height:29px;font-size:14px;border-radius:8px}
 .hub-dashboard .top-goal-copy p{margin-top:9px;font-size:12px}
 @media(max-width:760px){
+ .hub-dashboard .hub-welcome-split{grid-template-columns:minmax(0,1fr);gap:0;border-radius:16px}
+ .hub-dashboard .hub-welcome-split>.hub-welcome{border-radius:16px 16px 0 0;border-right:1px solid var(--line);border-bottom:0}
+ .hub-dashboard .hub-welcome-split>.top-goal-panel{border-radius:0 0 16px 16px;border-width:1px;border-top:2px solid var(--gold)}
+ .hub-dashboard .hub-welcome-split .top-goal-list h2{font-size:16px}
  .hub-dashboard .hub-welcome{min-height:0;padding:17px 16px}
  .hub-dashboard .hub-welcome h1{font-size:23px}
  .hub-dashboard .hub-welcome-mark{width:56px;height:56px;margin-left:8px}
@@ -1107,9 +1124,9 @@ function topGoalValues(){
  const legacy=String(data.topGoal2027??data.topGoal??"");
  return [legacy,"",""];
 }
-function topGoalPanel(){
+function topGoalPanel(compact=false){
  const values=topGoalValues();
- return `<section class="top-goal-panel" aria-label="My three top goals for 2027"><div class="top-goal-mark" aria-hidden="true">✦</div><div class="top-goal-copy"><div class="top-goal-eyebrow">MY 3 TOP GOALS FOR 2027</div><ol class="top-goal-list">${values.map((value,i)=>`<li><span class="top-goal-number">${i+1}</span><div>${value?`<h2>${escapeHTML(value)}</h2>`:`<h2 class="top-goal-placeholder">Top goal ${i+1}</h2>`}</div></li>`).join("")}</ol><p>${values.some(v=>v.trim())?"Keep these three priorities in sight and let your daily actions support them.":"Set your three goals in My Goals. They will appear here automatically."}</p></div></section>`;
+ return `<section class="top-goal-panel${compact?' top-goal-panel-compact':''}" aria-label="My three top goals for 2027"><div class="top-goal-mark" aria-hidden="true">✦</div><div class="top-goal-copy"><div class="top-goal-eyebrow">MY 3 TOP GOALS FOR 2027</div><ol class="top-goal-list">${values.map((value,i)=>`<li><span class="top-goal-number">${i+1}</span><div>${value?`<h2>${escapeHTML(value)}</h2>`:`<h2 class="top-goal-placeholder">Top goal ${i+1}</h2>`}</div></li>`).join("")}</ol><p>${values.some(v=>v.trim())?"Keep these three priorities in sight and let your daily actions support them.":"Set your three goals in My Goals. They will appear here automatically."}</p></div></section>`;
 }
 function topGoalEditor(){
  const values=topGoalValues(),readOnly=!!myHubReadOnly;
@@ -1151,8 +1168,7 @@ function dashboardPage(){
  const latestReview=data.reviews.slice().sort((a,b)=>String(b.date||b.createdAt||"").localeCompare(String(a.date||a.createdAt||"")))[0];
  const progressWidth=n=>Math.max(0,Math.min(100,Number(n)||0));
  return `<div class="hub-dashboard">
- <section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}.</h1><p>${welcomeLine}</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>
- ${topGoalPanel()}
+ <div class="hub-welcome-split"><section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}.</h1><p>${welcomeLine}</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>${topGoalPanel(true)}</div>
  <section class="hub-stat-grid" aria-label="Your progress">
  <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE GOALS</span><span class="hub-stat-icon">◎</span></div><div class="hub-stat-value">${total-completed}<span class="hub-stat-unit"> / ${total}</span></div><div class="hub-stat-foot">${completed} completed so far</div><div class="hub-mini-track"><span style="width:${total?Math.round(completed/total*100):0}%"></span></div></div>
  <div class="hub-stat-card"><div class="hub-stat-top"><span>TODAY'S TASKS</span><span class="hub-stat-icon">☷</span></div><div class="hub-stat-value">${done}<span class="hub-stat-unit"> / ${todayTasks.length}</span></div><div class="hub-stat-foot">${todayTasks.length?Math.round(done/todayTasks.length*100):0}% of today's plan complete</div><div class="hub-mini-track"><span style="width:${todayTasks.length?Math.round(done/todayTasks.length*100):0}%"></span></div></div>
