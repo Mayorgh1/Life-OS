@@ -1637,7 +1637,7 @@ function assetsPage(){
   const tasks=Array.isArray(x.tasks)?x.tasks:[],done=tasks.filter(t=>t.done).length;
   const beneficiary=x.beneficiary==="Someone Else"?(x.beneficiaryName?`For ${x.beneficiaryName}`:"Someone else"):x.beneficiary&&x.beneficiary!=="Myself"?`For ${x.beneficiary}`:"";
   const score=assetDecisionScore(x);
-  return `<article class="acq-card"><div class="acq-card-top"><div><h3 class="acq-card-title">${escapeHTML(x.title)}</h3><div class="acq-card-meta"><span>${escapeHTML(x.status||"Planned")}</span>${x.targetDate?`<span>· Target: ${escapeHTML(x.targetDate)}</span>`:""}${beneficiary?`<span>· ${escapeHTML(beneficiary)}</span>`:""}</div></div><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span class="acq-priority">${escapeHTML(x.priority||"Medium")} priority</span><button class="icon-btn" onclick="editAsset(${jsArg(x.id)})">Edit</button></div></div>
+  return `<article class="acq-card"><div class="acq-card-top"><div><h3 class="acq-card-title">${escapeHTML(x.title)}</h3><div class="acq-card-meta"><span>${escapeHTML(x.status||"Planned")}</span>${x.targetDate?`<span>· Target: ${escapeHTML(x.targetDate)}</span>`:""}${beneficiary?`<span>· ${escapeHTML(beneficiary)}</span>`:""}</div></div><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span class="acq-priority">${escapeHTML(x.priority||"Medium")} priority</span><button class="icon-btn" onclick="editAsset(${jsArg(x.id)})">Edit</button><button class="icon-btn" onclick="deleteAsset(${jsArg(x.id)})">Delete</button></div></div>
   <div class="acq-money"><div><span class="small">ESTIMATED COST</span><strong>${cost?assetMoney(cost,assetCurrency(x)):"Not set"}</strong></div><div><span class="small">AMOUNT SAVED</span><strong>${assetMoney(saved,assetCurrency(x))}</strong></div><div><span class="small">REMAINING</span><strong>${cost?assetMoney(remaining,assetCurrency(x)):"Not set"}</strong></div></div>
   ${cost?`<div style="margin-top:12px"><div class="goal-top"><span class="small">Savings progress</span><strong class="small">${pct}%</strong></div><div class="acq-progress"><span style="width:${pct}%"></span></div></div>`:""}
   <div class="acq-card-actions"><span class="small">${x.targetDate?`Target date: ${escapeHTML(x.targetDate)}`:"No target date set"}</span><button class="btn" onclick="editAsset(${jsArg(x.id)})">View details</button></div>
@@ -1650,41 +1650,32 @@ function openAssetModal(x=null){
  document.getElementById("modalTitle").textContent=x?"Edit Acquisition":"Add Acquisition or Purchase";
  const statuses=["Planned","Saving","In Progress","Completed","On Hold"];
  if(x?.status&&!statuses.includes(x.status))statuses.push(x.status);
- const beneficiary=x?.beneficiary||"Myself";
  document.getElementById("modalBody").innerHTML=
- `${field("Purchase / acquisition name *","fTitle",x?.title,"e.g. Buy a car, purchase a plot of land, or buy a laptop")}
- <div class="form-group"><label class="field-label" for="fBeneficiary">Who is this for?</label><select class="field" id="fBeneficiary" onchange="document.getElementById('fBeneficiaryNameWrap').style.display=this.value==='Someone Else'?'block':'none'">${acquisitionBeneficiaries.map(v=>`<option value="${escapeHTML(v)}" ${beneficiary===v?"selected":""}>${escapeHTML(v)}</option>`).join("")}</select></div>
- <div class="form-group" id="fBeneficiaryNameWrap" style="display:${beneficiary==='Someone Else'?'block':'none'}">${field("Person's name","fBeneficiaryName",x?.beneficiaryName,"Enter person's name")}</div>
- ${area("Why is this important?","fPurpose",x?.purpose)}
- <div class="modal-section-title">Financial Planning</div>
+ `${field("What do you want to acquire? *","fTitle",x?.title,"e.g. Buy a car or purchase land")}
+ <div class="modal-section-title">Financial Details</div>
  ${field("Estimated cost","fCost",x?.estimatedCost??"","Enter estimated amount","number")}
- ${field("Currency","fCurrency",x?.currency||"GHS","e.g. GHS")}
- ${field("Amount already saved / set aside","fSaved",x?.savedAmount??"","Enter amount saved","number")}
+ ${field("Amount already saved","fSaved",x?.savedAmount??"","Enter amount saved","number")}
  <div class="grid grid-2"><div class="form-group"><label class="field-label" for="fPriority">Priority</label><select class="field" id="fPriority">${["Critical","High","Medium","Low"].map(v=>`<option ${x?.priority===v?"selected":(!x?.priority&&v==="Medium")?"selected":""}>${v}</option>`).join("")}</select></div>
  <div class="form-group"><label class="field-label" for="fStatus">Status</label><select class="field" id="fStatus">${statuses.map(v=>`<option value="${escapeHTML(v)}" ${x?.status===v?"selected":(!x?.status&&v==="Planned")?"selected":""}>${escapeHTML(v)}</option>`).join("")}</select></div></div>
- ${field("Target date","fDate",x?.targetDate||"","","date")}
- ${field("Estimated annual running / maintenance cost","fAnnualCost",x?.annualOwnershipCost??"","e.g. servicing, fees, upkeep","number")}
- <div class="modal-section-title">Purchase Decision Scorecard</div>
- <p class="small">Rate each factor from 1 (low) to 5 (high). Use this as a reflection aid, not an automatic instruction to buy.</p>
- <div class="grid grid-2">
- ${[ ["Necessity","fNecessity","necessityScore"],["Alignment with my goals","fAlignment","goalAlignmentScore"],["Affordability","fAffordability","affordabilityScore"],["Timing / urgency","fTiming","timingScore"] ].map(([label,id,key])=>`<div class="form-group"><label class="field-label" for="${id}">${label}</label><select class="field" id="${id}"><option value="">Not rated</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(x?.[key])===n?"selected":""}>${n} · ${["Low","Below average","Moderate","High","Very high"][n-1]}</option>`).join("")}</select></div>`).join("")}
- </div>
- <div class="modal-section-title">Execution Checklist</div>
- ${area("Steps / subtasks (one per line)","fTasks",(Array.isArray(x?.tasks)?x.tasks.map(t=>t.text):[]).join("\n"))}
- ${area("Additional notes","fNotes",x?.notes)}`;
+ ${field("Target date","fDate",x?.targetDate||"","","date")}`;
  document.getElementById("modalSave").onclick=saveAsset;openModal();
 }
 function saveAsset(){
- const title=val("fTitle").trim();if(!title){showToast("Enter a purchase or acquisition name.");return}
- const cost=val("fCost"),saved=val("fSaved"),annualCost=val("fAnnualCost");
- if([cost,saved,annualCost].some(v=>v!==""&&(!Number.isFinite(Number(v))||Number(v)<0))){showToast("Enter valid amounts of zero or more.");return}
+ const title=val("fTitle").trim();if(!title){showToast("Enter an acquisition name.");return}
+ const cost=val("fCost"),saved=val("fSaved");
+ if([cost,saved].some(v=>v!==""&&(!Number.isFinite(Number(v))||Number(v)<0))){showToast("Enter valid amounts of zero or more.");return}
  const previous=data.assets.find(a=>String(a.id)===String(editingRecord))||{};
- const oldTasks=Array.isArray(previous.tasks)?previous.tasks:[];
- const tasks=val("fTasks").split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(text=>({text,done:!!oldTasks.find(t=>t.text===text&&t.done)}));
- const record={...previous,id:editingRecord||uid(),title,beneficiary:val("fBeneficiary"),beneficiaryName:val("fBeneficiary")==="Someone Else"?val("fBeneficiaryName").trim():"",purpose:val("fPurpose"),estimatedCost:cost?Number(cost):0,currency:val("fCurrency").trim()||"GHS",savedAmount:saved?Number(saved):0,annualOwnershipCost:annualCost?Number(annualCost):0,necessityScore:val("fNecessity")?Number(val("fNecessity")):null,goalAlignmentScore:val("fAlignment")?Number(val("fAlignment")):null,affordabilityScore:val("fAffordability")?Number(val("fAffordability")):null,timingScore:val("fTiming")?Number(val("fTiming")):null,priority:val("fPriority"),status:val("fStatus"),targetDate:val("fDate"),tasks,notes:val("fNotes"),updatedAt:new Date().toISOString()};
+ const record={...previous,id:editingRecord||uid(),title,estimatedCost:cost?Number(cost):0,currency:previous.currency||"GHS",savedAmount:saved?Number(saved):0,priority:val("fPriority"),status:val("fStatus"),targetDate:val("fDate"),updatedAt:new Date().toISOString()};
  if(!upsert("assets",record))return;closeModal();render();
 }
 function editAsset(id){const x=data.assets.find(a=>String(a.id)===String(id));if(x)openAssetModal(x)}
+function deleteAsset(id){
+ const item=data.assets.find(a=>String(a.id)===String(id));if(!item)return;
+ if(!confirm(`Are you sure you want to delete "${item.title||"this acquisition"}"? This cannot be undone.`))return;
+ const previous=data.assets;data.assets=previous.filter(a=>String(a.id)!==String(id));
+ if(!saveData()){data.assets=previous;return}
+ render();showToast("Acquisition deleted.");
+}
 
 /* WEEKLY AND DAILY PLANNING */
 function plannerPage(type){
