@@ -997,12 +997,12 @@ table { max-width: 100%; }
 <button class="nav-item" data-page="daily"><span class="nav-icon">☷</span> Daily Planner</button>
 <button class="nav-item" data-page="weekly"><span class="nav-icon">▦</span> Weekly Planner</button>
 <button class="nav-item" data-page="majorTodos"><span class="nav-icon">▣</span> Major To-Dos</button>
+<button class="nav-item" data-page="habits"><span class="nav-icon">♡</span> Habits &amp; Routines</button>
+<button class="nav-item" data-page="assets"><span class="nav-icon">◇</span> Major Acquisitions &amp; Purchases</button>
 <details class="sidebar-more" id="sidebarMore">
  <summary class="nav-item sidebar-more-toggle"><span class="nav-icon">•••</span> More <span class="sidebar-more-chevron">⌄</span></summary>
  <div class="sidebar-more-items">
   <button class="nav-item" data-page="mygoals"><span class="nav-icon">◎</span> My Goals</button>
-  <button class="nav-item" data-page="assets"><span class="nav-icon">◇</span> Major Acquisitions &amp; Purchases</button>
-  <button class="nav-item" data-page="habits">Habits &amp; Routines</button>
   <button class="nav-item" data-page="topics">Study Topics</button>
   <button class="nav-item" data-page="business">Business &amp; Projects</button>
   <button class="nav-item" data-page="courses">Courses &amp; Certifications</button>
@@ -1495,57 +1495,47 @@ if(!upsert("business",r))return;closeModal();render()
 }
 
 
-/* DECISION JOURNAL */
+/* DECISION JOURNAL: simple three-stage decision record. */
 function decisionsPage(){
-const list=data.decisions||[],today=localDateKey();
-const pending=list.filter(d=>d.reviewDate&&d.reviewDate<=today&&!d.reviewedAt);
-const decided=list.filter(d=>d.status==="Decided"||d.status==="Review due"||d.status==="Reviewed").length;
-return `<div class="page-heading"><div><h1>Decision Journal</h1><div class="subtitle">Capture the reasoning behind important choices, then review what happened and what you learned.</div></div><button class="btn primary" onclick="openDecisionModal()">＋ Record Decision</button></div>
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-label">Decisions logged</div><div class="stat-value">${list.length}</div></div>
-<div class="stat-card"><div class="stat-label">Review due</div><div class="stat-value">${pending.length}</div></div>
-<div class="stat-card"><div class="stat-label">With outcome recorded</div><div class="stat-value">${list.filter(d=>String(d.actualOutcome||"").trim()).length}</div></div>
-<div class="stat-card"><div class="stat-label">Average confidence</div><div class="stat-value">${list.length?Math.round(list.reduce((n,d)=>n+(Number(d.confidence)||0),0)/list.length):0}%</div></div>
-</div>
-${pending.length?`<div class="card" style="margin-bottom:16px"><h3>Reviews to complete</h3><p class="small">These decisions have reached their review date. Record the outcome and lessons learned.</p>${pending.map(d=>`<div class="goal-top" style="margin-top:10px"><div><strong>${escapeHTML(d.title)}</strong><div class="small">Review date: ${escapeHTML(d.reviewDate)}</div></div><button class="btn" onclick="openDecisionModal(${jsArg(d.id)})">Review</button></div>`).join("")}</div>`:""}
-${list.length?`<div class="record-list">${list.slice().sort((a,b)=>String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||""))).map(d=>`<div class="card"><div class="goal-top"><div><h3>${escapeHTML(d.title||"Untitled decision")}</h3><div class="goal-meta"><span class="pill">${escapeHTML(d.category||"General")}</span><span class="pill">${escapeHTML(d.status||"Considering")}</span>${d.reviewDate?`<span class="pill ${d.reviewDate<=today&&!d.reviewedAt?"gold-pill":""}">Review: ${escapeHTML(d.reviewDate)}</span>`:""}</div></div><div><button class="icon-btn" onclick="openDecisionModal(${jsArg(d.id)})">Edit / Review</button><button class="icon-btn" onclick="deleteRecord('decisions',${jsArg(d.id)})">Delete</button></div></div>
-${d.context?`<div class="goal-description"><strong>Context:</strong> ${escapeHTML(d.context)}</div>`:""}
-${d.options?`<div class="small" style="margin-top:8px"><strong>Options considered:</strong> ${escapeHTML(d.options)}</div>`:""}
-${d.reasoning?`<div class="small" style="margin-top:8px"><strong>Reasoning:</strong> ${escapeHTML(d.reasoning)}</div>`:""}
-<div class="goal-meta" style="margin-top:10px"><span class="pill">Confidence: ${Math.max(0,Math.min(100,Number(d.confidence)||0))}%</span>${d.projectId?`<span class="pill">Linked project</span>`:""}</div>
-${d.expectedOutcome?`<div class="small" style="margin-top:8px"><strong>Expected outcome:</strong> ${escapeHTML(d.expectedOutcome)}</div>`:""}
-${d.actualOutcome?`<div class="small" style="margin-top:8px"><strong>Actual outcome:</strong> ${escapeHTML(d.actualOutcome)}</div>`:""}
-${d.lessons?`<div class="small" style="margin-top:8px"><strong>Lessons learned:</strong> ${escapeHTML(d.lessons)}</div>`:""}</div>`).join("")}</div>`:`<div class="empty"><strong>No decisions recorded yet</strong>Record important choices so you can revisit your reasoning, assess outcomes and learn from experience.</div>`}`
+ const list=data.decisions||[], pending=list.filter(d=>!['Decided','Reviewed'].includes(d.status)), decided=list.length-pending.length;
+ const today=localDateKey();
+ const reviewDue=list.filter(d=>d.reviewDate&&d.reviewDate<=today&&!String(d.actualOutcome||'').trim());
+ const sorted=list.slice().sort((a,b)=>String(b.updatedAt||b.decisionDate||b.createdAt||'').localeCompare(String(a.updatedAt||a.decisionDate||a.createdAt||'')));
+ return `<div class="page-heading"><div><h1>Decision Journal</h1><div class="subtitle">Record important decisions, act on them and learn from the outcome.</div></div><button class="btn primary" onclick="openDecisionModal()">＋ Add Decision</button></div>
+ <div class="stats-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat-card"><div class="stat-label">Total Decisions</div><div class="stat-value">${list.length}</div></div><div class="stat-card"><div class="stat-label">Decided</div><div class="stat-value">${decided}</div></div><div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value">${pending.length}</div></div></div>
+ ${reviewDue.length?`<div class="card" style="margin-bottom:16px"><h3>Reviews due</h3>${reviewDue.map(d=>`<div class="goal-top" style="margin-top:10px"><div><strong>${escapeHTML(d.title||'Untitled decision')}</strong><div class="small">Review date: ${escapeHTML(d.reviewDate)}</div></div><button class="btn" onclick="openDecisionModal(${jsArg(d.id)})">Review</button></div>`).join('')}</div>`:''}
+ ${sorted.length?`<div class="record-list">${sorted.map(d=>`<div class="card"><div class="goal-top"><div><h3>${escapeHTML(d.title||'Untitled decision')}</h3><div class="goal-meta"><span class="pill">${escapeHTML(d.status==='Reviewed'?'Decided':d.status||'Pending')}</span>${d.decisionDate?`<span class="pill">Date: ${escapeHTML(d.decisionDate)}</span>`:''}${d.deadline?`<span class="pill">Deadline: ${escapeHTML(d.deadline)}</span>`:''}${d.reviewDate?`<span class="pill">Review: ${escapeHTML(d.reviewDate)}</span>`:''}</div></div><div><button class="icon-btn" onclick="openDecisionModal(${jsArg(d.id)})">Edit / Review</button><button class="icon-btn" onclick="deleteRecord('decisions',${jsArg(d.id)})">Delete</button></div></div>
+ ${d.finalDecision?`<div class="small" style="margin-top:9px"><strong>Decision:</strong> ${escapeHTML(d.finalDecision)}</div>`:''}${d.nextAction?`<div class="small" style="margin-top:7px"><strong>Next action:</strong> ${escapeHTML(d.nextAction)}</div>`:''}${d.actualOutcome?`<div class="small" style="margin-top:7px"><strong>Outcome:</strong> ${escapeHTML(d.actualOutcome)}</div>`:''}${d.lessons?`<div class="small" style="margin-top:7px"><strong>Lesson:</strong> ${escapeHTML(d.lessons)}</div>`:''}</div>`).join('')}</div>`:`<div class="empty"><strong>No decisions recorded yet</strong><p>Use this journal to think through important choices and review what you learn.</p></div>`}`;
 }
 function openDecisionModal(id=null){
-const d=id?(data.decisions||[]).find(x=>String(x.id)===String(id)):null;
-editingRecord=d?d.id:null;modalType="decisions";
-document.getElementById("modalTitle").textContent=d?"Edit / Review Decision":"Record a Decision";
-const projectOptions=`<option value="">No linked project</option>`+(data.business||[]).map(p=>`<option value="${escapeHTML(p.id)}" ${String(d?.projectId||"")===String(p.id)?"selected":""}>${escapeHTML(p.title)}</option>`).join("");
-document.getElementById("modalBody").innerHTML=`
-${field("Decision / Choice *","dTitle",d?.title,"What do you need to decide?")}
-<div class="form-group"><label class="field-label" for="dCategory">Category</label><select class="field" id="dCategory">${["Personal","Health","Spiritual Life","Relationships","Finance","Career","Business","Learning","Other"].map(x=>`<option ${((d?.category||"Personal")===x)?"selected":""}>${x}</option>`).join("")}</select></div>
-<div class="form-group"><label class="field-label" for="dStatus">Status</label><select class="field" id="dStatus">${["Considering","Decided","Review due","Reviewed","Deferred"].map(x=>`<option ${((d?.status||"Considering")===x)?"selected":""}>${x}</option>`).join("")}</select></div>
-${area("Context / What prompted this decision?","dContext",d?.context)}
-${area("Options considered","dOptions",d?.options)}
-${area("Reasoning / Why this choice?","dReasoning",d?.reasoning)}
-${area("Risks and assumptions","dRisks",d?.risks)}
-${field("Expected outcome","dExpected",d?.expectedOutcome,"What do you expect to happen?")}
-${field("Confidence (%)","dConfidence",d?.confidence??50,"0–100","number")}
-${field("Review date","dReviewDate",d?.reviewDate,"","date")}
-<div class="form-group"><label class="field-label" for="dProject">Linked project</label><select class="field" id="dProject">${projectOptions}</select></div>
-${area("Actual outcome (complete during review)","dActual",d?.actualOutcome)}
-${area("Lessons learned","dLessons",d?.lessons)}
-`;
-document.getElementById("modalSave").onclick=saveDecision;openModal();
+ const d=id?(data.decisions||[]).find(x=>String(x.id)===String(id)):null;
+ editingRecord=d?d.id:null;modalType='decisions';
+ document.getElementById('modalTitle').textContent=d?'Edit Decision':'Add Decision';
+ document.getElementById('modalBody').innerHTML=`
+ <div class="section-head"><h3>1. The decision</h3></div>
+ ${field('What decision do I need to make? *','dTitle',d?.title||'','Enter the decision')}
+ ${area('Why is this decision important?','dContext',d?.context||'')}
+ ${area('What are my options?','dOptions',d?.options||'')}
+ <div class="section-head"><h3>2. My choice</h3></div>
+ ${area('What have I decided?','dFinalDecision',d?.finalDecision||'')}
+ ${area('Why did I choose this option?','dReasoning',d?.reasoning||'')}
+ ${field('What is my next action?','dNextAction',d?.nextAction||'','The next practical step')}
+ <div class="section-head"><h3>3. The review</h3></div>
+ ${area('What was the outcome?','dActual',d?.actualOutcome||'')}
+ ${area('What did I learn?','dLessons',d?.lessons||'')}
+ <div class="section-head"><h3>Dates and status</h3></div>
+ ${field('Decision date','dDecisionDate',d?.decisionDate||'','', 'date')}
+ ${field('Decision deadline','dDeadline',d?.deadline||'','', 'date')}
+ ${field('Review date','dReviewDate',d?.reviewDate||'','', 'date')}
+ <div class="form-group"><label class="field-label" for="dStatus">Status</label><select class="field" id="dStatus"><option value="Pending" ${(!d||!['Decided','Reviewed'].includes(d.status))?'selected':''}>Pending</option><option value="Decided" ${(['Decided','Reviewed'].includes(d?.status))?'selected':''}>Decided</option></select></div>`;
+ document.getElementById('modalSave').onclick=saveDecision;openModal();
 }
 function saveDecision(){
-const title=val("dTitle").trim();if(!title){showToast("Enter the decision or choice.");return}
-const confidence=Math.max(0,Math.min(100,Number(val("dConfidence"))||0));
-const previous=(data.decisions||[]).find(x=>String(x.id)===String(editingRecord))||{};
-const actualOutcome=val("dActual"),reviewedAt=actualOutcome.trim()?new Date().toISOString():(previous.reviewedAt||"");
-const r={...previous,id:editingRecord||uid(),title,category:val("dCategory"),status:val("dStatus"),context:val("dContext"),options:val("dOptions"),reasoning:val("dReasoning"),risks:val("dRisks"),expectedOutcome:val("dExpected"),confidence,reviewDate:val("dReviewDate"),projectId:val("dProject"),actualOutcome,lessons:val("dLessons"),reviewedAt,updatedAt:new Date().toISOString()};
-if(!upsert("decisions",r))return;closeModal();render();
+ const title=val('dTitle').trim();if(!title){showToast('Enter the decision you need to make.');return}
+ const previous=(data.decisions||[]).find(x=>String(x.id)===String(editingRecord))||{};
+ const actualOutcome=val('dActual');
+ const r={...previous,id:editingRecord||uid(),title,context:val('dContext'),options:val('dOptions'),finalDecision:val('dFinalDecision'),reasoning:val('dReasoning'),nextAction:val('dNextAction'),actualOutcome,lessons:val('dLessons'),decisionDate:val('dDecisionDate'),deadline:val('dDeadline'),reviewDate:val('dReviewDate'),status:val('dStatus'),reviewedAt:actualOutcome.trim()?new Date().toISOString():(previous.reviewedAt||''),updatedAt:new Date().toISOString()};
+ if(!upsert('decisions',r))return;closeModal();render();
 }
 
 /* MAJOR TO-DOS: simple annual action list. */
