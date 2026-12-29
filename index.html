@@ -332,7 +332,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 @media(max-width:600px){.goal-overview{gap:7px}.goal-overview>div{padding:12px 10px}.goal-overview span{font-size:8px}.goal-overview strong{font-size:21px}.goal-controls label{flex:1 1 130px;width:auto}.goal-controls p{width:100%;margin:0}.goal-simple-section .goal-card{padding:13px}.goal-simple-section .goal-top>div:last-child{display:flex;gap:4px}}
 
 
-/* Minimal goal rows: prioritize title, status, progress and next step. */
+/* Goal rows use the same minimal title and status treatment as the Top 3. */
 .goal-list-card{padding:14px 16px!important;border-radius:11px!important;box-shadow:none}
 .goal-list-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .goal-list-main{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
@@ -571,6 +571,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
 .top-goal-protected-list h2,
 .top-goal-dock .top-goal-list h2,
 .top-goal-dock .top-goal-protected-list h2 { font-weight:400 !important; }
+
+.hub-today-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}.hub-today-grid>.hub-panel{margin-top:18px!important;min-width:0}.hub-today-grid .hub-panel-heading{flex-wrap:wrap}.hub-today-grid .hub-panel-heading>.hub-outline-btn{margin-left:auto}
+@media(max-width:760px){.hub-today-grid{grid-template-columns:1fr;gap:0}.hub-today-grid>.hub-panel{margin-top:14px!important}}
 </style>
 <style>
 
@@ -721,6 +724,30 @@ table { max-width: 100%; }
 </style>
 
 <style>
+
+/* Unified Goal Session: all goal rows share the Top 3 appearance inside one panel. */
+.goals-unified-panel{margin-top:18px}
+.goals-unified-section{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.goals-unified-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.goals-unified-heading h3{margin:0;color:var(--gold2);font-size:12px;font-weight:650;letter-spacing:.04em}
+.goals-other-section>summary{list-style:none;cursor:pointer;user-select:none;min-height:24px}
+.goals-other-section>summary::-webkit-details-marker{display:none}
+.goals-dropdown-chevron{width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .18s ease;margin:0 4px 4px auto;flex:0 0 auto}
+.goals-other-section[open] .goals-dropdown-chevron{transform:rotate(225deg);margin-bottom:0}
+.goals-other-content{padding-top:10px}
+.goals-other-actions{display:flex;justify-content:flex-end;margin-bottom:8px}
+.goals-unified-panel .top-goal-list{gap:5px}
+.goals-unified-panel .top-goal-tracked-item{gap:13px;padding:12px 12px}
+.goals-unified-panel .top-goal-number{flex-basis:31px;width:31px;height:31px;font-size:12px;border-radius:9px}
+.goals-unified-panel .top-goal-tracked-main>h2{font-size:15px!important;line-height:1.4!important;font-weight:400!important}
+.goals-unified-panel .top-goal-track-meta{margin-top:7px}
+.top-goal-target-date{font-size:11px;color:var(--muted);white-space:nowrap}.top-goal-field-label input[type="date"]{color-scheme:dark}
+.other-goal-edit-mini{padding:4px 7px;font-size:10px}
+.goals-no-other{padding:9px 10px;color:var(--muted);font-size:11px;list-style:none}
+.goals-no-other .top-goal-edit-mini{margin-left:5px}
+.goals-unified-panel .top-goal-editor-fields{margin-top:16px}
+@media(max-width:600px){.goals-unified-panel{padding:14px}.goals-unified-panel .top-goal-tracked-item{padding:10px 8px}.goals-unified-panel .top-goal-tracked-main>h2{font-size:14px!important}.goals-unified-panel .top-goal-track-meta{gap:7px}}
+
 /* 2027 Top 3 goals: simple status labels, no progress bars or percentages. */
 .top-goal-tracked-item{align-items:flex-start!important;padding:9px 10px;border-radius:10px;transition:background .15s ease}
 .top-goal-tracked-item.is-completed{background:rgba(91,160,105,.055)}
@@ -777,6 +804,9 @@ table { max-width: 100%; }
   #myhubAuthGate .auth-foot{color:#777367;text-align:center;font-size:12px;margin:18px 0 0}
   @media(max-width:420px){#myhubAuthGate{padding:16px}#myhubAuthGate .auth-card{border-radius:18px}}
 
+
+/* Major To-Dos */
+.major-todo-card{padding:16px 18px}.major-todo-main{min-width:0;flex:1}.major-todo-main h3{font-size:15px;font-weight:500;line-height:1.45;margin:0}.major-todo-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.major-todo-status{width:auto;min-width:125px;padding:7px 9px;font-size:11px}.major-todo-list{gap:10px}.major-todo-stats>div strong{font-size:22px;font-weight:600;color:var(--text)}@media(max-width:700px){.major-todo-card .goal-top{flex-direction:column}.major-todo-actions{justify-content:flex-start}.major-todo-status{min-width:120px}}
 </style>
 <div id="myhubAuthGate">
   <main class="auth-shell">
@@ -871,38 +901,30 @@ table { max-width: 100%; }
 <div class="app">
 <aside class="sidebar" id="sidebar">
 <div class="brand"><div class="brand-name">MY HUB</div><div class="brand-sub">MY LIFE. MY VISION. MY CONTROL.</div></div>
-<div class="nav-label">Home</div>
 <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
-<button class="nav-item" data-page="inbox" style="padding-left:34px"><span class="nav-icon">▣</span> Command Centre</button>
-<div class="nav-label">Your Workspace</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">☷</span> Plan & Execute</span></div>
-<div class="department-items open" id="dept-planning">
-<button class="nav-item" data-page="daily">Daily Planner</button><button class="nav-item" data-page="weekly">Weekly Planner</button><button class="nav-item" data-page="calendar">Calendar</button><button class="nav-item" data-page="habits">Habits & Routines</button>
-</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">◎</span> Goals & Vision</span></div>
-<div class="department-items open" id="dept-goals">
-<button class="nav-item" data-page="mygoals">My Goals</button><button class="nav-item" data-page="vision">Vision Board</button><button class="nav-item" data-page="milestones">Life Milestones</button><button class="nav-item" data-page="achievements">Achievements</button>
-</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">♡</span> Personal Life</span></div>
-<div class="department-items open" id="dept-personal">
-<button class="nav-item" data-page="health">Health & Wellness</button>
-</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">◎</span> Topics to Study</span></div>
-<div class="department-items open" id="dept-topics"><button class="nav-item" data-page="topics">Study Topics</button></div>
-<div class="department-heading"><span class="left"><span class="nav-icon">✦</span> Work & Growth</span></div>
-<div class="department-items open" id="dept-growth">
-<button class="nav-item" data-page="business">Business & Projects</button><button class="nav-item" data-page="learning">Learning & Development</button><button class="nav-item" data-page="courses">Courses & Certifications</button><button class="nav-item" data-page="books">Books to Read</button><button class="nav-item" data-page="knowledge">Knowledge Library</button><button class="nav-item" data-page="ideas">Ideas & Resources</button><button class="nav-item" data-page="decisions">Decision Journal</button>
-</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">◇</span> Major Acquisitions & Purchases</span></div>
-<div class="department-items open" id="dept-assets">
-<button class="nav-item" data-page="assets">Acquisition Planner</button>
-</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">✎</span> Reflect & Improve</span></div>
-<div class="department-items open" id="dept-reflection">
-<button class="nav-item" data-page="reviews">Reviews</button><button class="nav-item" data-page="analytics">Progress Analytics</button>
-</div>
-<div class="department-heading"><span class="left"><span class="nav-icon">⚙</span> System</span></div>
-<div class="department-items open" id="dept-system"><button class="nav-item" data-page="settings">Settings & Backup</button></div>
+<button class="nav-item" data-page="inbox"><span class="nav-icon">▣</span> Command Centre</button>
+<button class="nav-item" data-page="mygoals"><span class="nav-icon">◎</span> My Goals</button>
+<button class="nav-item" data-page="majorTodos"><span class="nav-icon">▣</span> Major To-Dos</button>
+<button class="nav-item" data-page="assets"><span class="nav-icon">◇</span> Major Acquisitions &amp; Purchases</button>
+<button class="nav-item" data-page="vision"><span class="nav-icon">✧</span> Vision Board</button>
+<button class="nav-item" data-page="milestones">Life Milestones</button>
+<button class="nav-item" data-page="achievements">Achievements</button>
+<button class="nav-item" data-page="daily">Daily Planner</button>
+<button class="nav-item" data-page="weekly">Weekly Planner</button>
+<button class="nav-item" data-page="calendar">Calendar</button>
+<button class="nav-item" data-page="habits">Habits &amp; Routines</button>
+<button class="nav-item" data-page="health">Health &amp; Wellness</button>
+<button class="nav-item" data-page="topics">Study Topics</button>
+<button class="nav-item" data-page="business">Business &amp; Projects</button>
+<button class="nav-item" data-page="learning">Learning &amp; Development</button>
+<button class="nav-item" data-page="courses">Courses &amp; Certifications</button>
+<button class="nav-item" data-page="books">Books to Read</button>
+<button class="nav-item" data-page="knowledge">Knowledge Library</button>
+<button class="nav-item" data-page="ideas">Ideas &amp; Resources</button>
+<button class="nav-item" data-page="decisions">Decision Journal</button>
+<button class="nav-item" data-page="reviews">Reviews</button>
+<button class="nav-item" data-page="analytics">Progress Analytics</button>
+<button class="nav-item" data-page="settings">Settings &amp; Backup</button>
 <div class="sidebar-bottom">MY HUB · Personal Workspace</div>
 </aside>
 <div class="overlay" id="overlay" onclick="closeSidebar()" aria-hidden="true"></div>
@@ -925,7 +947,7 @@ achievements:"Achievements",health:"Health & Wellness",
 learning:"Learning & Development",knowledge:"Knowledge Library",
 topics:"Topics to Study",spiritual:"Spiritual Growth (legacy)",business:"Business & Projects",
 ideas:"Ideas & Resources",decisions:"Decision Journal",calendar:"Calendar",analytics:"Progress Analytics",
-reviews:"Reviews",assets:"Major Acquisitions & Purchases",settings:"Settings & Backup",more:"Departments"
+reviews:"Reviews",majorTodos:"Major To-Dos",assets:"Major Acquisitions & Purchases",settings:"Settings & Backup",more:"Departments"
 };
 const lifeAreas=[
 "Personal Development","Spiritual Life","Physical Health & Wellness","Mental & Emotional Well-being",
@@ -937,9 +959,9 @@ const currentYear=new Date().getFullYear();
 function localDateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 function dateOffsetKey(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return localDateKey(d)}
 const defaultData={
-goals:[],vision:[],milestones:[],inbox:[],daily:[],weekly:[],habits:[],
+goals:[],vision:[],milestones:[],inbox:[],daily:[],weekly:[],habits:[],habitLogs:[],
 achievements:[],health:[],journal:[],learning:[],knowledge:[],topics:[],spiritual:[],finance:[],
-business:[],assets:[],life:[],ideas:[],books:[],courses:[],decisions:[],reviews:[],dailyReviews:[],balance:[]
+business:[],assets:[],majorTodos:[],life:[],ideas:[],books:[],courses:[],decisions:[],reviews:[],dailyReviews:[],balance:[]
 };
 function cloneDefaults(){return JSON.parse(JSON.stringify(defaultData))}
 let storageLoadIssue=false,recoveryWrite=false;
@@ -1129,6 +1151,7 @@ else if(currentPage==="reviews")c.innerHTML=reviewsHubPage();
 else if(currentPage==="calendar")c.innerHTML=calendarPage();
 else if(currentPage==="inbox")c.innerHTML=commandCentrePage();
 else if(currentPage==="health")c.innerHTML=healthPage();
+else if(currentPage==="habits")c.innerHTML=habitsPage();
 else if(currentPage==="topics")c.innerHTML=topicsPage();
 else if(currentPage==="learning")c.innerHTML=learningPage();
 else if(currentPage==="books")c.innerHTML=booksPage();
@@ -1140,6 +1163,7 @@ else if(currentPage==="daily")c.innerHTML=plannerPage("daily");
 else if(currentPage==="weekly")c.innerHTML=plannerPage("weekly");
 else if(currentPage==="business")c.innerHTML=projectsPage();
 else if(currentPage==="decisions")c.innerHTML=decisionsPage();
+else if(currentPage==="majorTodos")c.innerHTML=majorTodosPage();
 else if(currentPage==="assets")c.innerHTML=assetsPage();
 else c.innerHTML=genericPage(currentPage);
 }
@@ -1158,17 +1182,29 @@ function topGoalPanel(compact=false){
 function topGoalTracking(){
  const saved=Array.isArray(data.topGoals2027Tracking)?data.topGoals2027Tracking:[];
  const allowed=["Not Started","In Progress","Completed"];
- return [0,1,2].map(i=>{const item=saved[i]||{};const oldProgress=Math.max(0,Math.min(100,Number(item.progress)||0));let status=allowed.includes(item.status)?item.status:(oldProgress>=100?"Completed":oldProgress>0?"In Progress":"Not Started");return {status};});
+ return [0,1,2].map(i=>{const item=saved[i]||{};const oldProgress=Math.max(0,Math.min(100,Number(item.progress)||0));let status=allowed.includes(item.status)?item.status:(oldProgress>=100?"Completed":oldProgress>0?"In Progress":"Not Started");return {status,targetDate:String(item.targetDate||"")};});
 }
-function topGoalEditor(){
+function topGoalEditor(otherGoals=[],selectedYear=2027){
  const values=topGoalValues(),tracking=topGoalTracking(),readOnly=!!myHubReadOnly;
- return `<section class="top-goal-editor top-goal-protected" aria-label="My three top goals for 2027"><div class="top-goal-protected-head"><div><h2>✦ My Top 3 Goals for 2027</h2><p>Your three most important priorities for the year.</p></div>${readOnly?'<span class="top-goal-readonly">Read only</span>':'<button class="top-goal-edit-mini" type="button" onclick="openTopGoalEditor()" aria-controls="topGoalEditFields" aria-expanded="false" title="Edit top goals">✎ Edit</button>'}</div><ol class="top-goal-list top-goal-protected-list">${values.map((value,i)=>{const t=tracking[i],done=t.status==="Completed",statusClass=done?"is-done":t.status==="In Progress"?"is-active":"is-pending";return `<li class="top-goal-tracked-item${done?" is-completed":""}"><span class="top-goal-number">${i+1}</span><div class="top-goal-tracked-main"><h2>${value?escapeHTML(value):`<span class="top-goal-placeholder">Top goal ${i+1} — not set yet</span>`}</h2><div class="top-goal-track-meta"><span class="top-goal-status-pill ${statusClass}">${escapeHTML(t.status)}</span>${readOnly?"":`<label><span class="sr-only">Update status for goal ${i+1}</span><select class="top-goal-status-select" aria-label="Status for top goal ${i+1}" onchange="updateTopGoalStatus(${i},this.value)"><option value="Not Started"${t.status==="Not Started"?" selected":""}>Not Started</option><option value="In Progress"${t.status==="In Progress"?" selected":""}>In Progress</option><option value="Completed"${done?" selected":""}>Completed</option></select></label>`}</div></div></li>`;}).join("")}</ol>${readOnly?'<p class="top-goal-edit-note">Read-only view: only the owner can update these goals.</p>':`<div class="top-goal-editor-fields" id="topGoalEditFields" hidden><div class="top-goal-editor-fields-head"><strong>Edit your 2027 priorities</strong><button class="top-goal-edit-close" type="button" onclick="closeTopGoalEditor()" aria-label="Close editor">×</button></div><form class="top-goal-form top-goal-form-three" onsubmit="saveTopGoal(event)">${[0,1,2].map(i=>`<label class="top-goal-field-label"><span>Top Goal ${i+1}</span><input class="top-goal-input" id="topGoalInput${i+1}" type="text" maxlength="240" aria-label="Top Goal ${i+1} for 2027" placeholder="${["What is your number one goal for 2027?","What is your number two goal for 2027?","What is your number three goal for 2027?"][i]}" value="${escapeHTML(values[i])}"></label>`).join("")}<div class="top-goal-editor-actions"><button class="btn" type="button" onclick="closeTopGoalEditor()">Cancel</button><button class="btn primary top-goal-save" type="submit">Save Changes</button></div></form></div>`}</section>`;
+ const topRows=values.map((value,i)=>{
+  const t=tracking[i],done=t.status==="Completed",statusClass=done?"is-done":t.status==="In Progress"?"is-active":"is-pending";
+  return `<li class="top-goal-tracked-item${done?" is-completed":""}"><span class="top-goal-number">${i+1}</span><div class="top-goal-tracked-main"><h2>${value?escapeHTML(value):`<span class="top-goal-placeholder">Top goal ${i+1} — not set yet</span>`}</h2><div class="top-goal-track-meta"><span class="top-goal-status-pill ${statusClass}">${escapeHTML(t.status)}</span>${t.targetDate?`<span class="top-goal-target-date">Target: ${escapeHTML(t.targetDate)}</span>`:""}${readOnly?"":`<label><span class="sr-only">Update status for goal ${i+1}</span><select class="top-goal-status-select" aria-label="Status for top goal ${i+1}" onchange="updateTopGoalStatus(${i},this.value)"><option value="Not Started"${t.status==="Not Started"?" selected":""}>Not Started</option><option value="In Progress"${t.status==="In Progress"?" selected":""}>In Progress</option><option value="Completed"${done?" selected":""}>Completed</option></select></label>`}</div></div></li>`;
+ }).join("");
+ const otherRows=otherGoals.length?otherGoals.map((g,i)=>{
+  const status=["Not Started","In Progress","Completed"].includes(g.status)?g.status:"Not Started";
+  const done=status==="Completed",statusClass=done?"is-done":status==="In Progress"?"is-active":"is-pending";
+  return `<li class="top-goal-tracked-item other-goal-tracked-item${done?" is-completed":""}"><span class="top-goal-number">${String(Number(selectedYear)===2027?i+4:i+1).padStart(2,"0")}</span><div class="top-goal-tracked-main"><h2>${escapeHTML(g.title||"Untitled goal")}</h2><div class="top-goal-track-meta"><span class="top-goal-status-pill ${statusClass}">${escapeHTML(status)}</span>${g.targetDate?`<span class="top-goal-target-date">Target: ${escapeHTML(g.targetDate)}</span>`:""}${readOnly?"":`<label><span class="sr-only">Update status for ${escapeHTML(g.title||"goal")}</span><select class="top-goal-status-select" aria-label="Status for ${escapeHTML(g.title||"goal")}" onchange="updateGoalStatus(${jsArg(g.id)},this.value)"><option value="Not Started"${status==="Not Started"?" selected":""}>Not Started</option><option value="In Progress"${status==="In Progress"?" selected":""}>In Progress</option><option value="Completed"${done?" selected":""}>Completed</option></select></label><button class="top-goal-edit-mini other-goal-edit-mini" type="button" onclick="editGoal(${jsArg(g.id)})" title="Edit goal">✎ Edit</button><button class="top-goal-edit-mini other-goal-edit-mini" type="button" onclick="deleteRecord('goals',${jsArg(g.id)})" title="Delete goal">Delete</button>`}</div></div></li>`;
+ }).join(""):`<li class="goals-no-other">${readOnly?"No other goals have been added for this year.":`No other goals yet. <button class="top-goal-edit-mini" type="button" onclick="openGoalModal()">＋ Add Goal</button>`}</li>`;
+ return `<section class="top-goal-editor top-goal-protected goals-unified-panel" aria-label="My goals"><div class="top-goal-protected-head"><div><h2>✦ My Goals</h2><p>Keep your priorities and other goals together.</p></div>${readOnly?'<span class="top-goal-readonly">Read only</span>':'<button class="top-goal-edit-mini" type="button" onclick="openTopGoalEditor()" aria-controls="topGoalEditFields" aria-expanded="false" title="Edit top goals">✎ Edit Top 3</button>'}</div>
+ ${Number(selectedYear)===2027?`<div class="goals-unified-section"><div class="goals-unified-heading"><h3>Top 3 Goals</h3></div><ol class="top-goal-list top-goal-protected-list">${topRows}</ol></div>`:""}
+ <details class="goals-unified-section goals-other-section"><summary class="goals-unified-heading"><h3>Other Goals</h3><span class="goals-dropdown-chevron" aria-hidden="true"></span></summary><div class="goals-other-content">${readOnly?"":`<div class="goals-other-actions"><button class="top-goal-edit-mini" type="button" onclick="openGoalModal()">＋ Add Goal</button></div>`}<ol class="top-goal-list top-goal-protected-list other-goals-list">${otherRows}</ol></div></details>
+ ${readOnly?'<p class="top-goal-edit-note">Read-only view: only the owner can update these goals.</p>':`<div class="top-goal-editor-fields" id="topGoalEditFields" hidden><div class="top-goal-editor-fields-head"><strong>Edit your 2027 priorities</strong><button class="top-goal-edit-close" type="button" onclick="closeTopGoalEditor()" aria-label="Close editor">×</button></div><form class="top-goal-form top-goal-form-three" onsubmit="saveTopGoal(event)">${[0,1,2].map(i=>`<label class="top-goal-field-label"><span>Top Goal ${i+1}</span><input class="top-goal-input" id="topGoalInput${i+1}" type="text" maxlength="240" aria-label="Top Goal ${i+1} for 2027" placeholder="${["What is your number one goal for 2027?","What is your number two goal for 2027?","What is your number three goal for 2027?"][i]}" value="${escapeHTML(values[i])}"></label><label class="top-goal-field-label"><span>Target date</span><input class="top-goal-input" id="topGoalDate${i+1}" type="date" aria-label="Target date for Top Goal ${i+1}" value="${escapeHTML(tracking[i].targetDate||"")}"></label>`).join("")}<div class="top-goal-editor-actions"><button class="btn" type="button" onclick="closeTopGoalEditor()">Cancel</button><button class="btn primary top-goal-save" type="submit">Save Changes</button></div></form></div>`}</section>`;
 }
 function updateTopGoalStatus(index,status){
  if(myHubReadOnly){showToast("Read-only access: you cannot update goal status.");return}
  const allowed=["Not Started","In Progress","Completed"];
  if(!allowed.includes(status)||![0,1,2].includes(Number(index)))return;
- const tracking=topGoalTracking();tracking[index]={status};data.topGoals2027Tracking=tracking;
+ const tracking=topGoalTracking();tracking[index]={...tracking[index],status};data.topGoals2027Tracking=tracking;
  if(!saveData())return;render();showToast("Top goal status updated.");
 }
 function openTopGoalEditor(){
@@ -1185,6 +1221,7 @@ function saveTopGoal(event){
  if(myHubReadOnly){showToast("Read-only access: you cannot change the top goals.");return}
  const values=[1,2,3].map(i=>String(document.getElementById("topGoalInput"+i)?.value||"").trim());
  data.topGoals2027=values;
+ const existingTracking=topGoalTracking();data.topGoals2027Tracking=[1,2,3].map(i=>({...existingTracking[i-1],targetDate:String(document.getElementById("topGoalDate"+i)?.value||"")}));
  // Preserve the first goal in legacy fields so older MY HUB versions still display it.
  data.topGoal2027=values[0];data.topGoal=values[0];
  if(!saveData())return;
@@ -1193,73 +1230,40 @@ function saveTopGoal(event){
 
 /* DASHBOARD */
 function dashboardPage(){
- const now=new Date(),today=localDateKey(now),yesterday=dateOffsetKey(-1);
+ const now=new Date(),today=localDateKey();
  const dateLabel=now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  const hour=now.getHours(),greeting=hour<12?"Good morning":hour<18?"Good afternoon":"Good evening",welcomeLine=hour<12?"A new day, a fresh opportunity to make progress.":hour<18?"Take a moment to reset and focus on what matters next.":"Reflect on today’s progress and prepare for tomorrow.";
- const total=data.goals.length,completed=data.goals.filter(g=>g.status==="Completed").length;
- const goalProgress=total?Math.round(data.goals.reduce((sum,g)=>sum+Math.max(0,Math.min(100,Number(g.progress)||0)),0)/total):0;
- const activeProjects=data.business.filter(p=>! ["Completed","Cancelled"].includes(p.status)).length;
- const todayTasks=data.daily.filter(x=>x.date===today),done=todayTasks.filter(x=>x.status==="Completed").length;
- const weekStart=dateOffsetKey(-6),weekTasks=data.daily.filter(x=>x.date&&x.date>=weekStart&&x.date<=today),weekDone=weekTasks.filter(x=>x.status==="Completed").length;
- const upcoming=data.daily.filter(x=>x.date&&x.date>today&&x.date<=dateOffsetKey(7)&&x.status!=="Completed").slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,5);
- const readingBooks=(data.books||[]).filter(b=>bookStatus(b)==="Reading").slice(0,3),bookTotal=(data.books||[]).length,booksCompleted=(data.books||[]).filter(b=>bookStatus(b)==="Completed").length;
- const overdue=data.daily.filter(x=>x.date&&x.date<today&&x.status!=="Completed").sort((a,b)=>{const rank={"Urgent":0,"High":1,"Medium":2,"Low":3};return (rank[a.priority]??4)-(rank[b.priority]??4)||String(a.date).localeCompare(String(b.date))});
- // Include undated open activities after dated work so they remain visible without
- // displacing overdue and today's commitments. Keep overdue items first.
+ const todayTasks=data.daily.filter(x=>x.date===today),todayDone=todayTasks.filter(x=>x.status==="Completed").length;
+ const todayHabits=habitTasksForDate(today),todayHabitsDone=todayHabits.filter(h=>habitDoneOn(h.id,today)).length;
+ const overdue=data.daily.filter(x=>x.date&&x.date<today&&x.status!=="Completed").sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const openTasks=data.daily.filter(x=>x.status!=="Completed"&&(!x.date||x.date===today||x.date<today)).slice().sort((a,b)=>{
   const rank={"Urgent":0,"High":1,"Medium":2,"Normal":2,"Low":3};
   const group=x=>!x.date?2:x.date<today?0:1;
   return group(a)-group(b)||(rank[a.priority]??4)-(rank[b.priority]??4)||String(a.date||"").localeCompare(String(b.date||""));
  });
- const priorities=openTasks.slice(0,4);
- const activeGoals=data.goals.filter(g=>g.status!=="Completed").slice().sort((a,b)=>(Number(b.progress)||0)-(Number(a.progress)||0)).slice(0,3);
- const latestReview=data.reviews.slice().sort((a,b)=>String(b.date||b.createdAt||"").localeCompare(String(a.date||a.createdAt||"")))[0];
- const progressWidth=n=>Math.max(0,Math.min(100,Number(n)||0));
+ const priorities=openTasks.slice(0,5);
+ const upcoming=data.daily.filter(x=>x.date&&x.date>today&&x.date<=dateOffsetKey(7)&&x.status!=="Completed").slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,5);
+ const majorTodos=(data.majorTodos||[]).filter(x=>x.status!=="Completed").slice().sort((a,b)=>String(a.targetDate||"9999-12-31").localeCompare(String(b.targetDate||"9999-12-31"))).slice(0,4);
+ const acquisitions=(data.assets||[]).filter(x=>! ["Completed","Acquired","On Hold"].includes(x.status)).slice().sort((a,b)=>String(a.targetDate||"9999-12-31").localeCompare(String(b.targetDate||"9999-12-31"))).slice(0,3);
+ const dateText=d=>d?escapeHTML(new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})):"No target date";
  return `<div class="hub-dashboard">
  <section class="hub-welcome"><div class="hub-welcome-copy"><div class="hub-eyebrow"><span class="hub-live-dot"></span> YOUR PERSONAL WORKSPACE</div><h1>${greeting}.</h1><p>${welcomeLine}</p><div class="hub-date">${escapeHTML(dateLabel)}</div></div><div class="hub-welcome-mark" aria-hidden="true"><span>✦</span><small>MY HUB</small></div></section>
- <section class="hub-stat-grid" aria-label="Your progress">
- <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE GOALS</span><span class="hub-stat-icon">◎</span></div><div class="hub-stat-value">${total-completed}<span class="hub-stat-unit"> / ${total}</span></div><div class="hub-stat-foot">${completed} completed so far</div><div class="hub-mini-track"><span style="width:${total?Math.round(completed/total*100):0}%"></span></div></div>
- <div class="hub-stat-card"><div class="hub-stat-top"><span>TODAY'S TASKS</span><span class="hub-stat-icon">☷</span></div><div class="hub-stat-value">${done}<span class="hub-stat-unit"> / ${todayTasks.length}</span></div><div class="hub-stat-foot">${todayTasks.length?Math.round(done/todayTasks.length*100):0}% of today's plan complete</div><div class="hub-mini-track"><span style="width:${todayTasks.length?Math.round(done/todayTasks.length*100):0}%"></span></div></div>
- <div class="hub-stat-card"><div class="hub-stat-top"><span>GOAL PROGRESS</span><span class="hub-stat-icon">↗</span></div><div class="hub-stat-value">${goalProgress}<span class="hub-stat-unit">%</span></div><div class="hub-stat-foot">Average progress across goals</div><div class="hub-mini-track"><span style="width:${goalProgress}%"></span></div></div>
- <div class="hub-stat-card"><div class="hub-stat-top"><span>ACTIVE PROJECTS</span><span class="hub-stat-icon">◇</span></div><div class="hub-stat-value">${activeProjects}</div><div class="hub-stat-foot">Projects still in progress</div><button class="hub-text-action" onclick="goTo('business')">View projects <span>↗</span></button></div>
- <div class="hub-stat-card"><div class="hub-stat-top"><span>BOOKS COMPLETED</span><span class="hub-stat-icon">▤</span></div><div class="hub-stat-value">${booksCompleted}<span class="hub-stat-unit"> / ${bookTotal}</span></div><div class="hub-stat-foot">${readingBooks.length} currently being read</div><button class="hub-text-action" onclick="goTo('books')">Open reading list <span>↗</span></button></div>
- <div class="hub-stat-card"><div class="hub-stat-top"><span>COURSES COMPLETED</span><span class="hub-stat-icon">✦</span></div><div class="hub-stat-value">${(data.courses||[]).filter(c=>courseStatus(c)==="Completed").length}<span class="hub-stat-unit"> / ${(data.courses||[]).length}</span></div><div class="hub-stat-foot">${(data.courses||[]).filter(c=>courseStatus(c)==="In progress").length} in progress</div><button class="hub-text-action" onclick="goTo('courses')">Open courses <span>↗</span></button></div>
- </section>
- <div class="hub-main-grid">
- <section class="hub-panel hub-priorities"><div class="hub-panel-heading"><div><div class="hub-eyebrow">FOCUS FOR TODAY</div><h2>Today's priorities</h2><p>Overdue work comes first, then today's tasks and undated activities.</p></div><button class="hub-outline-btn" onclick="goTo('daily')">Open planner <span>↗</span></button></div>
+ <div class="hub-today-grid">
+ <section class="hub-panel hub-priorities" style="margin-top:18px"><div class="hub-panel-heading"><div><div class="hub-eyebrow">FOCUS FOR TODAY</div><h2>Today's Priorities</h2><p>Your overdue work, today's tasks and undated activities.</p></div><button class="hub-outline-btn" onclick="goTo('daily')">Open planner <span>↗</span></button></div>
  ${overdue.length?`<div class="hub-overdue-note">⚠ ${overdue.length} overdue ${overdue.length===1?"activity needs":"activities need"} attention.</div>`:""}
- ${priorities.length?`<div class="hub-priority-list">${priorities.map((task,i)=>`<div class="hub-priority-row"><button class="hub-check" aria-label="Complete ${escapeHTML(task.title||'task')}" onclick="toggleTask(${jsArg(task.id)})"></button><div class="hub-priority-copy"><strong>${escapeHTML(task.title||"Untitled activity")}</strong><div class="hub-priority-meta"><span class="hub-priority-number">0${i+1}</span>${task.date&&task.date<today?`<span class="hub-priority-tag is-high">Overdue · ${escapeHTML(task.date)}</span>`:`<span class="hub-priority-tag">${escapeHTML(task.date||"Undated")}</span>`}${task.priority?`<span class="hub-priority-tag ${String(task.priority).toLowerCase()==='high'||String(task.priority).toLowerCase()==='urgent'?'is-high':''}">${escapeHTML(task.priority)} priority</span>`:""}${task.goalId?`<span class="hub-priority-tag">Goal: ${escapeHTML(goalName(task.goalId)||"Linked")}</span>`:""}${task.projectId?`<span class="hub-priority-tag">Project: ${escapeHTML(projectName(task.projectId)||"Linked")}</span>`:""}</div></div><button class="hub-edit-action" aria-label="Edit ${escapeHTML(task.title||'task')}" onclick="openPlanModal('daily',${jsArg(task.id)})">Edit</button></div>`).join("")}</div>${openTasks.length>4?`<div class="hub-list-foot">${openTasks.length-4} more unfinished activities <button onclick="goTo('daily')">See all</button></div>`:""}`:`<div class="hub-empty-state"><span>✓</span><strong>You're clear for today</strong><p>${todayTasks.length?"All of today's planned activities are complete.":"Add an activity to turn your intentions into action."}</p><button class="hub-outline-btn" onclick="goTo('daily')">${todayTasks.length?"Review your planner":"Plan an activity"} <span>＋</span></button></div>`}
- </section>
- <section class="hub-panel hub-quick-panel"><div class="hub-panel-heading"><div><div class="hub-eyebrow">GET INTO ACTION</div><h2>Quick actions</h2><p>Jump straight to what you need.</p></div></div><div class="hub-action-grid">
- <button class="hub-action" onclick="goTo('daily')"><span class="hub-action-icon">＋</span><span><strong>Plan a task</strong><small>Make a next step</small></span><b>↗</b></button>
- <button class="hub-action" onclick="openIdeaModal()"><span class="hub-action-icon">▣</span><span><strong>Capture an idea</strong><small>Save an idea or useful resource</small></span><b>＋</b></button>
- <button class="hub-action" onclick="openReviewTab('daily')"><span class="hub-action-icon">✎</span><span><strong>Open Daily Review</strong><small>Reflect on today’s progress</small></span><b>↗</b></button>
- <button class="hub-action" onclick="goTo('weekly')"><span class="hub-action-icon">▦</span><span><strong>Plan your week</strong><small>Set clear outcomes</small></span><b>↗</b></button>
- </div></section>
+ ${priorities.length?`<div class="hub-priority-list">${priorities.map((task,i)=>`<div class="hub-priority-row"><button class="hub-check" aria-label="Complete ${escapeHTML(task.title||'task')}" onclick="toggleTask(${jsArg(task.id)})"></button><div class="hub-priority-copy"><strong>${escapeHTML(task.title||"Untitled activity")}</strong><div class="hub-priority-meta"><span class="hub-priority-number">0${i+1}</span>${task.date&&task.date<today?`<span class="hub-priority-tag is-high">Overdue · ${escapeHTML(task.date)}</span>`:`<span class="hub-priority-tag">${escapeHTML(task.date||"Undated")}</span>`}${task.priority?`<span class="hub-priority-tag ${String(task.priority).toLowerCase()==='high'||String(task.priority).toLowerCase()==='urgent'?'is-high':''}">${escapeHTML(task.priority)} priority</span>`:""}</div></div><button class="hub-edit-action" aria-label="Edit ${escapeHTML(task.title||'task')}" onclick="openPlanModal('daily',${jsArg(task.id)})">Edit</button></div>`).join('')}</div>${openTasks.length>5?`<div class="hub-list-foot">${openTasks.length-5} more unfinished activities <button onclick="goTo('daily')">See all</button></div>`:""}`:`<div class="hub-empty-state"><span>✓</span><strong>You're clear for today</strong><p>${todayTasks.length?"All of today's planned activities are complete.":"Add an activity to turn your intentions into action."}</p><button class="hub-outline-btn" onclick="goTo('daily')">Plan an activity <span>＋</span></button></div>`}</section>
+ <section class="hub-panel" style="margin-top:18px"><div class="hub-panel-heading"><div><div class="hub-eyebrow">BUILD CONSISTENCY</div><h2>Today's Habits</h2><p>Only habits scheduled for today appear here.</p></div><button class="hub-outline-btn" onclick="goTo('habits')">Manage habits <span>↗</span></button></div>
+ ${todayHabits.length?`<div style="display:flex;align-items:center;gap:12px;margin:4px 0 14px"><div style="height:6px;flex:1;background:var(--line);border-radius:99px;overflow:hidden"><span style="display:block;height:100%;width:${Math.round(todayHabitsDone/todayHabits.length*100)}%;background:var(--gold);border-radius:99px"></span></div><span class="small" style="white-space:nowrap">${todayHabitsDone} of ${todayHabits.length} completed</span></div><div class="hub-priority-list">${todayHabits.map(h=>{const isDone=habitDoneOn(h.id,today);return `<div class="hub-priority-row"><button class="hub-check" aria-label="${isDone?'Undo':'Complete'} ${escapeHTML(h.title||'habit')}" onclick="habitToggleOnDate(${jsArg(h.id)},${jsArg(today)})">${isDone?'✓':''}</button><div class="hub-priority-copy"><strong style="${isDone?'text-decoration:line-through;color:var(--muted)':''}">${escapeHTML(h.title||'Untitled habit')}</strong><div class="hub-priority-meta">${h.preferredTime?`<span class="hub-priority-tag">${escapeHTML(h.preferredTime)}</span>`:''}${h.target?`<span class="hub-priority-tag">${escapeHTML(h.target)}</span>`:''}</div></div><span class="small" style="color:${isDone?'var(--success, #16a34a)':'var(--muted)'}">${isDone?'Done':'Pending'}</span></div>`}).join('')}</div>`:`<div class="hub-empty-state"><span>✓</span><strong>No habits scheduled today</strong><p>Add a habit or choose today in its schedule to see it here.</p><button class="hub-outline-btn" onclick="goTo('habits')">Add or manage habits <span>↗</span></button></div>`}</section>
  </div>
- <section class="hub-panel hub-goals-panel"><div class="hub-panel-heading"><div><div class="hub-eyebrow">KEEP YOUR VISION MOVING</div><h2>Goals in progress</h2><p>Your longer-term direction, one step at a time.</p></div><button class="hub-outline-btn" onclick="goTo('mygoals')">All goals <span>↗</span></button></div>
- ${activeGoals.length?`<div class="hub-goal-grid">${activeGoals.map(g=>{const p=progressWidth(g.progress),next=data.daily.filter(t=>String(t.goalId||"")===String(g.id)&&t.status!=="Completed").sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")))[0];return `<button class="hub-goal-item" onclick="goTo('mygoals')"><div class="hub-goal-title-row"><strong>${escapeHTML(g.title||"Untitled goal")}</strong><span>${p}%</span></div><div class="hub-goal-track"><span style="width:${p}%"></span></div><div class="hub-goal-meta"><span>${escapeHTML(g.lifeArea||"Personal goal")}</span><span>${escapeHTML(g.targetYear||"Ongoing")}</span></div>${next?`<div class="hub-list-foot">Next: ${escapeHTML(next.title)}</div>`:""}</button>`}).join("")}</div>`:`<div class="hub-empty-goals"><span>◎</span><div><strong>Your next chapter starts with a goal.</strong><p>Add a goal to keep your bigger vision visible here.</p></div><button class="hub-outline-btn" onclick="goTo('mygoals')">Add a goal <span>＋</span></button></div>`}
- </section>
- <section class="hub-insight-grid" aria-label="Weekly overview and reading list">
- <article class="hub-panel hub-week-pulse"><div class="hub-panel-heading"><div><div class="hub-eyebrow">YOUR MOMENTUM</div><h2>This week's pulse</h2><p>Progress from the last seven days, based on dated planner activities.</p></div><button class="hub-outline-btn" onclick="goTo('analytics')">Analytics <span>↗</span></button></div>
- <div class="hub-pulse-numbers"><div><strong>${weekDone}</strong><span>Completed</span></div><div><strong>${weekTasks.length-weekDone}</strong><span>Still open</span></div><div><strong>${weekTasks.length?Math.round(weekDone/weekTasks.length*100):0}%</strong><span>Completion</span></div></div>
- <div class="hub-pulse-track"><span style="width:${weekTasks.length?Math.round(weekDone/weekTasks.length*100):0}%"></span></div><div class="hub-pulse-foot">${weekTasks.length?`${weekDone} of ${weekTasks.length} dated activities completed this week.`:"Your weekly progress will appear here as you add dated activities to your planner."}</div>
- </article>
- <article class="hub-panel hub-upcoming"><div class="hub-panel-heading"><div><div class="hub-eyebrow">LOOKING AHEAD</div><h2>Coming up next</h2><p>Open activities due in the next seven days.</p></div><button class="hub-outline-btn" onclick="goTo('calendar')">Calendar <span>↗</span></button></div>
- ${upcoming.length?`<div class="hub-upcoming-list">${upcoming.map(t=>`<div class="hub-upcoming-row"><span class="hub-upcoming-date">${escapeHTML(new Date(t.date+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}</span><span class="hub-upcoming-title">${escapeHTML(t.title||"Untitled activity")}</span><span class="hub-upcoming-priority ${String(t.priority||"").toLowerCase()==="urgent"||String(t.priority||"").toLowerCase()==="high"?"is-high":""}">${escapeHTML(t.priority||"Planned")}</span></div>`).join("")}</div>`:`<div class="hub-insight-empty"><span>✓</span><div><strong>No upcoming deadlines recorded</strong><p>Add dates to your planner to see the next steps here.</p></div></div>`}
- </article>
- <article class="hub-panel hub-reading-panel"><div class="hub-panel-heading"><div><div class="hub-eyebrow">LEARN & GROW</div><h2>Your reading shelf</h2><p>Keep your current reading close at hand.</p></div><button class="hub-outline-btn" onclick="goTo('books')">All books <span>↗</span></button></div>
- ${readingBooks.length?`<div class="hub-reading-list">${readingBooks.map(b=>`<div class="hub-reading-row"><span class="hub-reading-icon">▤</span><div class="hub-reading-copy"><strong>${escapeHTML(b.title||"Untitled book")}</strong><small>${escapeHTML(b.author||"Author not added")}${b.pages?` · ${escapeHTML(b.pages)} pages`:""}</small></div><span class="hub-reading-status">Reading</span></div>`).join("")}</div>`:`<div class="hub-insight-empty"><span>▤</span><div><strong>${bookTotal?"Choose a book to continue":"Start your reading journey"}</strong><p>${bookTotal?"Move a book to Reading to feature it here.":"Add books to your list and mark one as Reading."}</p></div></div>`}
- <button class="hub-text-action" onclick="goTo('books')">${bookTotal?`${bookTotal} book${bookTotal===1?"":"s"} in your library`:"Add your first book"} <span>↗</span></button>
- </article>
- </section>
- <section class="hub-bottom-row"><div class="hub-mantra"><span class="hub-mantra-mark">✦</span><div><div class="hub-eyebrow">A REMINDER TO YOURSELF</div><strong>Progress over perfection.</strong><p>Choose what matters. Give it your attention. Begin again when you need to.</p></div></div><button class="hub-review-card" onclick="openReviewTab('daily')"><span class="hub-review-icon">✎</span><span><strong>Open Daily Review</strong><small>Reflect on today, capture lessons, and choose tomorrow’s priority. Weekly reviews are in the same place.</small></span><b>↗</b></button></section>
- <section class="hub-backup-nudge" aria-label="Workspace backup reminder"><span class="hub-backup-icon" aria-hidden="true">▣</span><div class="hub-backup-copy"><strong>Keep your workspace safe</strong><p>Your records are stored in this browser. Export a backup regularly and keep a copy somewhere separate.</p></div><button class="hub-outline-btn" onclick="exportData()">Export backup <span>↓</span></button></section>
- </div>`
+ <section class="hub-panel" style="margin-top:18px"><div class="hub-panel-heading"><div><div class="hub-eyebrow">LOOKING AHEAD</div><h2>Upcoming Deadlines</h2><p>Open planner activities due in the next seven days.</p></div><button class="hub-outline-btn" onclick="goTo('calendar')">Open calendar <span>↗</span></button></div>
+ ${upcoming.length?`<div class="hub-upcoming-list">${upcoming.map(t=>`<div class="hub-upcoming-row"><span class="hub-upcoming-date">${dateText(t.date)}</span><span class="hub-upcoming-title">${escapeHTML(t.title||"Untitled activity")}</span><span class="hub-upcoming-priority">${escapeHTML(t.priority||"Planned")}</span></div>`).join('')}</div>`:`<div class="hub-insight-empty"><span>✓</span><div><strong>No upcoming deadlines recorded</strong><p>Add dates to your planner to see the next steps here.</p></div></div>`}</section>
+ <section class="hub-panel" style="margin-top:18px"><div class="hub-panel-heading"><div><div class="hub-eyebrow">IMPORTANT PLANS</div><h2>Outstanding Major To-Dos</h2><p>Important things you still plan to do or arrange.</p></div><button class="hub-outline-btn" onclick="goTo('majorTodos')">View all <span>↗</span></button></div>
+ ${majorTodos.length?`<div class="hub-upcoming-list">${majorTodos.map(x=>`<div class="hub-upcoming-row"><span class="hub-upcoming-date">${dateText(x.targetDate)}</span><span class="hub-upcoming-title">${escapeHTML(x.title||"Untitled item")}</span><span class="hub-upcoming-priority">${escapeHTML(x.status||"Not Started")}</span></div>`).join('')}</div>`:`<div class="hub-insight-empty"><span>✓</span><div><strong>No outstanding major to-dos</strong><p>Add important plans to your Major To-Dos list.</p></div><button class="hub-outline-btn" onclick="goTo('majorTodos')">Add a Major To-Do <span>＋</span></button></div>`}</section>
+ <section class="hub-panel" style="margin-top:18px"><div class="hub-panel-heading"><div><div class="hub-eyebrow">PLANNED PURCHASES</div><h2>Upcoming Acquisitions &amp; Purchases</h2><p>Significant purchases and acquisitions you're working towards.</p></div><button class="hub-outline-btn" onclick="goTo('assets')">View all <span>↗</span></button></div>
+ ${acquisitions.length?`<div class="hub-upcoming-list">${acquisitions.map(x=>`<div class="hub-upcoming-row"><span class="hub-upcoming-date">${dateText(x.targetDate)}</span><span class="hub-upcoming-title">${escapeHTML(x.title||"Untitled acquisition")}</span><span class="hub-upcoming-priority">${escapeHTML(x.status||"Planned")}</span></div>`).join('')}</div>`:`<div class="hub-insight-empty"><span>◇</span><div><strong>No upcoming acquisitions</strong><p>Add a major purchase or acquisition to your planner.</p></div><button class="hub-outline-btn" onclick="goTo('assets')">Add an acquisition <span>＋</span></button></div>`}</section>
+ </div>`;
 }
 
-
-/* COMMAND CENTRE — action-first cockpit, distinct from the broad Dashboard. */
 function commandCentrePage(){
  const today=localDateKey(),weekEnd=dateOffsetKey(7);
  const rank={Urgent:0,High:1,Medium:2,Normal:2,Low:3};
@@ -1305,60 +1309,46 @@ return [...years].sort((a,b)=>a-b)
 }
 function getGoalArea(g){return lifeAreas.includes(g.lifeArea)?g.lifeArea:lifeAreas.includes(g.category)?g.category:""}
 function goalsPage(){
-const years=getGoalYearOptions(),selected=window.selectedGoalYear||currentYear,areaSelected=window.selectedGoalArea||"All areas";
-const goals=data.goals.filter(g=>Number(g.targetYear||currentYear)===Number(selected));
-const completed=goals.filter(g=>g.status==="Completed").length;
-const active=goals.filter(g=>g.status!=="Completed").length;
-const areasWithGoals=lifeAreas.filter(area=>goals.some(g=>getGoalArea(g)===area));
-const visibleAreas=areaSelected==="All areas"?areasWithGoals:areasWithGoals.filter(area=>area===areaSelected);
-const unassigned=goals.filter(g=>!getGoalArea(g));
-const shownUnassigned=areaSelected==="All areas"||areaSelected==="Unassigned";
-return `<div class="page-heading"><div><h1>My Goals</h1><div class="subtitle">A clear view of what you’re working toward, year by year.</div></div><button class="btn primary" onclick="openGoalModal()">＋ Add Goal</button></div>
-<div class="goal-overview"><div><span>ALL GOALS</span><strong>${goals.length}</strong></div><div><span>OPEN</span><strong>${active}</strong></div><div><span>COMPLETED</span><strong>${completed}</strong></div></div>
-<div class="goal-controls"><label><span>Target year</span><select class="field" onchange="selectGoalYear(this.value)">${years.map(y=>`<option value="${y}" ${y===Number(selected)?"selected":""}>${y}</option>`).join("")}</select></label><label><span>Life area</span><select class="field" onchange="selectGoalArea(this.value)"><option ${areaSelected==="All areas"?"selected":""}>All areas</option>${lifeAreas.map(a=>`<option ${areaSelected===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}${unassigned.length?`<option ${areaSelected==="Unassigned"?"selected":""}>Unassigned</option>`:""}</select></label><p>${areaSelected==="All areas"?"Showing goals grouped by life area.":"Filtered goals · "+escapeHTML(areaSelected)}</p></div>
-${Number(selected)===2027?topGoalEditor():""}
-${goals.length?`${visibleAreas.map(area=>{const list=goals.filter(g=>getGoalArea(g)===area);return `<section class="goal-simple-section"><div class="goal-simple-heading"><h3>${escapeHTML(area)}</h3><span>${list.length}</span></div><div class="goal-list">${list.map(goalCard).join("")}</div></section>`}).join("")}${shownUnassigned&&unassigned.length?`<section class="goal-simple-section"><div class="goal-simple-heading"><h3>Unassigned</h3><span>${unassigned.length}</span></div><div class="goal-list">${unassigned.map(goalCard).join("")}</div></section>`:""}${!visibleAreas.length&&!(shownUnassigned&&unassigned.length)?`<div class="card goal-empty">No goals in this life area for ${selected}.</div>`:""}`:`<div class="card goal-empty"><strong>No goals for ${selected} yet.</strong><p>Add a goal to make your next steps visible here.</p><button class="btn primary" onclick="openGoalModal()">＋ Add your first goal</button></div>`}`
+ const years=getGoalYearOptions(),selected=window.selectedGoalYear||currentYear;
+ const goals=data.goals.filter(g=>Number(g.targetYear||currentYear)===Number(selected));
+ const completed=goals.filter(g=>g.status==="Completed").length;
+ const active=goals.length-completed;
+ return `<div class="page-heading"><div><h1>My Goals</h1><div class="subtitle">A clear view of what you’re working toward, year by year.</div></div><button class="btn primary" onclick="openGoalModal()">＋ Add Goal</button></div>
+ <div class="goal-controls"><label><span>Target year</span><select class="field" onchange="selectGoalYear(this.value)">${years.map(y=>`<option value="${y}" ${y===Number(selected)?"selected":""}>${y}</option>`).join("")}</select></label></div>
+ ${topGoalEditor(goals,selected)}`;
 }
 function selectGoalYear(y){window.selectedGoalYear=Number(y);render()}
-function selectGoalArea(area){window.selectedGoalArea=area;render()}
+function updateGoalStatus(id,status){
+ if(myHubReadOnly){showToast("Read-only access: you cannot update goal status.");return}
+ const allowed=["Not Started","In Progress","Completed"];
+ if(!allowed.includes(status))return;
+ const g=data.goals.find(x=>String(x.id)===String(id));if(!g)return;
+ const old=g.status;g.status=status;
+ if(!saveData()){g.status=old;return}
+ render();showToast("Goal status updated.");
+}
 function goalCard(g){
-const progress=Math.max(0,Math.min(100,Number(g.progress)||0));
-const linkedTasks=data.daily.filter(t=>String(t.goalId||"")===String(g.id));
-const linkedDone=linkedTasks.filter(t=>t.status==="Completed").length;
-const nextTask=linkedTasks.filter(t=>t.status!=="Completed").sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")))[0];
-const status=g.status||"Not Started";
-const statusClass=status.toLowerCase()==="completed"?"is-completed":status.toLowerCase()==="in progress"?"is-progress":"is-not-started";
-const refs=[["Why is this goal important to you?",g.whyImportant],["What will achieving the goal feel like?",g.achievementFeeling],["What will remind you to keep going?",g.reminder],["What challenges might you face?",g.challenges],["How will you overcome these challenges?",g.overcomeChallenges]];
-return `<article class="goal-card goal-list-card"><div class="goal-list-top"><div class="goal-list-main"><h4 class="goal-title">${escapeHTML(g.title||"Untitled goal")}</h4><span class="goal-status ${statusClass}">${escapeHTML(status)}</span></div><div class="goal-list-actions"><button class="icon-btn" onclick="editGoal(${jsArg(g.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('goals',${jsArg(g.id)})">Delete</button></div></div>
-<div class="goal-progress" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div><div class="goal-footer"><span class="goal-progress-label">${progress}% complete</span>${g.deadline?`<span class="goal-deadline">Target · ${escapeHTML(g.deadline)}</span>`:""}</div>
-<div class="goal-next-step"><span class="goal-next-label">NEXT STEP</span>${nextTask?`<span class="goal-next-title">${escapeHTML(nextTask.title||"Untitled activity")}</span>`:`<span class="goal-next-empty">${linkedTasks.length?"All linked tasks completed":"No next step linked yet"}</span>`}<span class="goal-task-count">${linkedDone}/${linkedTasks.length} tasks done</span></div>
-${refs.some(x=>x[1])?`<details class="reflection-details"><summary>Goal reflections</summary><div class="reflection-grid">${refs.filter(x=>x[1]).map(x=>`<div class="reflection-item"><strong>${escapeHTML(x[0])}</strong><p>${escapeHTML(x[1])}</p></div>`).join("")}</div></details>`:""}</article>`
+ const status=["Not Started","In Progress","Completed"].includes(g.status)?g.status:"Not Started";
+ const done=status==="Completed",statusClass=done?"is-done":status==="In Progress"?"is-active":"is-pending";
+ return `<li class="top-goal-tracked-item other-goal-tracked-item${done?" is-completed":""}"><span class="top-goal-number">•</span><div class="top-goal-tracked-main"><h2>${escapeHTML(g.title||"Untitled goal")}</h2><div class="top-goal-track-meta"><span class="top-goal-status-pill ${statusClass}">${escapeHTML(status)}</span><label><span class="sr-only">Update goal status</span><select class="top-goal-status-select" aria-label="Goal status" onchange="updateGoalStatus(${jsArg(g.id)},this.value)"><option value="Not Started"${status==="Not Started"?" selected":""}>Not Started</option><option value="In Progress"${status==="In Progress"?" selected":""}>In Progress</option><option value="Completed"${done?" selected":""}>Completed</option></select></label><button class="top-goal-edit-mini other-goal-edit-mini" type="button" onclick="editGoal(${jsArg(g.id)})">✎ Edit</button></div></div></li>`;
 }
 function openGoalModal(g=null){
-editingRecord=g?g.id:null;modalType="goals";document.getElementById("modalTitle").textContent=g?"Edit Goal":"Add Goal";
-let years=getGoalYearOptions(),selected=Number(g?.targetYear||window.selectedGoalYear||currentYear);if(!years.includes(selected))years.push(selected);years.sort((a,b)=>a-b);
-document.getElementById("modalBody").innerHTML=`
-${field("Goal Title *","fTitle",g?.title,"Enter your goal")}
-<div class="form-group"><label class="field-label">Target Year *</label><select class="field" id="fTargetYear">${years.map(y=>`<option ${y===selected?"selected":""}>${y}</option>`).join("")}</select></div>
-<div class="form-group"><label class="field-label">Life Area *</label><select class="field" id="fLifeArea"><option value="">Select life area</option>${lifeAreas.map(a=>`<option ${g?.lifeArea===a?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select></div>
-${area("Goal Description","fDescription",g?.description)}
-${field("Target Date","fDeadline",g?.deadline,"","date")}
-<div class="form-group"><label class="field-label">Status</label><select class="field" id="fStatus">${["Not Started","In Progress","On Hold","Completed"].map(s=>`<option ${g?.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
-${field("Progress (%)","fProgress",g?.progress??0,"","number")}
-<div class="modal-section-title">Goal Reflection</div>
-${area("Why is this goal important to you?","fWhyImportant",g?.whyImportant)}
-${area("What will achieving the goal feel like?","fAchievementFeeling",g?.achievementFeeling)}
-${area("What will remind you to keep going?","fReminder",g?.reminder)}
-${area("What challenges might you face?","fChallenges",g?.challenges)}
-${area("How do you plan to overcome these challenges?","fOvercomeChallenges",g?.overcomeChallenges)}`;
-document.getElementById("modalSave").onclick=saveGoal;openModal()
+ editingRecord=g?g.id:null;modalType="goals";document.getElementById("modalTitle").textContent=g?"Edit Goal":"Add Goal";
+ let years=getGoalYearOptions(),selected=Number(g?.targetYear||window.selectedGoalYear||currentYear);if(!years.includes(selected))years.push(selected);years.sort((a,b)=>a-b);
+ const status=["Not Started","In Progress","Completed"].includes(g?.status)?g.status:"Not Started";
+ document.getElementById("modalBody").innerHTML=`
+ ${field("Goal Title *","fTitle",g?.title,"Enter your goal")}
+ <div class="form-group"><label class="field-label">Target Year</label><select class="field" id="fTargetYear">${years.map(y=>`<option ${y===selected?"selected":""}>${y}</option>`).join("")}</select></div>
+ <div class="form-group"><label class="field-label" for="fGoalTargetDate">Target Date</label><input class="field" id="fGoalTargetDate" type="date" value="${escapeHTML(g?.targetDate||"")}"></div>
+ <div class="form-group"><label class="field-label">Status</label><select class="field" id="fStatus">${["Not Started","In Progress","Completed"].map(s=>`<option ${status===s?"selected":""}>${s}</option>`).join("")}</select></div>`;
+ document.getElementById("modalSave").onclick=saveGoal;openModal()
 }
 function saveGoal(){
-const title=val("fTitle").trim(),year=Number(val("fTargetYear")),lifeArea=val("fLifeArea");
-if(!title||!lifeAreas.includes(lifeArea)){showToast("Enter a title and select a life area.");return}
-let status=val("fStatus"),progress=Math.max(0,Math.min(100,Number(val("fProgress"))||0));if(status==="Completed")progress=100;
-const r={id:editingRecord||uid(),title,targetYear:year,lifeArea,description:val("fDescription"),deadline:val("fDeadline"),status,progress,whyImportant:val("fWhyImportant"),achievementFeeling:val("fAchievementFeeling"),reminder:val("fReminder"),challenges:val("fChallenges"),overcomeChallenges:val("fOvercomeChallenges"),updatedAt:new Date().toISOString()};
-if(!upsert("goals",r))return;window.selectedGoalYear=year;closeModal();render()
+ const title=val("fTitle").trim(),year=Number(val("fTargetYear")),status=val("fStatus"),targetDate=val("fGoalTargetDate");
+ if(!title){showToast("Enter a goal title.");return}
+ if(!["Not Started","In Progress","Completed"].includes(status)){showToast("Choose a valid goal status.");return}
+ const r={id:editingRecord||uid(),title,targetYear:year,targetDate,status,updatedAt:new Date().toISOString()};
+ if(!upsert("goals",r))return;window.selectedGoalYear=year;closeModal();render()
 }
 function editGoal(id){const g=data.goals.find(x=>String(x.id)===String(id));if(g)openGoalModal(g)}
 
@@ -1482,19 +1472,41 @@ const r={...previous,id:editingRecord||uid(),title,category:val("dCategory"),sta
 if(!upsert("decisions",r))return;closeModal();render();
 }
 
+/* MAJOR TO-DOS: significant yearly plans, purchases and arrangements. */
+function majorTodosPage(){
+ const all=(data.majorTodos||[]).slice();
+ const active=all.filter(x=>x.status!=="Completed").length;
+ const completed=all.length-active;
+ const rows=all.slice().sort((a,b)=>(a.targetDate||"9999-12-31").localeCompare(b.targetDate||"9999-12-31"));
+ const statusClass=s=>s==="Completed"?"is-done":s==="In Progress"?"is-active":"is-pending";
+ const cards=rows.length?rows.map(x=>`<article class="card major-todo-card"><div class="goal-top"><div class="major-todo-main"><h3>${escapeHTML(x.title||"Untitled item")}</h3><div class="goal-meta">${x.targetDate?`<span class="pill">Target: ${escapeHTML(x.targetDate)}</span>`:`<span class="pill">No target date</span>`}${x.estimatedCost?`<span class="pill">Estimated cost: ${escapeHTML(x.estimatedCost)}</span>`:""}</div></div><div class="major-todo-actions"><span class="top-goal-status-pill ${statusClass(x.status)}">${escapeHTML(x.status||"Not Started")}</span><select class="field major-todo-status" aria-label="Status for ${escapeHTML(x.title||"major to-do")}" onchange="updateMajorTodoStatus(${jsArg(x.id)},this.value)"><option ${x.status==="Not Started"?"selected":""}>Not Started</option><option ${x.status==="In Progress"?"selected":""}>In Progress</option><option ${x.status==="Completed"?"selected":""}>Completed</option></select><button class="top-goal-edit-mini other-goal-edit-mini" type="button" onclick="openMajorTodoModal(${jsArg(x.id)})">✎ Edit</button><button class="top-goal-edit-mini other-goal-edit-mini" type="button" onclick="deleteRecord('majorTodos',${jsArg(x.id)})">Delete</button></div></div></article>`).join(""):`<div class="empty"><strong>Your major plans start here</strong>Add important things you intend to buy, acquire, arrange or complete this year — such as a car, a plot of land or a phone.</div>`;
+ return `<div class="page-heading"><div><h1>Major To-Dos</h1><div class="subtitle">Keep track of the important things you plan to do, buy or arrange this year — separate from your personal goals.</div></div><button class="btn primary" onclick="openMajorTodoModal()">＋ Add Major To-Do</button></div>
+ <div class="goal-overview major-todo-stats"><div><span>Total planned</span><strong>${all.length}</strong></div><div><span>Still to do</span><strong>${active}</strong></div><div><span>Completed</span><strong>${completed}</strong></div></div>
+ <div class="section-head"><h2>Your yearly list</h2></div><div class="record-list major-todo-list">${cards}</div>`;
+}
+function openMajorTodoModal(id=null){
+ const x=id===null?null:(data.majorTodos||[]).find(a=>String(a.id)===String(id));if(id!==null&&!x)return;
+ editingRecord=x?x.id:null;modalType="majorTodos";document.getElementById("modalTitle").textContent=x?"Edit Major To-Do":"Add Major To-Do";
+ const status=["Not Started","In Progress","Completed"].includes(x?.status)?x.status:"Not Started";
+ document.getElementById("modalBody").innerHTML=`${field("What do you plan to do? *","fMajorTodoTitle",x?.title||"","e.g. Buy a car or purchase a plot of land")}${field("Target date","fMajorTodoDate",x?.targetDate||"","","date")}${field("Estimated cost (optional)","fMajorTodoCost",x?.estimatedCost||"","e.g. GHS 50,000")}
+ <div class="form-group"><label class="field-label" for="fMajorTodoStatus">Status</label><select class="field" id="fMajorTodoStatus">${["Not Started","In Progress","Completed"].map(v=>`<option ${status===v?"selected":""}>${v}</option>`).join("")}</select></div>`;
+ document.getElementById("modalSave").onclick=saveMajorTodo;openModal();
+}
+function saveMajorTodo(){
+ const title=val("fMajorTodoTitle").trim();if(!title){showToast("Enter what you plan to do.");return}
+ const status=val("fMajorTodoStatus");if(!["Not Started","In Progress","Completed"].includes(status)){showToast("Choose a valid status.");return}
+ const previous=(data.majorTodos||[]).find(x=>String(x.id)===String(editingRecord))||{};
+ const record={...previous,id:editingRecord||uid(),title,targetDate:val("fMajorTodoDate"),estimatedCost:val("fMajorTodoCost").trim(),status,updatedAt:new Date().toISOString()};
+ if(!upsert("majorTodos",record))return;closeModal();render();
+}
+function updateMajorTodoStatus(id,status){
+ const x=(data.majorTodos||[]).find(a=>String(a.id)===String(id));if(!x||!["Not Started","In Progress","Completed"].includes(status))return;
+ const old=x.status;x.status=status;x.updatedAt=new Date().toISOString();if(!saveData()){x.status=old;return}render();showToast("Major To-Do status updated.");
+}
+
 /* MAJOR ACQUISITIONS & PURCHASES */
-const acquisitionCategories=[
- "Land & Property","Vehicles & Transport","Technology & Electronics","Home & Furniture",
- "Business & Professional Equipment","Personal Assets","Education & Development",
- "Investment Assets","Recreation & Lifestyle","Services & Experiences","Other"
-];
-const acquisitionPurposeAreas=[
- "Personal Life","Business & Career","Financial Growth & Investment","Lifestyle & Personal Dreams"
-];
-// Purchase-purpose categories are available directly in the Acquisition Planner life-area field.
-const acquisitionLifeAreas=[...new Set([...lifeAreas,...acquisitionPurposeAreas])];
 const acquisitionBeneficiaries=["Myself","Parents","Girlfriend / Partner","Family","Business","Shared / Household","Someone Else"];
-window.assetFilters={category:"All categories",lifeArea:"All life areas",beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"};
+window.assetFilters={beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"};
 function assetCurrency(x){return x.currency||"GHS"}
 function assetMoney(value,currency){return `${escapeHTML(currency||"GHS")} ${Number(value||0).toLocaleString(undefined,{maximumFractionDigits:2})}`}
 function assetYear(x){return x.targetDate?String(x.targetDate).slice(0,4):"Unscheduled"}
@@ -1509,11 +1521,9 @@ function toggleAssetTask(id,index,checked){
 }
 function assetsPage(){
  const all=data.assets.slice();
- const f=window.assetFilters||(window.assetFilters={category:"All categories",lifeArea:"All life areas",beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"});
+ const f=window.assetFilters||(window.assetFilters={beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"});
  const years=[...new Set(all.map(assetYear).filter(y=>y!=="Unscheduled"))].sort((a,b)=>b.localeCompare(a));
- const filtered=all.filter(x=>(f.category==="All categories"||x.category===f.category)
-  &&(f.lifeArea==="All life areas"||x.lifeArea===f.lifeArea)
-  &&(f.beneficiary==="Everyone"||(x.beneficiary||"")===f.beneficiary)
+ const filtered=all.filter(x=>(f.beneficiary==="Everyone"||(x.beneficiary||"")===f.beneficiary)
   &&(f.priority==="All priorities"||(x.priority||"Medium")===f.priority)
   &&(f.status==="All statuses"||(x.status||"Planned")===f.status)
   &&(f.year==="All years"||assetYear(x)===f.year));
@@ -1524,7 +1534,6 @@ function assetsPage(){
  const formatTotals=obj=>Object.entries(obj).map(([c,n])=>assetMoney(n,c)).join(" · ")||"GHS 0";
  const totalCostText=formatTotals(currencyTotals),totalSavedText=formatTotals(savedTotals),outstandingText=formatTotals(outstandingTotals);
  const options=(arr,selected)=>arr.map(v=>`<option value="${escapeHTML(v)}" ${selected===v?"selected":""}>${escapeHTML(v)}</option>`).join("");
- const categories=[...new Set([...acquisitionCategories,...all.map(x=>x.category).filter(Boolean)])];
  const cards=filtered.slice().sort((a,b)=>(a.targetDate||"9999").localeCompare(b.targetDate||"9999")).reverse();
  return `<div class="page-heading"><div><h1>Major Acquisitions & Purchases</h1><div class="subtitle">Plan, prioritise and track the things you intend to purchase, acquire, arrange or accomplish.</div></div><button class="btn primary" onclick="openAssetModal()">＋ Add Acquisition</button></div>
  <div class="acq-overview">
@@ -1537,8 +1546,6 @@ function assetsPage(){
  <div class="card" style="margin-bottom:16px"><div class="goal-top"><div><h3>Financial overview</h3><div class="small">Combined estimated cost, grouped by currency where necessary</div></div></div><strong class="gold">${totalCostText}</strong><div class="small" style="margin-top:7px">Estimated cost across all planned acquisitions</div></div>
  <div class="section-head"><h2>Find an acquisition</h2><button class="btn" onclick="resetAssetFilters()">Reset filters</button></div>
  <div class="acq-filters">
-  <select class="field" aria-label="Filter category" onchange="setAssetFilter('category',this.value)">${options(["All categories",...categories],f.category)}</select>
-  <select class="field" aria-label="Filter life area" onchange="setAssetFilter('lifeArea',this.value)">${options(["All life areas",...acquisitionLifeAreas],f.lifeArea)}</select>
   <select class="field" aria-label="Filter beneficiary" onchange="setAssetFilter('beneficiary',this.value)">${options(["Everyone",...acquisitionBeneficiaries],f.beneficiary)}</select>
   <select class="field" aria-label="Filter priority" onchange="setAssetFilter('priority',this.value)">${options(["All priorities","Critical","High","Medium","Low"],f.priority)}</select>
   <select class="field" aria-label="Filter status" onchange="setAssetFilter('status',this.value)">${options(["All statuses","Planned","Saving","In Progress","Completed","On Hold","Planning","Ready to Acquire","Acquired"],f.status)}</select>
@@ -1549,7 +1556,7 @@ function assetsPage(){
   const cost=Number(x.estimatedCost)||0,saved=Number(x.savedAmount)||0,remaining=Math.max(0,cost-saved),pct=cost>0?Math.min(100,Math.round(saved/cost*100)):0;
   const tasks=Array.isArray(x.tasks)?x.tasks:[],done=tasks.filter(t=>t.done).length;
   const beneficiary=x.beneficiary==="Someone Else"?(x.beneficiaryName?`Someone Else · ${x.beneficiaryName}`:"Someone Else"):x.beneficiary||"Not specified";
-  return `<article class="acq-card"><div class="acq-card-top"><div><h3 class="acq-card-title">${escapeHTML(x.title)}</h3><div class="small">${escapeHTML(x.status||"Planned")}${x.targetDate?` · Target: ${escapeHTML(x.targetDate)}`:""}</div><div class="acq-tags"><span class="acq-tag">${escapeHTML(x.category||"Uncategorised")}</span>${x.lifeArea?`<span class="acq-tag">Life area: ${escapeHTML(x.lifeArea)}</span>`:""}${x.purposeArea?`<span class="acq-tag">Purpose: ${escapeHTML(x.purposeArea)}</span>`:""}<span class="acq-tag">For: ${escapeHTML(beneficiary)}</span><span class="acq-tag">${escapeHTML(x.priority||"Medium")} priority</span>${assetDecisionScore(x)?`<span class="acq-tag">Decision fit: ${assetDecisionScore(x).score}/${assetDecisionScore(x).max} · ${assetDecisionLabel(assetDecisionScore(x))}</span>`:""}</div></div><div><button class="icon-btn" onclick="editAsset(${jsArg(x.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('assets',${jsArg(x.id)})">Delete</button></div></div>
+  return `<article class="acq-card"><div class="acq-card-top"><div><h3 class="acq-card-title">${escapeHTML(x.title)}</h3><div class="small">${escapeHTML(x.status||"Planned")}${x.targetDate?` · Target: ${escapeHTML(x.targetDate)}`:""}</div><div class="acq-tags"><span class="acq-tag">For: ${escapeHTML(beneficiary)}</span><span class="acq-tag">${escapeHTML(x.priority||"Medium")} priority</span>${assetDecisionScore(x)?`<span class="acq-tag">Decision fit: ${assetDecisionScore(x).score}/${assetDecisionScore(x).max} · ${assetDecisionLabel(assetDecisionScore(x))}</span>`:""}</div></div><div><button class="icon-btn" onclick="editAsset(${jsArg(x.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('assets',${jsArg(x.id)})">Delete</button></div></div>
   ${x.purpose?`<div class="goal-description"><strong>Purpose:</strong> ${escapeHTML(x.purpose)}</div>`:""}${x.notes?`<div class="goal-description">${escapeHTML(x.notes)}</div>`:""}
   <div class="acq-money"><div><span class="small">ESTIMATED COST</span><strong>${cost?assetMoney(cost,assetCurrency(x)):"Not set"}</strong></div><div><span class="small">AMOUNT SAVED</span><strong>${assetMoney(saved,assetCurrency(x))}</strong></div><div><span class="small">REMAINING</span><strong>${cost?assetMoney(remaining,assetCurrency(x)):"Not set"}</strong></div></div>
   ${Number(x.annualOwnershipCost)>0?`<div class="small" style="margin-top:10px">Estimated annual running / maintenance cost: <strong>${assetMoney(x.annualOwnershipCost,assetCurrency(x))}</strong></div>`:""}
@@ -1557,18 +1564,15 @@ function assetsPage(){
   ${tasks.length?`<details class="acq-checklist"><summary>Checklist · ${done}/${tasks.length} completed</summary><div style="margin-top:8px">${tasks.map((t,i)=>`<label class="acq-task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleAssetTask(${jsArg(x.id)},${i},this.checked)"><span>${escapeHTML(t.text)}</span></label>`).join("")}</div></details>`:`<div class="small" style="margin-top:13px">No checklist added yet. Edit this entry to add steps.</div>`}
   </article>`}).join("")}</div>`:`<div class="empty"><strong>${all.length?"No acquisitions match these filters":"Your acquisition planner starts here"}</strong>${all.length?"Try changing or resetting your filters.":"Add purchases, property, services, renovations, lessons or other things you intend to arrange. Track who they are for, why they matter, costs and progress."}</div>`}`;
 }
-function resetAssetFilters(){window.assetFilters={category:"All categories",lifeArea:"All life areas",beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"};render()}
+function resetAssetFilters(){window.assetFilters={beneficiary:"Everyone",priority:"All priorities",status:"All statuses",year:"All years"};render()}
 function openAssetModal(x=null){
  editingRecord=x?x.id:null;modalType="assets";
  document.getElementById("modalTitle").textContent=x?"Edit Acquisition":"Add Acquisition or Purchase";
- const cats=acquisitionCategories.slice();if(x?.category&&!cats.includes(x.category))cats.push(x.category);
  const statuses=["Planned","Saving","In Progress","Completed","On Hold"];
  if(x?.status&&!statuses.includes(x.status))statuses.push(x.status);
  const beneficiary=x?.beneficiary||"Myself";
  document.getElementById("modalBody").innerHTML=
  `${field("Purchase / acquisition name *","fTitle",x?.title,"e.g. Buy a car, purchase a plot of land, or buy a laptop")}
- <div class="form-group"><label class="field-label" for="fCategory">Purchase Category</label><select class="field" id="fCategory">${cats.map(c=>`<option value="${escapeHTML(c)}" ${x?.category===c?"selected":""}>${escapeHTML(c)}</option>`).join("")}</select></div>
- <div class="form-group"><label class="field-label" for="fLifeArea">Life Area / Purchase Purpose</label><select class="field" id="fLifeArea"><option value="">Select a life area or purchase purpose</option>${acquisitionLifeAreas.map(a=>`<option value="${escapeHTML(a)}" ${(x?.lifeArea===a||(!x?.lifeArea&&x?.purposeArea===a))?"selected":""}>${escapeHTML(a)}</option>`).join("")}</select><div class="small" style="margin-top:6px">Includes your existing life areas plus Personal Life, Business & Career, Financial Growth & Investment, and Lifestyle & Personal Dreams.</div></div>
  <div class="form-group"><label class="field-label" for="fBeneficiary">Who is this for?</label><select class="field" id="fBeneficiary" onchange="document.getElementById('fBeneficiaryNameWrap').style.display=this.value==='Someone Else'?'block':'none'">${acquisitionBeneficiaries.map(v=>`<option value="${escapeHTML(v)}" ${beneficiary===v?"selected":""}>${escapeHTML(v)}</option>`).join("")}</select></div>
  <div class="form-group" id="fBeneficiaryNameWrap" style="display:${beneficiary==='Someone Else'?'block':'none'}">${field("Person's name","fBeneficiaryName",x?.beneficiaryName,"Enter person's name")}</div>
  ${area("Why is this important?","fPurpose",x?.purpose)}
@@ -1597,7 +1601,7 @@ function saveAsset(){
  const previous=data.assets.find(a=>String(a.id)===String(editingRecord))||{};
  const oldTasks=Array.isArray(previous.tasks)?previous.tasks:[];
  const tasks=val("fTasks").split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(text=>({text,done:!!oldTasks.find(t=>t.text===text&&t.done)}));
- const record={...previous,id:editingRecord||uid(),title,category:val("fCategory"),purposeArea:acquisitionPurposeAreas.includes(val("fLifeArea"))?val("fLifeArea"):"",lifeArea:val("fLifeArea"),beneficiary:val("fBeneficiary"),beneficiaryName:val("fBeneficiary")==="Someone Else"?val("fBeneficiaryName").trim():"",purpose:val("fPurpose"),estimatedCost:cost?Number(cost):0,currency:val("fCurrency").trim()||"GHS",savedAmount:saved?Number(saved):0,annualOwnershipCost:annualCost?Number(annualCost):0,necessityScore:val("fNecessity")?Number(val("fNecessity")):null,goalAlignmentScore:val("fAlignment")?Number(val("fAlignment")):null,affordabilityScore:val("fAffordability")?Number(val("fAffordability")):null,timingScore:val("fTiming")?Number(val("fTiming")):null,priority:val("fPriority"),status:val("fStatus"),targetDate:val("fDate"),tasks,notes:val("fNotes"),updatedAt:new Date().toISOString()};
+ const record={...previous,id:editingRecord||uid(),title,beneficiary:val("fBeneficiary"),beneficiaryName:val("fBeneficiary")==="Someone Else"?val("fBeneficiaryName").trim():"",purpose:val("fPurpose"),estimatedCost:cost?Number(cost):0,currency:val("fCurrency").trim()||"GHS",savedAmount:saved?Number(saved):0,annualOwnershipCost:annualCost?Number(annualCost):0,necessityScore:val("fNecessity")?Number(val("fNecessity")):null,goalAlignmentScore:val("fAlignment")?Number(val("fAlignment")):null,affordabilityScore:val("fAffordability")?Number(val("fAffordability")):null,timingScore:val("fTiming")?Number(val("fTiming")):null,priority:val("fPriority"),status:val("fStatus"),targetDate:val("fDate"),tasks,notes:val("fNotes"),updatedAt:new Date().toISOString()};
  if(!upsert("assets",record))return;closeModal();render();
 }
 function editAsset(id){const x=data.assets.find(a=>String(a.id)===String(id));if(x)openAssetModal(x)}
@@ -1610,14 +1614,15 @@ const all=data.daily,dated=all.filter(t=>t.date===date),open=dated.filter(t=>t.s
 const overdue=all.filter(t=>t.date&&t.date<date&&t.status!=="Completed").sort((a,b)=>(a.date||"").localeCompare(b.date||""));
 const timed=dated.slice().sort((a,b)=>(a.startTime||"99:99").localeCompare(b.startTime||"99:99"));
 const high=open.filter(t=>["High","Urgent"].includes(t.priority)).length,rate=dated.length?Math.round(done.length/dated.length*100):0;
-return `<div class="page-heading"><div><h1>Daily Planner</h1><div class="subtitle">Plan your day with intention. Focus on priorities, time blocks and the next meaningful action.</div></div><button class="btn primary" onclick="openPlanModal('daily')">＋ Add Activity</button></div>
+return `<div class="page-heading"><div><h1>Daily Planner</h1><div class="subtitle">Plan your day with intention. Your scheduled habits appear here automatically alongside your activities.</div></div><button class="btn primary" onclick="openPlanModal('daily')">＋ Add Activity</button></div>
 <div class="daily-planner-tools"><div class="form-group"><label class="field-label" for="plannerDate">Planning date</label><input class="field" id="plannerDate" type="date" value="${escapeHTML(date)}" onchange="setPlannerDate(this.value)"></div><button class="btn" onclick="setPlannerDate(localDateKey())">Today</button><button class="btn" onclick="carryForwardTasks()">Carry unfinished to tomorrow ↗</button><button class="btn primary" onclick="openReviewTab('daily')">Daily Review ✎</button></div>
 <div class="daily-reflection-bridge"><div class="daily-reflection-mark">✦</div><div class="daily-reflection-copy"><strong>Close the loop on your day</strong><p>Use your existing Daily Review to reflect on progress, capture lessons, and set tomorrow’s focus.</p></div><div class="daily-reflection-actions"><button class="btn primary" onclick="openReviewTab('daily')">Open Daily Review ↗</button></div></div>
 <div class="daily-planner-summary"><div class="daily-planner-stat"><div class="stat-label">Tasks planned</div><div class="stat-value">${dated.length}</div><span class="small">For this day</span></div><div class="daily-planner-stat"><div class="stat-label">Completed</div><div class="stat-value">${done.length}</div><span class="small">${rate}% completion</span></div><div class="daily-planner-stat"><div class="stat-label">Still to do</div><div class="stat-value">${open.length}</div><span class="small">Open activities</span></div><div class="daily-planner-stat"><div class="stat-label">Priority tasks</div><div class="stat-value">${high}</div><span class="small">High or urgent</span></div></div>
 <div class="card" style="margin-bottom:16px"><div class="goal-top"><div><h2 style="margin:0">Daily progress</h2><div class="small">${escapeHTML(date)} · ${done.length} of ${dated.length} activities complete</div></div><strong>${rate}%</strong></div><div class="daily-planner-progress"><span style="width:${rate}%"></span></div></div>
 ${overdue.length?`<div class="daily-planner-subhead"><h2>Overdue tasks</h2><span class="pill">${overdue.length} unfinished</span></div><div class="record-list">${overdue.map(taskCard).join("")}</div>`:""}
-<div class="daily-planner-subhead"><h2>Today's schedule</h2><span class="small">${timed.filter(t=>t.startTime).length} time-blocked · ${dated.length} total</span></div>
+<div class="daily-planner-subhead"><h2>Today's schedule</h2><span class="small">${timed.filter(t=>t.startTime).length} time-blocked · ${dated.length} activities</span></div>
 ${timed.length?`<div class="record-list">${timed.map(taskCard).join("")}</div>`:`<div class="empty"><strong>Your day is ready to plan</strong>Add activities, assign priorities and optionally give them start and end times.</div>`}
+${habitTasksForDate(date).length?`<div class="daily-planner-subhead"><h2>Habits &amp; routines</h2><span class="small">${habitTasksForDate(date).filter(h=>habitDoneOn(h.id,date)).length} / ${habitTasksForDate(date).length} completed</span></div><div class="record-list">${habitTasksForDate(date).map(h=>habitTaskCard(h,date)).join("")}</div>`:""}
 <div class="daily-planner-subhead"><h2>Quick actions</h2></div><div class="toolbar"><button class="btn" onclick="openPlanModal('daily')">＋ Add activity</button><button class="btn" onclick="carryForwardTasks()">Move unfinished tasks to tomorrow</button><button class="btn" onclick="openReviewTab('daily')">Open Daily Review</button></div>`
 }
 let weeklyPlannerOffset=0;
@@ -1875,6 +1880,69 @@ function saveTopic(){
  if(upsert("topics",r)){closeModal();render()}
 }
 function editTopic(id){const r=(data.topics||[]).find(x=>String(x.id)===String(id));if(r)openTopicModal(r)}
+
+/* HABITS & ROUTINES — recurring practices with simple daily check-ins. */
+function habitDaysLabel(h){
+ const days=Array.isArray(h.days)?h.days:[];
+ if(days.length===7)return "Every day";
+ return days.join(", ")||"No days selected";
+}
+function habitLogsFor(id){return (data.habitLogs||[]).filter(x=>String(x.habitId)===String(id));}
+function habitDoneOn(id,date){return habitLogsFor(id).some(x=>x.date===date&&x.completed!==false);}
+const habitDayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function habitScheduledOn(h,date){
+ const day=(new Date(date+"T12:00:00").getDay()+6)%7,dayName=habitDayNames[day];
+ if(h.status==="Paused"||(h.startDate&&date<h.startDate)||(h.endDate&&date>h.endDate))return false;
+ if(Array.isArray(h.days))return h.days.includes(dayName);
+ // Backward compatibility for older saved habits that predate day selection.
+ if(h.frequency==="Weekly"||h.frequency==="Custom")return false;
+ return true;
+}
+function habitTasksForDate(date){return (data.habits||[]).filter(h=>(h.status||"Active")==="Active"&&habitScheduledOn(h,date)).sort((a,b)=>(a.preferredTime||"").localeCompare(b.preferredTime||""));}
+function habitTaskCard(h,date){const done=habitDoneOn(h.id,date);return `<div class="card"><div class="goal-top"><div><h3 style="${done?"text-decoration:line-through;color:var(--muted)":""}">${escapeHTML(h.title||"Untitled habit")}</h3><div class="goal-meta"><span class="pill">Habit</span>${h.preferredTime?`<span class="pill">${escapeHTML(h.preferredTime)}</span>`:""}${h.target?`<span class="pill">${escapeHTML(h.target)}</span>`:""}<span class="pill">${done?"Completed":"Not completed"}</span></div></div><button class="icon-btn" onclick="habitToggleOnDate(${jsArg(h.id)},${jsArg(date)})">${done?"Undo":"Complete"}</button></div></div>`;}
+function habitToggleOnDate(id,date){
+ data.habitLogs=Array.isArray(data.habitLogs)?data.habitLogs:[];
+ const existing=data.habitLogs.find(x=>String(x.habitId)===String(id)&&x.date===date);
+ if(existing)data.habitLogs=data.habitLogs.filter(x=>x!==existing);
+ else data.habitLogs.push({id:uid(),habitId:id,date,completed:true,createdAt:new Date().toISOString()});
+ if(!saveData())return;render();
+}
+function habitToggleToday(id){habitToggleOnDate(id,localDateKey())}
+function habitsPage(){
+ const habits=(data.habits||[]).slice().sort((a,b)=>String(a.title||"").localeCompare(String(b.title||"")));
+ const today=localDateKey(),week=Array.from({length:7},(_,i)=>dateOffsetKey(i-6));
+ const active=habits.filter(h=>(h.status||"Active")==="Active"),doneToday=active.filter(h=>habitDoneOn(h.id,today)).length;
+ const cards=habits.map(h=>{
+  const logs=habitLogsFor(h.id),count=week.filter(d=>habitDoneOn(h.id,d)).length,done=habitDoneOn(h.id,today),paused=(h.status||"Active")==="Paused";
+  const todayKey=localDateKey(),beforeStart=!!(h.startDate&&todayKey<h.startDate),afterEnd=!!(h.endDate&&todayKey>h.endDate),outOfRange=beforeStart||afterEnd;
+  const dateRange=[h.startDate?`Starts ${new Date(h.startDate+"T12:00:00").toLocaleDateString()}`:"",h.endDate?`Ends ${new Date(h.endDate+"T12:00:00").toLocaleDateString()}`:""].filter(Boolean).join(" · ");
+  return `<article class="card" style="margin-bottom:12px"><div class="goal-top" style="align-items:flex-start"><div style="min-width:0"><h3 style="margin:0 0 6px;font-weight:500">${escapeHTML(h.title||"Untitled habit")}</h3><div class="small">${escapeHTML(habitDaysLabel(h))}${h.preferredTime?" · "+escapeHTML(h.preferredTime):""}${h.target?" · "+escapeHTML(h.target):""}</div>${dateRange?`<div class="small" style="margin-top:5px">${escapeHTML(dateRange)}</div>`:""}</div><div style="display:flex;gap:5px;flex-shrink:0"><button class="icon-btn" onclick="openHabitModal(${jsArg(h.id)})">Edit</button><button class="icon-btn" onclick="deleteRecord('habits',${jsArg(h.id)})">Delete</button></div></div>
+  ${h.notes?`<p class="small" style="margin:10px 0 0;line-height:1.6">${escapeHTML(h.notes)}</p>`:""}
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px"><div><div class="small">LAST 7 DAYS</div><div style="font-size:18px;margin-top:3px">${count} / 7 <span class="small">days completed</span></div></div><span class="pill">${paused?"Paused":done?"Done today":"Not done today"}</span></div>
+  <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px">${week.map((d,i)=>`<div style="text-align:center"><div style="font-size:10px;color:var(--muted)">${["M","T","W","T","F","S","S"][((new Date(d+"T12:00:00").getDay()+6)%7)]}</div><div style="height:25px;border-radius:7px;margin-top:4px;display:grid;place-items:center;background:${habitDoneOn(h.id,d)?"var(--accent)":"var(--surface-2, rgba(127,127,127,.12))"};color:${habitDoneOn(h.id,d)?"white":"var(--muted)"};font-size:12px">${habitDoneOn(h.id,d)?"✓":"·"}</div></div>`).join("")}</div>
+  <button class="btn ${done?"":"primary"}" style="width:100%;margin-top:14px" ${paused||outOfRange?"disabled":""} onclick="habitToggleToday(${jsArg(h.id)})">${paused?"Habit paused":beforeStart?"Starts on "+new Date(h.startDate+"T12:00:00").toLocaleDateString():afterEnd?"Habit period ended":done?"Undo today’s check-in":"✓ Mark completed today"}</button></article>`;
+ }).join("");
+ return `<div class="page-heading"><div><h1>Habits &amp; Routines</h1><div class="subtitle">Build consistency with recurring habits. No deadline is needed — just check in as you go.</div></div><button class="btn primary" onclick="openHabitModal()">＋ Add Habit</button></div>
+ <div class="grid grid-2" style="margin-bottom:16px"><div class="card"><div class="small">ACTIVE HABITS</div><div class="stat-value">${active.length}</div></div><div class="card"><div class="small">COMPLETED TODAY</div><div class="stat-value">${doneToday} / ${active.length}</div></div></div>
+ ${cards||`<div class="empty"><strong>No habits added yet</strong>Add a recurring practice you want to build, such as Bible reading, exercise, prayer or journaling. You can track it daily without setting a deadline.</div>`}`;
+}
+function openHabitModal(id=null){
+ const h=id?(data.habits||[]).find(x=>String(x.id)===String(id)):null;if(id&&!h)return;
+ editingRecord=h?h.id:null;modalType="habits";document.getElementById("modalTitle").textContent=h?"Edit Habit":"Add a Habit";
+ const status=h?.status||"Active";
+ document.getElementById("modalBody").innerHTML=`${field("Habit name *","hTitle",h?.title||"","e.g. Bible Reading")}<div class="grid grid-2"><div class="form-group"><label class="field-label" for="hStartDate">Start date (optional)</label><input class="field" type="date" id="hStartDate" value="${escapeHTML(h?.startDate||"")}"></div><div class="form-group"><label class="field-label" for="hEndDate">End date (optional)</label><input class="field" type="date" id="hEndDate" value="${escapeHTML(h?.endDate||"")}"></div></div><div class="form-group"><label class="field-label">Days to do this habit</label><div style="display:flex;flex-wrap:wrap;gap:8px">${habitDayNames.map((d,i)=>`<label class="small" style="display:flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid var(--border);border-radius:8px"><input type="checkbox" class="h-day-choice" value="${d}" ${(Array.isArray(h?.days)?h.days:(h?.frequency==="Daily"||!h?habitDayNames:[])).includes(d)?"checked":""}>${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][i]}</label>`).join("")}</div><p class="small" style="margin:6px 0 0">Choose the days this habit should appear in your Daily Planner.</p></div>${field("Your target (optional)","hTarget",h?.target||"","e.g. Read for 15 minutes or one chapter")}<div class="form-group"><label class="field-label" for="hTime">Preferred time (optional)</label><select class="field" id="hTime"><option value="" ${!h?.preferredTime?"selected":""}>Any time</option>${["Morning","Afternoon","Evening","Night"].map(v=>`<option ${h?.preferredTime===v?"selected":""}>${v}</option>`).join("")}</select></div><div class="form-group"><label class="field-label" for="hStatus">Status</label><select class="field" id="hStatus"><option ${status==="Active"?"selected":""}>Active</option><option ${status==="Paused"?"selected":""}>Paused</option></select></div>${area("Notes (optional)","hNotes",h?.notes||"")}<p class="small" style="margin:8px 0 0">You do not need to set a deadline for a habit. Use the daily check-in to track consistency.</p>`;
+ document.getElementById("modalSave").onclick=saveHabit;openModal();
+}
+function saveHabit(){
+ const title=val("hTitle").trim();if(!title){showToast("Please enter a habit name.");return}
+ const old=(data.habits||[]).find(x=>String(x.id)===String(editingRecord))||{};
+ const startDate=val("hStartDate"),endDate=val("hEndDate");
+ if(startDate&&endDate&&endDate<startDate){showToast("End date cannot be before the start date.");return}
+ const days=[...document.querySelectorAll(".h-day-choice:checked")].map(x=>x.value);if(!days.length){showToast("Choose at least one day for this habit.");return}
+ const h={...old,id:editingRecord||uid(),title,startDate,endDate,days,target:val("hTarget").trim(),preferredTime:val("hTime"),status:val("hStatus"),notes:val("hNotes").trim(),updatedAt:new Date().toISOString()};
+ delete h.frequency;delete h.customFrequency;
+ if(upsert("habits",h)){closeModal();render()}
+}
 
 /* GENERAL SECTIONS */
 const sectionDescriptions={
@@ -2410,11 +2478,12 @@ try{
 reader.onerror=()=>showToast("Could not read the backup file.");reader.readAsText(f)
 }
 
-/* MOBILE DEPARTMENTS */
+/* MOBILE DEPARTMENTS — flat tab list, no group headings */
 function morePage(){
-const groups=[["Plan & Execute",["daily","weekly","inbox","calendar","habits"]],["Goals & Vision",["mygoals","vision","milestones","achievements"]],["Personal Life",["health","journal"]],["Topics to Study",["topics"]],["Work & Growth",["business","learning","books","knowledge","ideas","decisions"]],["Major Acquisitions & Purchases",["assets"]],["Reflect & Improve",["reviews","analytics"]],["System",["settings"]]];
-return `<div class="page-heading"><div><h1>Departments</h1><div class="subtitle">Explore the different areas of your personal workspace.</div></div></div>${groups.map(([group,pages])=>`<div class="section-head"><h2>${group}</h2></div><div class="quick-grid">${pages.map(p=>`<button class="quick-link" onclick="goTo(${jsArg(p)})"><strong>${escapeHTML(pageNames[p])}</strong><span>Open section</span></button>`).join("")}</div>`).join("")}`
+const pages=["mygoals","majorTodos","assets","vision","milestones","achievements","daily","weekly","calendar","habits","health","topics","business","learning","courses","books","knowledge","ideas","decisions","reviews","analytics","settings"];
+return `<div class="quick-grid">${pages.map(p=>`<button class="quick-link" onclick="goTo(${jsArg(p)})"><strong>${escapeHTML(p==="assets"?"Major Acquisitions & Purchases":pageNames[p])}</strong><span>Open section</span></button>`).join("")}</div>`
 }
+
 render();
 if(storageLoadIssue)showToast("Warning: saved workspace data could not be read. Import a valid backup before making changes.");
 
